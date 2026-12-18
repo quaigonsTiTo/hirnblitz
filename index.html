@@ -1,0 +1,2770 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Junghans, Marek">
+<meta name="description" content="Hirnblitz: Quiz für Handy und Beamer">
+<meta name="theme-color" content="#142152">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hirnblitz">
+<title>Hirnblitz</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23142152'/%3E%3Cpath d='M13.5 2 4 13.5h6.5L9 22l11-12.5h-6.8z' fill='%23ffd23f'/%3E%3C/svg%3E">
+<!--
+  Hirnblitz
+  Eine einzige Datei mit Stil, Programmcode und Standardkatalog.
+  Gliederung: Jeder Abschnitt beginnt mit einer Kopfzeile der Form  ===== NAME =====
+  Stilblock:   THEME, BASIS, LAYOUT
+  Skriptblock: VERSION, HILFEN, SPEICHER, ZIP, XLSX, CSV, KATALOG, STANDARDKATALOG, ZIEHUNG,
+               UHR, PUNKTE, MODI, KERN, KANAL, AUDIO, STATISTIK, BESTENLISTE, WAECHTER, UI,
+               ANLEITUNG, AENDERUNGSLOG, SELBSTTEST, START
+  Selbsttest:  Datei mit dem Zusatz #selbsttest in der Adresse öffnen.
+-->
+<style>
+/* ===== THEME =====
+   Alle Farben, Rundungen und Abstände als Variablen (D-01).
+   Ein späteres Theme je Katalog (D-02) tauscht nur diese Werte aus. */
+:root{
+  --grund:#142152;      /* Nachtblau, Hintergrund der App */
+  --flaeche:#1f2e6b;    /* Nebenflächen auf dem Hintergrund */
+  --flaeche-hover:#2a3b80;
+  --flaeche-rand:#33459a;
+  --strich:#4a5a9c;     /* gestrichelte Ränder, Punkte */
+  --karte:#ffffff;      /* Fragekarte, Listen, Dialoge */
+  --knopf:#f2f5fc;      /* Antwortknöpfe */
+  --knopf-rand:#d3daee;
+  --linie:#e3e7f3;      /* Trennlinien in Listen */
+  --tinte:#121a3a;      /* Schrift auf hellen Flächen */
+  --tinte-2:#454e70;    /* Unterzeilen auf hellen Flächen */
+  --hell:#ffffff;       /* Schrift auf dem Hintergrund */
+  --hell-2:#c2cbea;     /* Unterzeilen auf dem Hintergrund */
+  --primaer:#2349c4;    /* Blau: Buchstaben, Auswahl, Textknöpfe */
+  --blitz:#ffd23f;      /* Gelb: Hauptaktion, Serie, Joker, Top 3 */
+  --richtig:#0e6630; --richtig-h:#e3f5e9;
+  --falsch:#a81c28;  --falsch-h:#fbe4e6;
+  --matt:#dfe4f2; --matt-bu:#5f6990;
+  --r-gross:1.25em; --r:.85em; --r-klein:.5em;
+  --schrift:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+
+/* ===== BASIS =====
+   Schrift, Knöpfe und Grundelemente. Alle Größen hängen an der Grundgröße der App:
+   16 Pixel am Handy, am Beamer wächst sie mit der Fenstergröße (rund 26 Pixel bei 1280 × 720). */
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:var(--grund)}
+body{overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.app{position:fixed;inset:0;overflow:hidden;background:var(--grund);color:var(--hell);font-family:var(--schrift);font-size:16px;line-height:1.35;display:flex;flex-direction:column;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.app.beamer{font-size:clamp(18px, min(2.03vw, 3.6vh), 44px)}
+:where(.app button){font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.app button:focus-visible,.app input:focus-visible,.app select:focus-visible,.app a:focus-visible{outline:3px solid var(--blitz);outline-offset:2px}
+.app h1,.app h2,.app h3,.app p{margin:0}
+.app svg{width:1.25em;height:1.25em;flex:none}
+.ikon{display:inline-flex;flex:none}
+.haupt{background:var(--blitz);color:var(--tinte)!important;border:0;border-radius:var(--r);padding:.8em 1.4em;font-weight:700;min-height:2.9em;display:inline-flex;align-items:center;justify-content:center;gap:.5em}
+.neben{background:var(--flaeche);color:var(--hell);border:1px solid var(--flaeche-rand);border-radius:var(--r);padding:.75em 1.1em;font-weight:600;min-height:2.9em;display:inline-flex;align-items:center;justify-content:center;gap:.5em}
+.ico{background:none;border:0;width:2.75em;height:2.75em;display:inline-grid;place-items:center;border-radius:var(--r-klein);color:var(--hell)}
+.ico:hover,.neben:hover{background:var(--flaeche-hover)}
+.leer{flex:1}
+.top{display:flex;align-items:center;gap:.5em;padding:.6em .75em;min-height:3.5em}
+.top h2{font-size:1.15em;font-weight:700;flex:1}
+.top .pos{flex:1;text-align:center;color:var(--hell-2);font-size:.95em}
+.serie{display:inline-flex;align-items:center;gap:.25em;background:var(--flaeche);border-radius:2em;padding:.3em .8em .3em .55em;font-weight:700;color:var(--blitz);min-width:3.6em;justify-content:center}
+.serie b{color:var(--hell)}
+.serie span{color:var(--hell-2);font-weight:600;font-size:.85em}
+button.serie{border:0;min-height:2.4em}
+button.serie:hover{background:var(--flaeche-hover)}
+.rumpf{flex:1;overflow:auto;padding:0 1em 1em;-webkit-overflow-scrolling:touch}
+.hinweis{font-size:.8em;color:var(--hell-2)}
+.unsichtbar{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== LAYOUT =====
+   Handyansicht (Hochformat) und Beameransicht (Querformat ab 900 Pixel Breite).
+   Beide nutzen dieselben Bausteine und unterscheiden sich nur in Anordnung und Größe. */
+
+/* Start und Menü */
+.start{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4em;padding:2em;text-align:center}
+.logo{display:flex;align-items:center;gap:.35em;font-weight:800;letter-spacing:-.02em}
+.logo svg{width:1.1em;height:1.1em}
+.start .logo{font-size:2.6em}
+.untertitel{color:var(--hell-2);font-size:1.1em}
+.start .haupt{font-size:1.2em;padding:.8em 2.2em}
+.version{text-align:center;font-size:.75em;color:var(--hell-2);padding:0 0 1em}
+.warnung{background:var(--flaeche);border:1px solid var(--blitz);border-radius:var(--r);padding:.7em 1em;font-size:.85em;max-width:28em}
+.wahl{display:grid;gap:.9em;padding:.5em 1em}
+.app.beamer .wahl{grid-template-columns:1fr 1fr;gap:1em;padding:.5em 2em}
+.gross{background:var(--karte);color:var(--tinte);border:0;border-radius:var(--r-gross);padding:1.3em;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:.2em 1em;align-items:center;min-height:6.5em}
+.gross .ikon{grid-row:span 2;color:var(--primaer)}
+.gross .ikon svg{width:2.6em;height:2.6em}
+.gross b{font-size:1.4em}
+.gross span{color:var(--tinte-2);font-size:.9em}
+.neben-reihe{display:grid;grid-template-columns:1fr 1fr;gap:.6em;padding:.9em 1em}
+.app.beamer .neben-reihe{grid-template-columns:repeat(5,1fr);padding:1em 2em}
+.neben-reihe .neben{flex-direction:column;gap:.3em;font-size:.9em;padding:.8em .4em}
+.kacheln{display:grid;gap:.75em}
+.app.beamer .kacheln{grid-template-columns:1fr 1fr;padding:0 1em}
+.kachel{background:var(--karte);color:var(--tinte);border:0;border-radius:var(--r);padding:1em 1.1em;text-align:left;display:flex;flex-direction:column;gap:.25em;min-height:5.2em}
+.kachel b{font-size:1.15em;display:flex;align-items:center;gap:.4em}
+.kachel span{font-size:.88em;color:var(--tinte-2)}
+.kachel.bald{background:transparent;border:1.5px dashed var(--strich);color:var(--hell-2);cursor:default}
+.kachel.bald b{color:var(--hell)}
+.kachel.bald span{color:var(--hell-2)}
+.etikett{font-size:.7em;font-weight:700;border-radius:1em;padding:.15em .6em;background:var(--flaeche);color:var(--hell-2);border:1px solid var(--strich)}
+.kachel:not(.bald) .etikett{background:var(--blitz);color:var(--tinte);border:0}
+
+/* Spiel */
+.spiel{flex:1;display:flex;flex-direction:column;gap:.75em;padding:.9em 1em 1em;overflow:hidden}
+.app.beamer .spiel{padding:.9em 1.2em .8em;gap:.6em}
+/* Stabiles Layout: Das Urteil sitzt als Pille auf der Oberkante der Fragekarte und verschiebt nichts. */
+.frage-box{position:relative;flex:none;max-height:45%;display:flex;flex-direction:column}
+.app.beamer .frage-box{max-height:40%}
+.frage{background:var(--karte);color:var(--tinte);border-radius:var(--r-gross);padding:1.1em 1.2em;font-size:1.3em;font-weight:650;line-height:1.3;white-space:pre-line;overflow-wrap:anywhere;overflow:auto;min-height:0}
+.app.beamer .frage{font-size:1.5em;padding:.75em 1em}
+.standby .frage{flex:none}
+.urteil{position:absolute;top:0;left:1.5em;transform:translateY(-50%);z-index:1;display:inline-flex;align-items:center;gap:.35em;font-size:.87em;font-weight:700;border-radius:2em;padding:.2em .8em;box-shadow:0 0 0 .2em var(--grund);white-space:nowrap}
+.app.beamer .urteil{font-size:1em}
+.urteil.ok{background:var(--richtig);color:#fff}.urteil.no{background:var(--falsch);color:#fff}
+.opts{display:grid;gap:.55em}
+.app.beamer .opts{grid-template-columns:1fr 1fr;gap:.6em .7em}
+.spiel .opts{flex:1 1 0;min-height:0;grid-template-rows:repeat(4,minmax(3.6em,7.2em));align-content:start}
+.app.beamer .spiel .opts{grid-template-rows:repeat(2,minmax(2.9em,5.8em))}
+.opt{display:flex;align-items:center;gap:.8em;width:100%;min-height:3.6em;background:var(--knopf);color:var(--tinte)!important;border:2px solid var(--knopf-rand);border-radius:var(--r);padding:.55em .9em .55em .6em;text-align:left;font-size:1.05em;font-weight:550;overflow:hidden}
+.app.beamer .opt{min-height:2.9em;font-size:1.2em}
+.opt:hover:not([disabled]):not(.teaser){border-color:var(--primaer)}
+.bu{flex:none;width:2em;height:2em;border-radius:50%;background:var(--primaer);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.9em}
+.tx{flex:1;white-space:pre-line;overflow-wrap:anywhere}
+.mk{flex:none;width:1em;text-align:center;font-weight:800;font-size:1.2em}
+.opt.ok{background:var(--richtig);border-color:var(--richtig);color:#fff!important}
+.opt.ok .bu{background:#fff;color:var(--richtig)}
+.opt.no{background:var(--falsch);border-color:var(--falsch);color:#fff!important}
+.opt.no .bu{background:#fff;color:var(--falsch)}
+.opt.ok-zeig{background:var(--richtig-h);border-color:var(--richtig);color:var(--tinte)!important}
+.opt.ok-zeig .bu{background:var(--richtig)}
+.opt.ok-zeig .mk{color:var(--richtig)}
+.opt.matt{background:var(--matt);border-color:var(--matt);color:var(--tinte-2)!important}
+.opt.matt .bu{background:var(--matt-bu)}
+.opt.weg{background:transparent;border:1.5px dashed var(--strich);color:var(--hell-2)!important;text-decoration:line-through}
+.opt.weg .bu{background:#3a4a8a;color:#fff}
+.opt[disabled]{cursor:default}
+.fuss{display:flex;align-items:center;gap:.6em;margin-top:auto;flex:none;min-height:3em}
+.app.beamer .fuss{height:4.9em}
+.app.beamer .fuss .erl{align-self:stretch;max-height:none}
+.fuss .haupt{flex:1}
+.app.beamer .fuss .haupt{flex:none;min-width:8em}
+.joker{display:inline-flex;align-items:center;gap:.45em;background:var(--flaeche);color:var(--blitz);border:1.5px solid var(--blitz);border-radius:2em;padding:.5em 1em;font-weight:800;min-height:2.75em}
+.joker small{color:var(--hell);font-weight:600;font-size:.8em}
+.joker[disabled]{border-color:var(--strich);color:var(--hell-2);cursor:default}
+.erl{flex:1;background:var(--flaeche);border-radius:var(--r);padding:.6em .9em;font-size:.78em;color:var(--hell);overflow:auto;max-height:6.2em;white-space:pre-line;overflow-wrap:anywhere}
+.erl h3{font-size:.9em;color:var(--blitz);margin-bottom:.2em}
+.app.handy .nur-beamer,.app.beamer .nur-handy{display:none!important}
+.tasten{font-size:.7em;color:var(--hell-2)}
+.app.auto-an{box-shadow:inset 0 0 0 .4em var(--blitz)}
+.app.auto-an .spiel{padding-bottom:3.2em}
+.autoband{position:absolute;left:.4em;right:.4em;bottom:.4em;z-index:4;background:var(--blitz);color:var(--tinte);font-weight:700;font-size:.9em;padding:.55em 1em;display:flex;align-items:center;justify-content:center;gap:.4em;cursor:pointer}
+.autoband svg path{fill:var(--tinte)}
+.noch{position:absolute;inset:0;z-index:5;background:rgba(6,10,30,.72);display:grid;place-items:center;padding:1.5em;cursor:pointer;text-align:center}
+.noch > div{display:flex;flex-direction:column;align-items:center;gap:.6em;max-width:20em;background:var(--grund);border:1px solid var(--flaeche-rand);border-radius:var(--r-gross);padding:1.3em 1.6em;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.noch .ring{width:4.2em;height:4.2em;border-radius:50%;border:.3em solid var(--blitz);display:grid;place-items:center;font-size:1.6em;font-weight:800;color:var(--hell)}
+.noch h2{font-size:1.5em;color:var(--hell)}
+.noch p{color:var(--hell)}
+.noch .hinweis{color:var(--hell-2)}
+
+/* Listen, Statistik, Einstellungen */
+.liste{background:var(--karte);color:var(--tinte);border-radius:var(--r);overflow:hidden}
+.app.beamer .liste,.app.beamer .eng{max-width:30em;margin-left:auto;margin-right:auto;width:100%}
+.zeile{display:grid;grid-template-columns:2.2em 1fr auto;gap:.6em;align-items:center;padding:.7em 1em;border-top:1px solid var(--linie)}
+.zeile:first-child{border-top:0}
+.zeile .rang{font-weight:800;text-align:center;border-radius:50%;width:1.9em;height:1.9em;display:grid;place-items:center;background:#e7ebf7}
+.zeile:nth-child(-n+3) .rang{background:var(--blitz)}
+.zeile b{overflow-wrap:anywhere}
+.zeile small{display:block;color:var(--tinte-2);font-size:.8em}
+.zeile .wert{font-weight:800;font-size:1.15em}
+.leerliste{padding:1em;color:var(--tinte-2);font-size:.92em}
+.loesch{background:var(--falsch-h);color:var(--falsch)!important;border:0;border-radius:var(--r-klein);width:2.4em;height:2.4em;display:grid;place-items:center;flex:none}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:.6em;margin-bottom:.8em}
+.app.beamer .kpis{grid-template-columns:repeat(4,1fr)}
+.kpi{background:var(--karte);color:var(--tinte);border-radius:var(--r);padding:.8em 1em}
+.kpi b{display:block;font-size:1.7em;line-height:1.1}
+.kpi span{font-size:.82em;color:var(--tinte-2)}
+.balken{background:var(--karte);color:var(--tinte);border-radius:var(--r);padding:.9em 1em}
+.balken h3{font-size:.95em;margin-bottom:.6em}
+.saeulen{display:flex;align-items:flex-end;gap:2px;height:6em}
+.saeulen i{flex:1;background:var(--primaer);border-radius:2px 2px 0 0;min-height:2px}
+.saeulen i.heute{background:var(--blitz)}
+.achse{display:flex;justify-content:space-between;font-size:.75em;color:var(--tinte-2);margin-top:.3em}
+.chips{display:flex;gap:.4em;flex-wrap:wrap;margin-bottom:.8em}
+.chip{background:var(--flaeche);border:1px solid var(--strich);color:var(--hell);border-radius:2em;padding:.35em .9em;font-size:.85em;min-height:2.2em}
+.chip[aria-pressed=true]{background:var(--hell);color:var(--tinte)}
+.gruppe{margin-bottom:1em}
+.gruppe h3{font-size:.8em;color:var(--hell-2);font-weight:700;margin:0 0 .4em .2em}
+.feld{display:flex;align-items:center;gap:.8em;padding:.75em 1em;border-top:1px solid var(--linie);min-height:3.3em}
+.feld:first-child{border-top:0}
+.feld .lab{flex:1}
+.feld .lab small{display:block;color:var(--tinte-2);font-size:.8em}
+.schalter{position:relative;width:3em;height:1.75em;border-radius:1em;background:#8d97b8;border:0;flex:none;padding:0}
+.schalter::after{content:"";position:absolute;top:.2em;left:.2em;width:1.35em;height:1.35em;border-radius:50%;background:#fff;transition:left .15s}
+.schalter[aria-checked=true]{background:var(--primaer)}
+.schalter[aria-checked=true]::after{left:1.45em}
+.feld input[type=range]{width:8em;accent-color:var(--primaer)}
+.feld select{font:inherit;font-size:max(16px,.9em);border:1px solid var(--knopf-rand);border-radius:var(--r-klein);padding:.4em;background:#fff;color:var(--tinte)}
+.spaeter{display:inline-block;white-space:nowrap;margin-left:.5em;padding:.1em .55em;border-radius:1em;background:var(--blitz);color:var(--tinte);font-size:.7em;font-weight:700;vertical-align:middle}
+.textknopf{background:none;border:0;color:var(--primaer)!important;font-weight:700;padding:.4em .2em;min-height:2.6em;display:inline-flex;align-items:center;gap:.4em;text-align:left}
+.textknopf.rot{color:var(--falsch)!important}
+.radio{width:1.3em;height:1.3em;border-radius:50%;border:2px solid #6f799c;flex:none;display:grid;place-items:center}
+.radio.an{border-color:var(--primaer)}
+.radio.an::after{content:"";width:.65em;height:.65em;border-radius:50%;background:var(--primaer)}
+.waehlbar{display:flex;align-items:center;gap:.8em;flex:1;background:none;border:0;padding:0;text-align:left;color:var(--tinte)!important;min-height:2.6em}
+
+/* Namenseingabe und Standby */
+.ergebnis{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1em;padding:1.5em;text-align:center;overflow:auto}
+.app.beamer .ergebnis{max-width:24em;margin:0 auto;width:100%}
+.zahl{font-size:4.5em;font-weight:800;color:var(--blitz);line-height:1}
+.ergebnis input{font:inherit;font-size:max(16px,1em);width:100%;padding:.8em 1em;border-radius:var(--r);border:2px solid var(--knopf-rand);background:#fff;color:var(--tinte)}
+.ergebnis label{text-align:left;font-size:.9em;color:var(--hell-2);display:block;margin-bottom:.35em}
+.reihe{display:flex;gap:.6em}
+.reihe > *{flex:1}
+.standby{flex:1;display:flex;flex-direction:column;cursor:pointer;background:var(--grund);overflow:hidden}
+.standby .folie{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1em;padding:1.5em;text-align:center;min-height:0}
+.standby .logo{font-size:2.6em}
+.standby .teaser-box{display:flex;flex-direction:column;align-items:center;gap:1em;width:100%;max-width:24em}
+.app.beamer .standby .teaser-box{max-width:36em}
+.standby .frage{width:100%;max-height:none}
+.standby .opts{width:100%}
+.puls{color:var(--hell-2);animation:puls 2.4s ease-in-out infinite}
+@keyframes puls{50%{opacity:.55}}
+.punkte{display:flex;gap:.5em;justify-content:center;padding:1em}
+.punkte button{width:.75em;height:.75em;border-radius:50%;border:0;background:var(--strich);padding:0}
+.punkte button[aria-current=true]{background:var(--blitz)}
+.kennzahl{font-size:4em;font-weight:800;color:var(--blitz);line-height:1}
+
+/* Dialoge, Hinweise, Effekte */
+.schleier{position:absolute;inset:0;background:rgba(6,10,30,.65);display:flex;align-items:flex-end;justify-content:center;z-index:7}
+.app.beamer .schleier{align-items:center}
+.dialog{background:var(--karte);color:var(--tinte);border-radius:var(--r-gross) var(--r-gross) 0 0;padding:1.3em;width:100%;max-height:88%;overflow:auto;display:flex;flex-direction:column;gap:.8em;padding-bottom:max(1.3em, env(safe-area-inset-bottom))}
+.app.beamer .dialog{border-radius:var(--r-gross);max-width:24em}
+.app.beamer .dialog.breit{max-width:34em}
+.dialog h2{font-size:1.2em;display:flex;align-items:center;gap:.4em}
+.dialog p,.dialog li,.dialog td,.dialog th{font-size:.92em;color:var(--tinte-2)}
+.dialog ul,.dialog ol{margin:0;padding-left:1.2em}
+.dialog .neben{background:#e7ebf7;color:var(--tinte);border:0}
+.dialog .rot{background:var(--falsch);color:#fff!important}
+.dialog .ok-text{color:var(--richtig);font-weight:700}
+.dialog .no-text{color:var(--falsch);font-weight:700}
+.dialog .bericht{max-height:12em;overflow:auto;border:1px solid var(--linie);border-radius:var(--r-klein);padding:.5em .8em}
+.doku{display:flex;flex-direction:column;gap:.6em}
+.doku h1{font-size:1.25em;color:var(--tinte)}
+.doku h2{font-size:1.08em;color:var(--tinte);margin-top:.4em}
+.doku h3{font-size:.98em;color:var(--tinte);margin-top:.3em}
+.doku table{border-collapse:collapse;width:100%}
+.doku th,.doku td{border:1px solid var(--linie);padding:.3em .5em;text-align:left;vertical-align:top}
+.doku th{color:var(--tinte)}
+.toast{position:absolute;left:1em;right:1em;bottom:1.2em;background:var(--hell);color:var(--tinte);border-radius:var(--r);padding:.8em 1em;font-size:.9em;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:8;display:flex;gap:.6em;align-items:center}
+.toast .textknopf{margin-left:auto;flex:none}
+.app.beamer .toast{left:auto;right:1em;max-width:20em}
+.ebene{position:fixed;inset:0;pointer-events:none;z-index:9;font-family:var(--schrift);font-size:16px}
+.ebene.beamer{font-size:clamp(18px, min(2.03vw, 3.6vh), 44px)}
+.blitzfx{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;z-index:4;animation:blitzfx .9s ease-out forwards}
+.blitzfx svg{width:9em;height:9em}
+.blitzfx b{position:absolute;font-size:2em;color:var(--tinte);background:var(--blitz);border-radius:2em;padding:.2em .8em;margin-top:6.5em}
+@keyframes blitzfx{0%{opacity:0;transform:scale(.6)}20%{opacity:1;transform:scale(1.05)}70%{opacity:1}100%{opacity:0;transform:scale(1)}}
+.opt.ok.neu{animation:pop .35s ease-out}
+.opt.no.neu{animation:wackel .4s ease-in-out}
+@keyframes pop{50%{transform:scale(1.03)}}
+@keyframes wackel{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.opt.ok.neu,.opt.no.neu,.blitzfx,.puls{animation:none!important}.blitzfx{display:none}.schalter::after{transition:none}}
+
+/* Selbsttest */
+.testseite{position:fixed;inset:0;overflow:auto;background:#fff;color:#121a3a;font:15px/1.45 var(--schrift);padding:1.5em;z-index:20}
+.testseite h1{font-size:1.4em;margin:0 0 .5em}
+.testseite li{margin:.15em 0}
+.testseite .gut{color:#0e6630}
+.testseite .schlecht{color:#a81c28;font-weight:700}
+</style>
+</head>
+<body>
+<div class="app handy" id="app" aria-live="off"></div>
+<div class="ebene" id="ebene" aria-hidden="true"></div>
+<noscript><p style="color:#fff;font-family:sans-serif;padding:2em">Hirnblitz braucht JavaScript. Bitte im Browser aktivieren.</p></noscript>
+<script>
+"use strict";
+/* Gemeinsamer Namensraum. Jeder Abschnitt hängt seine Funktionen an QZ an.
+   Klassische Skriptdatei statt JavaScript-Modulen, weil Module bei lokal geöffneter Datei blockiert werden. */
+const QZ = {};
+
+/* ===== VERSION =====
+   Versionsnummer der herunterladbaren App (V-01 bis V-04). Vor der Freigabe 0.x, erste Freigabe 1.0.
+   Sichtbar auf dem Startbildschirm und im Bildschirm Info. */
+QZ.VERSION = "0.2";
+QZ.STAND = "Dezember 2026";
+
+/* ===== HILFEN =====
+   Bausteine für die Oberfläche, Zufall, Prüfsumme und Datumsformate.
+   el() baut Elemente; Text kommt immer als Textknoten in die Seite, nie als HTML. */
+QZ.hilfen = (() => {
+  function el(tag, attr, ...kinder){
+    const e = document.createElement(tag);
+    if(attr) for(const [k, v] of Object.entries(attr)){
+      if(v === null || v === undefined || v === false) continue;
+      if(k === "klasse") e.className = v;
+      else if(k === "text") e.textContent = v;
+      else if(k === "bei") for(const [art, fn] of Object.entries(v)) e.addEventListener(art, fn);
+      else if(k === "stil") e.setAttribute("style", v);
+      else if(k === "wert") e.value = v;
+      else e.setAttribute(k, v === true ? "" : v);
+    }
+    anhaengen(e, kinder);
+    return e;
+  }
+  function anhaengen(e, kinder){
+    for(const k of kinder){
+      if(k === null || k === undefined || k === false) continue;
+      if(Array.isArray(k)) anhaengen(e, k);
+      else if(k instanceof Node) e.appendChild(k);
+      else e.appendChild(document.createTextNode(String(k)));
+    }
+  }
+  function zufallInt(n){ return Math.floor(Math.random() * n); }
+  function mischen(a){
+    for(let i = a.length - 1; i > 0; i--){ const j = zufallInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+  /* FNV-1a, 32 Bit, als achtstellige Hexzahl. Dient als Fragen-ID. */
+  function fnv1a(text){
+    let h = 0x811c9dc5;
+    for(let i = 0; i < text.length; i++){ h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return h.toString(16).padStart(8, "0");
+  }
+  /* Vergleichsform für Antworten und Fragen: ohne Rand-Leerzeichen, Groß- und Kleinschreibung egal. */
+  function vergleichsform(t){ return String(t).trim().replace(/\s+/g, " ").toLocaleLowerCase("de"); }
+  function tagSchluessel(d = new Date()){
+    const z = n => String(n).padStart(2, "0");
+    return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate());
+  }
+  function datumDe(schluessel){
+    const [j, m, t] = String(schluessel).slice(0, 10).split("-");
+    return t + "." + m + "." + j;
+  }
+  function zahlDe(n, stellen = 0){
+    return Number(n).toLocaleString("de-DE", { minimumFractionDigits: stellen, maximumFractionDigits: stellen });
+  }
+  function herunterladen(dateiname, text, typ = "text/markdown;charset=utf-8"){
+    const url = URL.createObjectURL(new Blob([text], { type: typ }));
+    const a = el("a", { href: url, download: dateiname, stil: "display:none" });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  }
+  return { el, zufallInt, mischen, fnv1a, vergleichsform, tagSchluessel, datumDe, zahlDe, herunterladen };
+})();
+const { el } = QZ.hilfen;
+
+/* ===== SPEICHER =====
+   Lesen und Schreiben im localStorage des Geräts (S-03). Schlüssel mit Präfix qz1., die Ziffer ist die Schemaversion.
+   Ist der Speicher gesperrt oder voll, läuft die App weiter und hält die Daten nur bis zum Schließen. */
+QZ.speicher = (() => {
+  const PRAEFIX = "qz1.";
+  const fluechtig = {};
+  let verfuegbar = true, warnung = null;
+  try{ localStorage.setItem(PRAEFIX + "probe", "1"); localStorage.removeItem(PRAEFIX + "probe"); }
+  catch(e){ verfuegbar = false; }
+  function lies(schluessel, standard){
+    try{
+      const roh = verfuegbar ? localStorage.getItem(PRAEFIX + schluessel) : fluechtig[schluessel];
+      return roh == null ? standard : JSON.parse(roh);
+    }catch(e){ return standard; }
+  }
+  function schreib(schluessel, wert){
+    const roh = JSON.stringify(wert);
+    fluechtig[schluessel] = roh;
+    if(!verfuegbar) return false;
+    try{ localStorage.setItem(PRAEFIX + schluessel, roh); return true; }
+    catch(e){ if(warnung) warnung(e); return false; }
+  }
+  function loesch(schluessel){
+    delete fluechtig[schluessel];
+    try{ if(verfuegbar) localStorage.removeItem(PRAEFIX + schluessel); }catch(e){}
+  }
+  /* Nur für den Selbsttest: Daten ab jetzt nur im Arbeitsspeicher halten, der Gerätespeicher bleibt unberührt. */
+  function _nurFluechtig(){ verfuegbar = false; for(const k of Object.keys(fluechtig)) delete fluechtig[k]; }
+  return { lies, schreib, loesch, verfuegbar: () => verfuegbar, beiFehler: fn => { warnung = fn; }, _nurFluechtig };
+})();
+
+/* ===== ZIP =====
+   Liest das Verzeichnis eines ZIP-Archivs und entpackt einzelne Einträge.
+   Gepackte Einträge entpackt der Browser selbst (DecompressionStream "deflate-raw"), ohne Fremdbibliothek.
+   Grenzen: 5 MB Dateigröße, 50 MB entpackt. Verschlüsselte Archive und ZIP64 werden abgelehnt. */
+QZ.zip = (() => {
+  const MAX_DATEI = 5 * 1024 * 1024, MAX_ENTPACKT = 50 * 1024 * 1024;
+  class ZipFehler extends Error {}
+  function verzeichnis(puffer){
+    const b = new Uint8Array(puffer), d = new DataView(puffer);
+    if(b.length > MAX_DATEI) throw new ZipFehler("Die Datei ist größer als 5 MB.");
+    let ende = -1;
+    for(let i = b.length - 22; i >= Math.max(0, b.length - 65557); i--){
+      if(d.getUint32(i, true) === 0x06054b50){ ende = i; break; }
+    }
+    if(ende < 0) throw new ZipFehler("Die Datei ist keine gültige Excel-Datei (kein ZIP-Archiv).");
+    const anzahl = d.getUint16(ende + 10, true), groesse = d.getUint32(ende + 12, true), start = d.getUint32(ende + 16, true);
+    if(anzahl === 0xffff || start === 0xffffffff || groesse === 0xffffffff) throw new ZipFehler("Dieses Archivformat (ZIP64) wird nicht unterstützt.");
+    const eintraege = new Map();
+    let p = start, summe = 0;
+    for(let n = 0; n < anzahl; n++){
+      if(p + 46 > b.length || d.getUint32(p, true) !== 0x02014b50) throw new ZipFehler("Das Verzeichnis der Excel-Datei ist beschädigt.");
+      const flags = d.getUint16(p + 8, true), methode = d.getUint16(p + 10, true);
+      const gepackt = d.getUint32(p + 20, true), entpackt = d.getUint32(p + 24, true);
+      const nl = d.getUint16(p + 28, true), xl = d.getUint16(p + 30, true), kl = d.getUint16(p + 32, true);
+      const lokal = d.getUint32(p + 42, true);
+      const name = new TextDecoder("utf-8").decode(b.subarray(p + 46, p + 46 + nl));
+      if(flags & 1) throw new ZipFehler("Die Datei ist verschlüsselt. Bitte ohne Kennwort speichern.");
+      if(gepackt === 0xffffffff || entpackt === 0xffffffff || lokal === 0xffffffff) throw new ZipFehler("Dieses Archivformat (ZIP64) wird nicht unterstützt.");
+      summe += entpackt;
+      if(summe > MAX_ENTPACKT) throw new ZipFehler("Die Datei ist entpackt größer als 50 MB.");
+      eintraege.set(name, { name, methode, gepackt, entpackt, lokal });
+      p += 46 + nl + xl + kl;
+    }
+    return { b, d, eintraege };
+  }
+  async function entpacke(archiv, name){
+    const e = archiv.eintraege.get(name);
+    if(!e) return null;
+    const { b, d } = archiv;
+    if(d.getUint32(e.lokal, true) !== 0x04034b50) throw new ZipFehler("Ein Eintrag der Excel-Datei ist beschädigt.");
+    const beginn = e.lokal + 30 + d.getUint16(e.lokal + 26, true) + d.getUint16(e.lokal + 28, true);
+    const daten = b.subarray(beginn, beginn + e.gepackt);
+    if(e.methode === 0) return daten;
+    if(e.methode !== 8) throw new ZipFehler("Unbekanntes Packverfahren in der Excel-Datei.");
+    if(typeof DecompressionStream === "undefined") throw new ZipFehler("Dieser Browser kann Excel-Dateien nicht entpacken. Bitte den Browser aktualisieren oder eine CSV-Datei verwenden.");
+    const strom = new Blob([daten]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    const leser = strom.getReader(), teile = [];
+    let laenge = 0;
+    for(;;){
+      const { done, value } = await leser.read();
+      if(done) break;
+      laenge += value.length;
+      if(laenge > MAX_ENTPACKT){ leser.cancel(); throw new ZipFehler("Die Datei ist entpackt größer als 50 MB."); }
+      teile.push(value);
+    }
+    const ganz = new Uint8Array(laenge);
+    let o = 0; for(const t of teile){ ganz.set(t, o); o += t.length; }
+    return ganz;
+  }
+  return { verzeichnis, entpacke, ZipFehler, MAX_DATEI };
+})();
+
+/* ===== XLSX =====
+   Wandelt das erste Tabellenblatt einer Excel-Datei in Zeilen um. Liest Text aus der gemeinsamen Textliste
+   (sharedStrings.xml) und direkt aus der Zelle (inlineStr). Ein Blatt „Info“ liefert den Katalognamen (A1 „Katalogname“, B1 Name).
+   Blätter „Info“ und „Theme“ gelten nie als Fragenblatt. */
+QZ.xlsx = (() => {
+  const NICHT_FRAGEN = ["info", "theme"];
+  function xml(bytes){
+    const doc = new DOMParser().parseFromString(new TextDecoder("utf-8").decode(bytes), "application/xml");
+    if(doc.getElementsByTagName("parsererror").length) throw new QZ.zip.ZipFehler("Die Excel-Datei enthält fehlerhaftes XML.");
+    return doc;
+  }
+  const alle = (knoten, name) => Array.from(knoten.getElementsByTagNameNS("*", name));
+  function text(knoten){
+    /* Text eines <si>- oder <is>-Elements, auch bei Formatierungsabschnitten (<r><t>). Lautschrift (<rPh>) zählt nicht. */
+    return alle(knoten, "t").filter(t => !t.closest || !t.parentNode || t.parentNode.localName !== "rPh").map(t => t.textContent).join("");
+  }
+  function spaltenIndex(adresse){
+    const m = /^([A-Z]+)/.exec(adresse || "");
+    if(!m) return -1;
+    let n = 0; for(const c of m[1]) n = n * 26 + (c.charCodeAt(0) - 64);
+    return n - 1;
+  }
+  function zahlText(roh){
+    const n = Number(roh);
+    if(!isFinite(n)) return String(roh);
+    return String(Number(n.toPrecision(15))).replace(".", ",");
+  }
+  function pfad(ziel){
+    if(ziel.startsWith("/")) return ziel.slice(1);
+    const teile = ("xl/" + ziel).split("/"), aus = [];
+    for(const t of teile){ if(t === "..") aus.pop(); else if(t !== ".") aus.push(t); }
+    return aus.join("/");
+  }
+  async function blattLesen(archiv, name, gemeinsam){
+    const bytes = await QZ.zip.entpacke(archiv, name);
+    if(!bytes) throw new QZ.zip.ZipFehler("Ein Tabellenblatt fehlt in der Excel-Datei.");
+    const doc = xml(bytes), zeilen = [];
+    let laufend = 0;
+    for(const row of alle(doc, "row")){
+      const nr = Number(row.getAttribute("r")) || laufend + 1;
+      laufend = nr;
+      const zellen = [];
+      let spalte = -1;
+      for(const c of alle(row, "c")){
+        const idx = c.hasAttribute("r") ? spaltenIndex(c.getAttribute("r")) : spalte + 1;
+        spalte = idx;
+        const typ = c.getAttribute("t") || "n";
+        const v = alle(c, "v")[0], wert = v ? v.textContent : "";
+        let inhalt;
+        if(typ === "s") inhalt = gemeinsam[Number(wert)] ?? "";
+        else if(typ === "inlineStr"){ const is = alle(c, "is")[0]; inhalt = is ? text(is) : ""; }
+        else if(typ === "str") inhalt = wert;
+        else if(typ === "b") inhalt = wert === "1" ? "WAHR" : "FALSCH";
+        else if(typ === "e") inhalt = { fehler: wert || "#FEHLER" };
+        else inhalt = wert === "" ? "" : zahlText(wert);
+        zellen[idx] = inhalt;
+      }
+      for(let i = 0; i < zellen.length; i++) if(zellen[i] === undefined) zellen[i] = "";
+      zeilen.push({ nr, zellen });
+    }
+    return zeilen;
+  }
+  async function lesen(puffer){
+    const archiv = QZ.zip.verzeichnis(puffer);
+    const mappe = await QZ.zip.entpacke(archiv, "xl/workbook.xml");
+    if(!mappe) throw new QZ.zip.ZipFehler("Die Datei ist keine gültige Excel-Datei (Arbeitsmappe fehlt).");
+    const relBytes = await QZ.zip.entpacke(archiv, "xl/_rels/workbook.xml.rels");
+    const ziele = {};
+    if(relBytes) for(const r of alle(xml(relBytes), "Relationship")) ziele[r.getAttribute("Id")] = pfad(r.getAttribute("Target"));
+    const blaetter = alle(xml(mappe), "sheet").map(s => {
+      let rid = null;
+      for(const a of Array.from(s.attributes)) if(a.localName === "id") rid = a.value;
+      return { name: s.getAttribute("name") || "", pfad: ziele[rid] };
+    });
+    const ssBytes = await QZ.zip.entpacke(archiv, "xl/sharedStrings.xml");
+    const gemeinsam = ssBytes ? alle(xml(ssBytes), "si").map(text) : [];
+    const fragenBlatt = blaetter.find(b => !NICHT_FRAGEN.includes(b.name.trim().toLowerCase()));
+    if(!fragenBlatt || !fragenBlatt.pfad) throw new QZ.zip.ZipFehler("Kein Tabellenblatt mit Fragen gefunden.");
+    const zeilen = await blattLesen(archiv, fragenBlatt.pfad, gemeinsam);
+    let katalogname = "";
+    const info = blaetter.find(b => b.name.trim().toLowerCase() === "info");
+    if(info && info.pfad){
+      const iz = await blattLesen(archiv, info.pfad, gemeinsam);
+      const erste = iz.find(z => z.nr === 1);
+      if(erste && String(erste.zellen[0] ?? "").trim().toLowerCase() === "katalogname" && typeof erste.zellen[1] === "string") katalogname = erste.zellen[1].trim();
+    }
+    return { zeilen, katalogname, blatt: fragenBlatt.name };
+  }
+  return { lesen, spaltenIndex };
+})();
+
+/* ===== CSV =====
+   Liest CSV nach RFC 4180 mit Semikolon oder Komma. Trennzeichen aus der Kopfzeile.
+   Kodierung: zuerst UTF-8, bei ungültigen Zeichen Windows-1252 (Standard von Excel unter Windows). */
+QZ.csv = (() => {
+  function dekodieren(bytes){
+    let b = bytes;
+    if(b[0] === 0xef && b[1] === 0xbb && b[2] === 0xbf) b = b.subarray(3);
+    try{ return { text: new TextDecoder("utf-8", { fatal: true }).decode(b), kodierung: "UTF-8" }; }
+    catch(e){ return { text: new TextDecoder("windows-1252").decode(b), kodierung: "Windows-1252" }; }
+  }
+  function trennzeichen(text){
+    let semi = 0, komma = 0, inQ = false;
+    for(let i = 0; i < text.length; i++){
+      const c = text[i];
+      if(c === '"') inQ = !inQ;
+      else if(!inQ && (c === "\n" || c === "\r")) break;
+      else if(!inQ && c === ";") semi++;
+      else if(!inQ && c === ",") komma++;
+    }
+    return komma > semi ? "," : ";";
+  }
+  function zerlegen(text){
+    if(text.charCodeAt(0) === 0xfeff) text = text.slice(1);
+    const t = trennzeichen(text), zeilen = [];
+    let feld = "", zeile = [], inQ = false, i = 0, nr = 1, hatInhalt = false;
+    const feldEnde = () => { zeile.push(feld); feld = ""; };
+    const zeileEnde = () => { feldEnde(); zeilen.push({ nr, zellen: zeile }); zeile = []; nr++; hatInhalt = false; };
+    while(i < text.length){
+      const c = text[i];
+      if(inQ){
+        if(c === '"'){ if(text[i + 1] === '"'){ feld += '"'; i += 2; continue; } inQ = false; i++; continue; }
+        feld += c; i++; continue;
+      }
+      if(c === '"' && feld === ""){ inQ = true; hatInhalt = true; i++; continue; }
+      if(c === t){ feldEnde(); hatInhalt = true; i++; continue; }
+      if(c === "\r" || c === "\n"){ zeileEnde(); i += (c === "\r" && text[i + 1] === "\n") ? 2 : 1; continue; }
+      feld += c; hatInhalt = true; i++;
+    }
+    if(hatInhalt || feld !== "" || zeile.length) zeileEnde();
+    return { zeilen, trennzeichen: t };
+  }
+  function lesen(puffer){
+    const { text, kodierung } = dekodieren(new Uint8Array(puffer));
+    const { zeilen, trennzeichen: t } = zerlegen(text);
+    return { zeilen, kodierung, trennzeichen: t };
+  }
+  return { lesen, zerlegen, dekodieren };
+})();
+
+/* ===== KATALOG =====
+   Prüft eingelesene Zeilen nach dem Katalogformat (K-01, K-04), legt Fragen an und verwaltet die Kataloge.
+   Spalten: A Frage, B richtig, C–E falsch (Pflicht), F–H falsch (optional), I humorvoll, J Erläuterung, ab K ignoriert.
+   Katalog-ID aus dem Dateinamen ohne Endung und ohne Versionsendung „_v“ mit Zahl (K-03). */
+QZ.katalog = (() => {
+  const H = QZ.hilfen, SP = "ABCDEFGHIJ";
+  const MIN_FRAGEN = 2;
+  const istZahl = t => /^[-+]?\d{1,3}(\.\d{3})*(,\d+)?$|^[-+]?\d+([.,]\d+)?$/.test(t);
+  function frageId(f, r){ return H.fnv1a(f.trim() + "\u241f" + r.trim()); }
+
+  function pruefen(zeilen){
+    const fragen = [], fehler = [], hinweise = [], gesehen = new Map();
+    for(const { nr, zellen } of zeilen){
+      if(nr === 1) continue;
+      const z = [];
+      let fehlerwert = null;
+      for(let i = 0; i < 10; i++){
+        const v = zellen[i];
+        if(v && typeof v === "object" && v.fehler){ fehlerwert = fehlerwert || { spalte: SP[i], wert: v.fehler }; z.push(""); }
+        else z.push(v == null ? "" : String(v).trim());
+      }
+      const restLeer = zellen.slice(10).every(v => v == null || (typeof v === "string" && v.trim() === ""));
+      if(!fehlerwert && z.every(v => v === "") && restLeer) continue;
+      if(fehlerwert){ fehler.push({ zeile: nr, grund: `Fehlerwert ${fehlerwert.wert} in Spalte ${fehlerwert.spalte}` }); continue; }
+      if(!z[0]){ fehler.push({ zeile: nr, grund: "Frage fehlt (Spalte A)" }); continue; }
+      if(!z[1]){ fehler.push({ zeile: nr, grund: "richtige Antwort fehlt (Spalte B)" }); continue; }
+      const fehlt = [2, 3, 4].filter(i => !z[i]);
+      if(fehlt.length){ fehler.push({ zeile: nr, grund: `falsche Antwort in Spalte ${fehlt.map(i => SP[i]).join(", ")} fehlt` }); continue; }
+      const fk = H.vergleichsform(z[0]);
+      if(gesehen.has(fk)){ fehler.push({ zeile: nr, grund: `doppelte Frage (wie Zeile ${gesehen.get(fk)}), nur das erste Vorkommen zählt` }); continue; }
+      const belegt = new Map([[H.vergleichsform(z[1]), "B"]]), falsch = [];
+      for(let i = 2; i <= 7; i++){
+        if(!z[i]) continue;
+        const k = H.vergleichsform(z[i]);
+        if(belegt.has(k)){ hinweise.push({ zeile: nr, text: `falsche Antwort in Spalte ${SP[i]} entspricht Spalte ${belegt.get(k)} und wird nicht verwendet` }); continue; }
+        belegt.set(k, SP[i]); falsch.push(z[i]);
+      }
+      let humor = z[8];
+      if(humor && belegt.has(H.vergleichsform(humor))){
+        hinweise.push({ zeile: nr, text: `humorvolle Antwort in Spalte I entspricht Spalte ${belegt.get(H.vergleichsform(humor))} und wird nicht verwendet` });
+        humor = "";
+      }
+      if(falsch.length < 3){ fehler.push({ zeile: nr, grund: "weniger als drei verschiedene falsche Antworten" }); continue; }
+      gesehen.set(fk, nr);
+      if([z[1], ...falsch, humor].some(t => t && istZahl(t))) hinweise.push({ zeile: nr, text: "rein numerische Antworten. Bitte prüfen, ob Excel daraus ein Datum gemacht hat." });
+      fragen.push({ id: frageId(z[0], z[1]), f: z[0], r: z[1], w: falsch, h: humor, e: z[9] });
+    }
+    return { fragen, fehler, hinweise };
+  }
+
+  function basisName(dateiname){
+    return String(dateiname).replace(/\.[^.]*$/, "").replace(/_v\d+$/i, "").trim() || "Katalog";
+  }
+  function idAusDateiname(dateiname){ return "datei:" + basisName(dateiname).toLocaleLowerCase("de"); }
+
+  async function einlesen(datei){
+    if(datei.size > QZ.zip.MAX_DATEI) throw new QZ.zip.ZipFehler("Die Datei ist größer als 5 MB.");
+    const puffer = await datei.arrayBuffer();
+    const endung = (/\.([^.]+)$/.exec(datei.name) || [])[1]?.toLowerCase();
+    let roh, quelle;
+    if(endung === "csv" || endung === "txt"){
+      roh = QZ.csv.lesen(puffer);
+      quelle = `CSV, Kodierung ${roh.kodierung}, Trennzeichen „${roh.trennzeichen}“`;
+    } else if(endung === "xlsx" || endung === "xlsm"){
+      roh = await QZ.xlsx.lesen(puffer);
+      quelle = `Tabellenblatt „${roh.blatt}“ gelesen`;
+    } else throw new QZ.zip.ZipFehler("Bitte eine Excel-Datei (.xlsx) oder CSV-Datei (.csv) wählen.");
+    const ergebnis = pruefen(roh.zeilen);
+    return {
+      ...ergebnis, quelle, datei: datei.name,
+      id: idAusDateiname(datei.name),
+      name: roh.katalogname || basisName(datei.name),
+      genugFragen: ergebnis.fragen.length >= MIN_FRAGEN
+    };
+  }
+
+  /* Verwaltung: eingebauter Standard plus importierte Kataloge im Speicher. */
+  let standard = null;
+  function setzeStandard(daten){
+    standard = { id: daten.id, name: daten.name, eingebaut: true,
+      fragen: daten.fragen.map(q => ({ id: frageId(q.f, q.r), f: q.f, r: q.r, w: q.w.slice(), h: q.h || "", e: q.e || "" })) };
+  }
+  function importierte(){ return QZ.speicher.lies("kataloge", { liste: [] }).liste || []; }
+  function alle(){ return [standard, ...importierte()]; }
+  function hole(id){ return alle().find(k => k.id === id) || null; }
+  function aktivId(){ const id = QZ.einstellungen.wert("katalog"); return hole(id) ? id : standard.id; }
+  function aktiv(){ return hole(aktivId()); }
+  function setzeAktiv(id){ QZ.einstellungen.setze("katalog", id); }
+  function speichern(bericht){
+    const liste = importierte().filter(k => k.id !== bericht.id);
+    liste.push({ id: bericht.id, name: bericht.name, datei: bericht.datei, eingebaut: false, importiert: new Date().toISOString(), fragen: bericht.fragen });
+    return QZ.speicher.schreib("kataloge", { liste });
+  }
+  function loeschen(id){
+    if(id === standard.id) return false;
+    QZ.speicher.schreib("kataloge", { liste: importierte().filter(k => k.id !== id) });
+    QZ.ziehung.vergiss(id);
+    if(QZ.einstellungen.wert("katalog") === id) setzeAktiv(standard.id);
+    return true;
+  }
+  return { pruefen, einlesen, basisName, idAusDateiname, frageId, setzeStandard, alle, hole, aktiv, aktivId, setzeAktiv, speichern, loeschen, MIN_FRAGEN };
+})();
+
+/* ===== STANDARDKATALOG =====
+   Eingebauter Standardkatalog „IT-Weihnachtsquiz“ (K-03), eine Frage pro Block.
+   f Frage, r richtige Antwort, w ernsthafte falsche Antworten, h humorvolle Antwort, e Erläuterung/Quelle.
+   Quelle: Fragenkatalog_IT-Weihnachtsquiz_GDWS_v2.xlsx (Katalogformat v3). */
+const STANDARDKATALOG = {
+  id: "standard",
+  name: "IT-XMAS-Quiz der WSV",
+  fragen: [
+    {
+      f: "Welche künstliche Wasserstraße ist nach Zahl der Schiffe die meistbefahrene der Welt?",
+      r: "Nord-Ostsee-Kanal",
+      w: ["Mittellandkanal", "Panamakanal", "Dortmund-Ems-Kanal", "Rhein-Main-Donau-Kanal", "Elbe-Seitenkanal", "Korinth-Kanal"],
+      h: "Ärmelkanal",
+      e: "2025 passierten 22.262 Schiffe den NOK. Er gilt als meistbefahrene künstliche Wasserstraße der Welt. Quelle: GDWS-Jahresbilanz NOK 2025 (yacht.de, 22.02.2026); BMV-Pressemitteilung 058/2025"
+    },
+    {
+      f: "Wie lang ist die Kanalbrücke Magdeburg, die den Mittellandkanal über die Elbe führt?",
+      r: "918 Meter",
+      w: ["91,8 Meter", "1.180 Meter", "1.450 Meter", "612 Meter", "765 Meter", "2.180 Meter"],
+      h: "1.337 Meter",
+      e: "Längste Kanalbrücke der Welt, eröffnet am 10.10.2003. Der Bau begann schon 1934 und ruhte dann jahrzehntelang. Quelle: Guinness World Records; structurae.net"
+    },
+    {
+      f: "Seit wann hebt das alte Schiffshebewerk Niederfinow Schiffe?",
+      r: "Seit 1934",
+      w: ["Seit 1871", "Seit 1955", "Seit 1912", "Seit 1899", "Seit 1968", "Seit 1921"],
+      h: "Seit 1404",
+      e: "In Betrieb seit 21.03.1934, ältestes noch arbeitendes Schiffshebewerk Deutschlands. Seit 04.10.2022 arbeitet daneben das neue Hebewerk Niederfinow Nord. Quelle: ingenieur.de (10.07.2025); berlin.de"
+    },
+    {
+      f: "Wie viele Höhenmeter überwinden die Schiffshebewerke in Niederfinow?",
+      r: "36 Meter",
+      w: ["6 Meter", "48 Meter", "18 Meter", "72 Meter", "24 Meter", "110 Meter"],
+      h: "36 Kilometer",
+      e: "Der Trog bringt die Schiffe in rund fünf Minuten zwischen Oderbruch und Schorfheider Platte hinauf oder hinunter. Quelle: ingenieur.de (10.07.2025); berlin.de"
+    },
+    {
+      f: "Wie viele Kilometer Binnenwasserstraßen betreut die WSV ungefähr?",
+      r: "Rund 7.300 km",
+      w: ["Rund 730 km", "Rund 9.800 km", "Rund 4.200 km", "Rund 12.500 km", "Rund 5.600 km", "Rund 18.000 km"],
+      h: "Rund 2.412 km",
+      e: "Dazu kommen rund 23.000 km² Seewasserstraßen. Quelle: WSV-Broschüre „Für lebendige Wasserstraßen“; BT-Drs. 20/6752"
+    },
+    {
+      f: "Die Seewasserstraßen des Bundes umfassen rund 23.000 km². Welches Bundesland ist ungefähr so groß?",
+      r: "Mecklenburg-Vorpommern",
+      w: ["Saarland", "Brandenburg", "Schleswig-Holstein", "Thüringen", "Sachsen", "Nordrhein-Westfalen"],
+      h: "Ostfriesland",
+      e: "Mecklenburg-Vorpommern hat rund 23.300 km², Brandenburg rund 29.700 km². Quelle: WSV-Broschüre „Für lebendige Wasserstraßen“; Statistische Ämter des Bundes und der Länder"
+    },
+    {
+      f: "Wie viele Schleusen und Wehre an Bundeswasserstraßen waren Anfang 2026 älter als 100 Jahre?",
+      r: "205",
+      w: ["12", "150", "320", "95", "260", "410"],
+      h: "0815",
+      e: "Weitere 88 Anlagen sind 90 bis 100 Jahre alt. Quelle: BT-Drs. 21/5465 (Antwort der Bundesregierung, Stand Januar 2026)"
+    },
+    {
+      f: "Wie hieß der Nord-Ostsee-Kanal bei seiner Eröffnung 1895?",
+      r: "Kaiser-Wilhelm-Kanal",
+      w: ["Hanse-Kanal", "Kaiser-Friedrich-Kanal", "Bismarck-Kanal", "Eiderkanal", "Reichskanal", "Holstein-Kanal"],
+      h: "Kaiser-Wilhelm-Gedächtniskanal",
+      e: "Seit 1948 heißt er in Deutschland Nord-Ostsee-Kanal, international weiterhin Kiel Canal. Quelle: WSV-Broschüre „Der Nord-Ostsee-Kanal“; Statista"
+    },
+    {
+      f: "Wie viele Messstellen hat das hydrologische Messnetz der WSV, das größte in Deutschland, ungefähr?",
+      r: "Rund 2.000",
+      w: ["Rund 200", "Rund 5.000", "Rund 800", "Rund 1.200", "Rund 3.500", "Rund 12.000"],
+      h: "Rund 404",
+      e: "Die Messwerte fließen unter anderem in PEGELONLINE und ELWIS. Quelle: BMV, Themenseite „Hydrologie“"
+    },
+    {
+      f: "Wie viele Schiffe fuhren 2025 durch den Nord-Ostsee-Kanal?",
+      r: "Rund 22.000",
+      w: ["Rund 2.200", "Rund 35.000", "Rund 14.000", "Rund 48.000", "Rund 9.000", "Rund 28.000"],
+      h: "Rund 1.024",
+      e: "Genau 22.262 Schiffe mit 69,4 Mio. Ladungstonnen; 2024 waren es noch 24.866. Quelle: GDWS-Jahresbilanz 2025 (yacht.de, 22.02.2026; verkehrsrundschau.de, 13.04.2026)"
+    },
+    {
+      f: "Wo hat die Generaldirektion Wasserstraßen und Schifffahrt (GDWS) ihren Sitz?",
+      r: "Bonn",
+      w: ["Hamburg", "Koblenz", "Kiel", "Berlin", "Mainz", "Duisburg"],
+      h: "Bad Schleusingen",
+      e: "Bei der Gründung 2013 kamen Außenstellen in Kiel, Aurich, Hannover, Münster, Mainz, Würzburg und Magdeburg dazu. Quelle: Deutscher Bundestag, hib 2016"
+    },
+    {
+      f: "Seit wann gibt es die GDWS?",
+      r: "Seit 2013",
+      w: ["Seit 1949", "Seit 2016", "Seit 2005", "Seit 1990", "Seit 2020", "Seit 1998"],
+      h: "Seit dem 31.02.2011",
+      e: "Zum 01.05.2013 ersetzte sie die bisherigen sieben Wasser- und Schifffahrtsdirektionen. Quelle: BMV, „Reform der WSV“; BT-Drs. 18/726"
+    },
+    {
+      f: "Zu welchem Bundesministerium gehört die WSV?",
+      r: "Bundesministerium für Verkehr",
+      w: ["Bundesministerium der Finanzen", "Bundesministerium für Digitales und Staatsmodernisierung", "Bundesministerium des Innern", "Bundesministerium der Verteidigung", "Bundesministerium für Wirtschaft und Energie", "Bundesministerium für Gesundheit"],
+      h: "Bundesministerium für Schleusen und Häfen",
+      e: "Seit 2025 heißt das Haus wieder Bundesministerium für Verkehr (BMV); die Digitalthemen gingen an das neue BMDS. Quelle: Wissenschaftliche Dienste des Bundestages, WD 5-100-25; bmv.de"
+    },
+    {
+      f: "Wie viele Beschäftigte hat die WSV ungefähr?",
+      r: "Rund 12.500",
+      w: ["Rund 1.200", "Rund 18.000", "Rund 6.000", "Rund 25.000", "Rund 3.500", "Rund 9.000"],
+      h: "Rund 4.711",
+      e: "Das BMV nennt nach der Ämterreform rund 12.000 Fachleute in 17 Ämtern, eine WSV-Broschüre von 2023 ca. 12.500. Quelle: bmv.de; WSV-Broschüre „Leitzentralen“ (2023)"
+    },
+    {
+      f: "Wofür steht ELWIS?",
+      r: "Elektronischer Wasserstraßen-Informationsservice",
+      w: ["Europäisches Leitsystem für Wasser und Schifffahrt", "Elektronisches Wasserstands-Informationssystem", "Elektronisches Lotsen- und Warninformationssystem", "Europäisches Leit- und Wegeinformationssystem", "Elektronisches Leitwerk für Inlandschifffahrt", "Einheitliches Lade- und Wartesystem"],
+      h: "Elektronischer Leuchtturm-Wichtel-Informationsservice",
+      e: "ELWIS informiert Schifffahrt und Freizeitkapitäne über Wasserstände, Sperrungen und Bekanntmachungen, auf Wunsch per E-Mail-Abo. Quelle: BMV, Themenseite „Hydrologie“"
+    },
+    {
+      f: "Was zeigt PEGELONLINE?",
+      r: "Aktuelle Wasserstände an Bundeswasserstraßen",
+      w: ["Staumeldungen der Autobahn GmbH", "Schiffspositionen per AIS", "Wetterwarnungen des Deutschen Wetterdienstes", "Sperrungen von Schleusen und Brücken", "Liegeplätze in Binnenhäfen", "Fahrpläne der Fahrgastschifffahrt"],
+      h: "Aktuelle Füllstände aller Kaffeemaschinen",
+      e: "PEGELONLINE ist das gewässerkundliche Informationssystem der WSV und liefert Daten auch über offene Schnittstellen. Quelle: BMV, Themenseite „Hydrologie“; opendata.hessen.de"
+    },
+    {
+      f: "Welche Bundesanstalt untersucht Wasserbauwerke für die WSV im Modellversuch?",
+      r: "Bundesanstalt für Wasserbau (BAW)",
+      w: ["Bundesanstalt für Straßenwesen (BASt)", "Bundesanstalt für Gewässerkunde (BfG)", "Bundesamt für Seeschifffahrt und Hydrographie (BSH)", "Bundesanstalt für Materialforschung und -prüfung (BAM)", "Physikalisch-Technische Bundesanstalt (PTB)", "Bundesanstalt für Geowissenschaften und Rohstoffe (BGR)"],
+      h: "Bundesanstalt für Badewannenversuche (BAB)",
+      e: "Die BAW in Karlsruhe und Hamburg testet etwa Schleusen in maßstäblichen Modellen. Die BfG in Koblenz ist für Gewässerkunde und Ökologie zuständig. Quelle: baw.de; bafg.de"
+    },
+    {
+      f: "Wofür sorgt die EU-Richtlinie 2005/44/EG auf Binnenwasserstraßen?",
+      r: "Einheitliche Binnenschifffahrtsinformationsdienste (RIS)",
+      w: ["Einheitliche Lotsenpflicht in der EU", "Abgasnormen für Binnenschiffe", "Einheitliche Schiffsführerpatente in der EU", "Gemeinsame Maut auf Binnenwasserstraßen", "Mindestbesatzung auf Binnenschiffen", "Einheitliche Schleusenzeiten in der EU"],
+      h: "Einheitliche Weihnachtsbeleuchtung an Deck",
+      e: "RIS bündelt unter anderem Fahrwasserinformationen, elektronische Binnenschifffahrtskarten und Inland AIS. Quelle: Richtlinie 2005/44/EG (EUR-Lex)"
+    },
+    {
+      f: "In welchem Jahr stellte Konrad Zuse die Z3 vor, den ersten funktionsfähigen programmgesteuerten Rechner?",
+      r: "1941",
+      w: ["1965", "1938", "1949", "1936", "1955", "1952"],
+      h: "1337",
+      e: "Vorgestellt am 12.05.1941 in Berlin. 1938 entstand die mechanische Vorgängerin Z1, die nie zuverlässig lief. Quelle: Deutsches Museum; Konrad-Zuse-Gesellschaft"
+    },
+    {
+      f: "Wer klebte 1947 eine Motte als ersten „echten Bug“ ins Logbuch?",
+      r: "Das Team um Grace Hopper",
+      w: ["Bill Gates", "John von Neumann", "Alan Turing", "Ada Lovelace", "Konrad Zuse", "Das Team um John Mauchly"],
+      h: "Der Kammerjäger von Harvard",
+      e: "Die Motte steckte in einem Relais des Harvard Mark II (Logbuch vom 09.09.1947). Das Wort „Bug“ für technische Fehler war schon vorher üblich. Quelle: Smithsonian National Museum of American History"
+    },
+    {
+      f: "Wann kam die erste E-Mail in Deutschland an?",
+      r: "1984",
+      w: ["1995", "1979", "1989", "1991", "1972", "1986"],
+      h: "1001",
+      e: "Am 03.08.1984, ausgerechnet im Orwell-Jahr, empfing Michael Rotert an der Universität Karlsruhe eine Willkommensmail aus dem US-Netz CSNET. Quelle: KIT, Pressemitteilung „40 Jahre E-Mail in Deutschland“"
+    },
+    {
+      f: "Welche Länderdomain war für die DDR vorgesehen, ging aber nie offiziell ans Netz?",
+      r: ".dd",
+      w: [".eu", ".ddr", ".gdr", ".de", ".dr", ".dt"],
+      h: ".fax",
+      e: ".de wurde am 05.11.1986 eingetragen, unter den ersten Domains war uni-dortmund.de. .dd lief nur intern, etwa als uni-jena.dd. Länderdomains haben immer zwei Buchstaben. Quelle: DENIC; Berliner Kurier"
+    },
+    {
+      f: "Wonach ist die Programmiersprache Python benannt?",
+      r: "Nach einer britischen Comedytruppe",
+      w: ["Nach einem NASA-Programm", "Nach der Würgeschlange Python", "Nach einem griechischen Drachen", "Nach dem Kürzel eines Uni-Projekts", "Nach einem britischen Rennwagen", "Nach dem Haustier des Erfinders"],
+      h: "Nach einer Schlange vor der Kaffeemaschine",
+      e: "Guido van Rossum las beim Start 1989 gerade Drehbücher von „Monty Python's Flying Circus“. Quelle: Python-FAQ (docs.python.org)"
+    },
+    {
+      f: "Welches Tier ist das Maskottchen von Linux?",
+      r: "Ein Pinguin",
+      w: ["Ein Elefant", "Ein Gnu", "Ein Delfin", "Ein Fuchs", "Ein Kamel", "Ein Kater"],
+      h: "Ein Rentier",
+      e: "Der Pinguin heißt Tux und stammt von 1996. Das Gnu gehört zum GNU-Projekt, der Elefant zu PHP und PostgreSQL. Quelle: linuxfoundation.org; gnu.org"
+    },
+    {
+      f: "Welcher Heimcomputer ist laut Guinness World Records das meistverkaufte Computer-Einzelmodell?",
+      r: "Commodore 64",
+      w: ["Apple Lisa", "Sinclair ZX Spectrum", "Amiga 500", "Atari 800 XL", "Apple II", "Schneider CPC 464"],
+      h: "Commodore 404",
+      e: "Der C64 kam 1982 auf den Markt; Schätzungen reichen von 12,5 bis 17 Mio. verkauften Geräten. Quelle: Guinness World Records"
+    },
+    {
+      f: "Welches deutsche Unternehmen bot 1968 die „Rollkugel“ an, eine der ersten Computermäuse?",
+      r: "Telefunken",
+      w: ["Märklin", "Siemens", "Nixdorf", "AEG", "Zuse KG", "Grundig"],
+      h: "Tchibo",
+      e: "Die Rollkugel RKS 100-86 von Rainer Mallebrein gehörte zum Großrechner TR 440 und kostete 5.200 D-Mark. Quelle: Computer History Museum; Universität Hamburg"
+    },
+    {
+      f: "Wo entstand das World Wide Web?",
+      r: "Am CERN bei Genf",
+      w: ["Im Silicon Valley", "Am Fraunhofer-Institut in Erlangen", "Am MIT in Cambridge", "Am Xerox PARC in Palo Alto", "An der Universität Stanford", "An der Universität Karlsruhe"],
+      h: "Im Keller einer Bonner Behörde",
+      e: "Tim Berners-Lee schlug es 1989 vor, 1991 ging die erste Website online. In Erlangen entstand dagegen das MP3-Format. Quelle: home.cern; fraunhofer.de"
+    },
+    {
+      f: "Wo steht laut Guinness World Records das größte Computermuseum der Welt?",
+      r: "In Paderborn",
+      w: ["In Wolfsburg", "In Mountain View (Kalifornien)", "In München", "In Kassel", "In Berlin", "In London"],
+      h: "In Bielefeld",
+      e: "Das Heinz Nixdorf MuseumsForum zeigt unter anderem die Telefunken-Rollkugel. Quelle: hnf.de; Guinness World Records"
+    },
+    {
+      f: "Wann zeigte Douglas Engelbart Maus, Hypertext und Videokonferenz erstmals öffentlich („Mother of All Demos“)?",
+      r: "Dezember 1968",
+      w: ["Dezember 1998", "Dezember 1978", "Dezember 1958", "Oktober 1968", "Dezember 1973", "März 1984"],
+      h: "Dezember 2001",
+      e: "Die Vorführung fand am 09.12.1968 in San Francisco statt, wenige Wochen nachdem Telefunken seine Rollkugel vorgestellt hatte. Quelle: Stanford University, MouseSite; Computer History Museum"
+    },
+    {
+      f: "Für welche Maschine schrieb Ada Lovelace 1843 das erste veröffentlichte Computerprogramm?",
+      r: "Analytical Engine",
+      w: ["ENIAC", "Difference Engine", "Z3", "Jacquard-Webstuhl", "Harvard Mark I", "Pascaline"],
+      h: "Analytical Spekulatius-Engine",
+      e: "Beide Engines stammten von Charles Babbage; das Programm berechnete Bernoulli-Zahlen. Gebaut wurde die Analytical Engine nie. Quelle: Science Museum London"
+    },
+    {
+      f: "Was bedeutet der HTTP-Statuscode 404?",
+      r: "Seite nicht gefunden",
+      w: ["Alles in Ordnung", "Zugriff verweigert", "Interner Serverfehler", "Zu viele Anfragen", "Seite dauerhaft verschoben", "Zeitüberschreitung"],
+      h: "Seite im Weihnachtsurlaub",
+      e: "200 bedeutet „OK“, 403 „Forbidden“, also Zugriff verweigert. Quelle: RFC 9110 (IETF)"
+    },
+    {
+      f: "Welcher HTTP-Statuscode lautet „I'm a teapot“?",
+      r: "418",
+      w: ["429", "402", "451", "503", "410", "409"],
+      h: "1225",
+      e: "Ein Aprilscherz von 1998 (RFC 2324, Hyper Text Coffee Pot Control Protocol). 402 heißt „Payment Required“, 429 „Too Many Requests“. Quelle: RFC 2324; RFC 9110"
+    },
+    {
+      f: "Woher hat „Spam“ als Wort für Werbe-Mails seinen Namen?",
+      r: "Von singenden Wikingern bei Monty Python",
+      w: ["Vom Namen des ersten Spammers", "Vom Kürzel „Send Phenomenal Amounts of Mail“", "Vom Namen eines frühen Mailprogramms", "Vom Namen eines Usenet-Forums", "Vom englischen Slangwort für Abfall", "Von einem Tippfehler für „Scam“"],
+      h: "Vom Geräusch eines überlasteten Postfachs",
+      e: "Im Sketch von 1970 singen Wikinger so lange „Spam“, bis kein Gespräch mehr möglich ist. Das Kürzel wurde erst nachträglich erfunden. Quelle: Merriam-Webster"
+    },
+    {
+      f: "Woher stammt der Name des Netzwerkbefehls „ping“?",
+      r: "Vom Klang eines U-Boot-Sonars",
+      w: ["Vom Tischtennis", "Vom Kürzel „Packet Internet Groper“", "Vom Signalton eines Faxgeräts", "Vom Namen eines Testservers", "Vom Morsezeichen für „Antwort“", "Vom Radar der Flugsicherung"],
+      h: "Vom Geräusch der Mikrowelle",
+      e: "Mike Muuss benannte das Programm 1983 nach dem Sonar-Klang; die Abkürzung entstand erst später. Quelle: Mike Muuss, „The Story of the PING Program“"
+    },
+    {
+      f: "Wie viele Bit hat ein Byte?",
+      r: "8",
+      w: ["10", "4", "16", "2", "32", "7"],
+      h: "42",
+      e: "4 Bit heißen „Nibble“, also Knabberhappen. Quelle: IEC 80000-13"
+    },
+    {
+      f: "Was steckt hinter dem Kürzel CAPTCHA?",
+      r: "Ein Test, der Menschen von Computern unterscheidet",
+      w: ["Ein Verschlüsselungsverfahren für Passwörter", "Ein Protokoll für die zentrale Anmeldung (Single Sign-on)", "Ein Verfahren zur Bildkompression", "Ein Prüfsummenverfahren für Downloads", "Ein Standard für barrierefreie Formulare", "Ein Schutzfilter für E-Mail-Anhänge"],
+      h: "Ein Test, der Glühwein von Punsch unterscheidet",
+      e: "Ausgeschrieben: „Completely Automated Public Turing test to tell Computers and Humans Apart“, entwickelt an der Carnegie Mellon University. Quelle: Carnegie Mellon University"
+    },
+    {
+      f: "Was meint der Support-Scherz „PEBKAC“?",
+      r: "Das Problem sitzt vor dem Bildschirm",
+      w: ["Der Prozessor ist überhitzt", "Pakete gehen im Backbone verloren", "Die Festplatte ist voll", "Das Backup ist beschädigt", "Ein Kabel ist nicht eingesteckt", "Der Akku ist leer"],
+      h: "Der Drucker hat schlechte Laune",
+      e: "Ausgeschrieben: „Problem Exists Between Keyboard And Chair“. Die deutsche Variante heißt „Layer-8-Problem“. Quelle: The Jargon File"
+    },
+    {
+      f: "Wie viele IPv4-Adressen gibt es theoretisch?",
+      r: "Rund 4,3 Milliarden",
+      w: ["65.536", "Rund 16,7 Millionen", "Rund 2,1 Milliarden", "Rund 18 Trillionen", "Rund 256 Millionen", "Rund 42 Milliarden"],
+      h: "Genau 640.000",
+      e: "Eine IPv4-Adresse hat 32 Bit, also 2³² Kombinationen. IPv6 mit 128 Bit bietet rund 340 Sextillionen. Quelle: RFC 791; RFC 8200"
+    },
+    {
+      f: "Welche Tastenkombination öffnet unter Windows direkt den Task-Manager?",
+      r: "Strg + Umschalt + Esc",
+      w: ["Alt + F4", "Strg + Alt + Entf", "Windows + R", "Strg + Umschalt + T", "Windows + X", "Strg + Esc"],
+      h: "Strg + Glühwein + Entf",
+      e: "Strg + Alt + Entf öffnet erst den Sicherheitsbildschirm, Alt + F4 schließt das aktive Fenster. Quelle: Microsoft Support, Tastenkombinationen in Windows"
+    },
+    {
+      f: "Welchen Standard-Port nutzt HTTPS?",
+      r: "443",
+      w: ["21", "80", "8080", "22", "25", "8443"],
+      h: "2412",
+      e: "Port 80 gehört zu unverschlüsseltem HTTP, Port 21 zu FTP. Quelle: IANA Service Name and Port Number Registry"
+    },
+    {
+      f: "Was ist ein „Heisenbug“?",
+      r: "Ein Fehler, der sich verändert, sobald man ihn untersucht",
+      w: ["Ein Virus aus einem Physiklabor", "Ein Fehler in Quantencomputern", "Ein Fehler in Verschlüsselungsverfahren", "Ein Fehler, der immer gleich auftritt", "Ein Speicherleck in Java-Programmen", "Eine Sicherheitslücke in Messgeräten"],
+      h: "Ein Käfer aus Heisenbergs Garten",
+      e: "Benannt nach Heisenbergs Unschärferelation; typisch für Timing-Fehler, die im Debugger verschwinden. Quelle: The Jargon File"
+    },
+    {
+      f: "Was beschreibt das Mooresche Gesetz?",
+      r: "Transistoren pro Chip verdoppeln sich etwa alle zwei Jahre",
+      w: ["Mehr Personal macht verspätete Projekte noch später", "Transistoren pro Chip verdoppeln sich etwa alle zehn Jahre", "Rechenleistung verzehnfacht sich jährlich", "Speicherpreise halbieren sich jedes Jahr", "Software wird schneller langsam als Hardware schnell", "Chipfläche halbiert sich alle zwei Jahre"],
+      h: "Tickets pro Admin verdoppeln sich etwa alle zwei Jahre",
+      e: "Gordon Moore nannte 1965 zunächst einen jährlichen Rhythmus und korrigierte 1975 auf zwei Jahre. Das Personal-Gesetz stammt von Fred Brooks. Quelle: Intel; Brooks, „The Mythical Man-Month“"
+    },
+    {
+      f: "Wofür steht die Abkürzung BSI?",
+      r: "Bundesamt für Sicherheit in der Informationstechnik",
+      w: ["Bundesinstitut für Software und Internet", "Bundesamt für Schutz der Informationsinfrastruktur", "Bundesinstitut für Sicherheitsinformatik", "Behörde für Sicherheit im Internet", "Bundesamt für System-Infrastruktur", "Bundesstelle für Informationssicherheit"],
+      h: "Bundesamt für Stolperfallen im Intranet",
+      e: "Das BSI sitzt in Bonn, wie die GDWS. Quelle: bsi.bund.de"
+    },
+    {
+      f: "In welchem Jahr wurde das BSI gegründet?",
+      r: "1991",
+      w: ["2001", "1986", "1995", "1979", "2009", "1990"],
+      h: "1984",
+      e: "Errichtet zum 01.01.1991 durch das BSI-Errichtungsgesetz. Quelle: bsi.bund.de, Geschichte des BSI"
+    },
+    {
+      f: "Welche Norm beschreibt international die Anforderungen an ein Informationssicherheits-Managementsystem?",
+      r: "ISO/IEC 27001",
+      w: ["DIN 5008", "ISO 9001", "ISO/IEC 20000", "ISO 31000", "ISO/IEC 27002", "DIN EN 50600"],
+      h: "ISO/IEC 12345",
+      e: "ISO 9001 regelt Qualitätsmanagement, DIN 5008 die Gestaltung von Geschäftsbriefen. Das BSI zertifiziert nach ISO 27001 auf Basis von IT-Grundschutz. Quelle: iso.org; bsi.bund.de"
+    },
+    {
+      f: "Wie viele Maßnahmen (Controls) enthält Anhang A der ISO/IEC 27001:2022?",
+      r: "93",
+      w: ["14", "114", "150", "72", "35", "200"],
+      h: "24",
+      e: "Die Fassung von 2013 hatte 114 Controls in 14 Abschnitten; 2022 wurden sie in 4 Themen neu geordnet. Quelle: ISO/IEC 27001:2022, Anhang A"
+    },
+    {
+      f: "Was ist Phishing?",
+      r: "Zugangsdaten über gefälschte Nachrichten abgreifen",
+      w: ["Festplatte gegen Lösegeld verschlüsseln", "Server durch Massenanfragen lahmlegen", "Netzwerkverkehr unbemerkt mitlesen", "Passwörter durch Ausprobieren knacken", "Schadcode in Werbebanner einbauen", "Webseiten mit Parolen verunstalten"],
+      h: "Fische mit gefälschten Ködern abgreifen",
+      e: "Das Kunstwort spielt auf „fishing“ an: Der Angreifer wirft einen Köder aus. Verschlüsseln gegen Lösegeld heißt Ransomware, Massenanfragen DDoS. Quelle: BSI, „Spam, Phishing & Co“"
+    },
+    {
+      f: "Womit befasst sich der BSI-Standard 200-4?",
+      r: "Business Continuity Management",
+      w: ["Datenschutz-Folgenabschätzung", "Risikoanalyse auf Basis von IT-Grundschutz", "Managementsysteme für Informationssicherheit", "IT-Grundschutz-Methodik", "Kryptografische Verfahren", "Sicherheit von Cloud-Diensten"],
+      h: "Plätzchendosen-Continuity-Management",
+      e: "200-1 regelt das ISMS, 200-2 die IT-Grundschutz-Methodik, 200-3 die Risikoanalyse. 200-4 löste den Standard 100-4 (Notfallmanagement) ab. Quelle: bsi.bund.de, BSI-Standards"
+    },
+    {
+      f: "Welche drei klassischen Schutzziele kennt die Informationssicherheit?",
+      r: "Vertraulichkeit, Integrität, Verfügbarkeit",
+      w: ["Schnelligkeit, Preis, Qualität", "Vertraulichkeit, Authentizität, Nachvollziehbarkeit", "Verfügbarkeit, Wartbarkeit, Skalierbarkeit", "Vertraulichkeit, Integrität, Authentizität", "Prävention, Detektion, Reaktion", "Identifikation, Authentisierung, Autorisierung"],
+      h: "Vertraulichkeit, Integrität, Vanillekipferl",
+      e: "Authentizität und Nachvollziehbarkeit gelten als erweiterte Schutzziele. Quelle: BSI, IT-Grundschutz-Kompendium, Glossar"
+    },
+    {
+      f: "Was ist eine Zero-Day-Schwachstelle?",
+      r: "Eine Lücke, für die es noch keinen Patch gibt",
+      w: ["Der erste Arbeitstag ohne Adminrechte", "Eine Lücke mit der CVSS-Bewertung 0", "Eine Lücke, die am selben Tag behoben wird", "Eine Lücke ohne bekannten Angriffsweg", "Ein Virus, der nur einen Tag aktiv ist", "Ein Fehler in der Datumsberechnung"],
+      h: "Ein Tag ohne ein einziges Ticket",
+      e: "Der Name bedeutet: Der Hersteller hatte null Tage Zeit, die Lücke zu schließen. CVSS 0,0 heißt dagegen „keine Schwere“. Quelle: BSI-Glossar; FIRST.org (CVSS)"
+    },
+    {
+      f: "In welchem BSI-Werk steht der Baustein OPS.1.1.3 „Patch- und Änderungsmanagement“?",
+      r: "IT-Grundschutz-Kompendium",
+      w: ["Bundeshaushaltsordnung", "C5-Kriterienkatalog", "BSI-Standard 200-1", "Technische Richtlinie TR-03116", "Mindeststandard des BSI", "ITIL 4 Foundation"],
+      h: "Kaffeevollautomaten-Kompendium",
+      e: "Das Kompendium gliedert seine Bausteine in Schichten wie ISMS, ORP, CON, OPS, DER, APP, SYS, IND, NET und INF. Quelle: BSI, IT-Grundschutz-Kompendium"
+    },
+    {
+      f: "Was versteht man unter Social Engineering?",
+      r: "Menschen manipulieren, um an Informationen zu kommen",
+      w: ["Programmierung von Social-Media-Plattformen", "Angriffe über Schnittstellen sozialer Netzwerke", "Automatisiertes Erraten von Passwörtern", "Auswertung von Nutzerdaten für Werbung", "Gestaltung benutzerfreundlicher Oberflächen", "Schulungen zur Informationssicherheit"],
+      h: "Netzwerke beim Glühwein knüpfen",
+      e: "Klassiker ist der falsche Anruf vom „IT-Support“, der nach dem Passwort fragt. Quelle: BSI, „Social Engineering“"
+    },
+    {
+      f: "Was meint „Dezemberfieber“ in der Verwaltung?",
+      r: "Das Ausgeben übriger Haushaltsmittel vor Jahresende",
+      w: ["Die Grippewelle vor Weihnachten", "Eine Häufung von Vergaben vor neuen Schwellenwerten", "Der Überstundenabbau vor dem Jahreswechsel", "Der Jahresendstress in Personalabteilungen", "Das Abrechnen aller Dienstreisen bis 31.12.", "Der Ansturm auf Urlaubsanträge im Dezember"],
+      h: "Das Glühwein-Hoch vor Weihnachten",
+      e: "Ursache ist die zeitliche Bindung der Haushaltsmittel: Was bis 31.12. nicht ausgegeben ist, verfällt grundsätzlich. Quelle: § 45 BHO"
+    },
+    {
+      f: "Wann beginnt und endet das Haushaltsjahr des Bundes?",
+      r: "1. Januar bis 31. Dezember",
+      w: ["1. Juli bis 30. Juni", "1. April bis 31. März", "1. Oktober bis 30. September", "1. März bis 28. Februar", "1. Februar bis 31. Januar", "1. September bis 31. August"],
+      h: "6. Dezember bis 5. Dezember",
+      e: "Das Haushaltsjahr ist das Kalenderjahr. Großbritannien rechnet dagegen ab dem 1. April. Quelle: § 4 BHO"
+    },
+    {
+      f: "Ab welchem Wert müssen oberste Bundesbehörden Liefer- und Dienstleistungen seit 2026 EU-weit ausschreiben?",
+      r: "140.000 €",
+      w: ["25.000 €", "216.000 €", "100.000 €", "431.000 €", "750.000 €", "1.000.000 €"],
+      h: "24.000 €",
+      e: "216.000 € gelten für sonstige öffentliche Auftraggeber, 5.404.000 € für Bauaufträge; alle Werte netto, gültig vom 01.01.2026 bis 31.12.2027. Quelle: BMWE, EU-Schwellenwerte; Delegierte VO (EU) 2025/2152"
+    },
+    {
+      f: "Wofür steht EVB-IT?",
+      r: "Ergänzende Vertragsbedingungen für IT",
+      w: ["Elektronische Verwaltungsbescheinigung IT", "Einheitliche Vergabebestimmungen für IT", "Erweiterte Vergaberegeln für Bundes-IT", "Europäische Vertragsbasis für IT", "Einkaufsverordnung für Behörden-IT", "Ergänzende Verwaltungsvorschriften IT"],
+      h: "Erst Verhandeln, Bestellen, Irgendwann Testen",
+      e: "Es gibt sie für einzelne Vertragstypen wie Kauf, System oder Cloud. Sie lösten die alten BVB ab. Quelle: cio.bund.de, EVB-IT"
+    },
+    {
+      f: "Wie heißt die zentrale elektronische Einkaufsplattform des Bundes für Rahmenverträge?",
+      r: "Kaufhaus des Bundes (KdB)",
+      w: ["Amazon Business Bund", "Bundesmarktplatz", "Bundesbeschaffungsportal (BBP)", "Zentrales Bestellportal Bund (ZBB)", "Bundeseinkauf Online (BEO)", "Behördenshop Deutschland (BSD)"],
+      h: "Wunschzettel des Bundes (WdB)",
+      e: "Über das KdB rufen Behörden Leistungen aus Rahmenverträgen zentraler Beschaffungsstellen ab, etwa des Beschaffungsamts des BMI in Bonn. Quelle: kdb.bund.de; bescha.bund.de"
+    },
+    {
+      f: "Welcher Haushaltsgrundsatz sorgt dafür, dass Mittel grundsätzlich nur im laufenden Jahr ausgegeben werden dürfen?",
+      r: "Jährlichkeit",
+      w: ["Wirtschaftlichkeit", "Gesamtdeckung", "Vollständigkeit", "Haushaltswahrheit", "Sparsamkeit", "Einzelveranschlagung"],
+      h: "Dezemberprinzip",
+      e: "Ausnahme sind übertragbare Ausgaben, die als Ausgabereste ins Folgejahr wandern dürfen. Quelle: § 45 BHO; § 19 BHO"
+    },
+    {
+      f: "Wofür steht UVgO?",
+      r: "Unterschwellenvergabeordnung",
+      w: ["Umsatzsteuer-Vergabeordnung", "Unionsvergabeordnung", "Unterschwellige Verfahrensordnung", "Unternehmensvergabeordnung", "Umweltvergabeordnung", "Universitätsvergabeordnung"],
+      h: "Unterwasservergabeordnung",
+      e: "Sie regelt Liefer- und Dienstleistungsvergaben unterhalb der EU-Schwellenwerte; oberhalb gilt die Vergabeverordnung (VgV). Quelle: UVgO; VgV"
+    },
+    {
+      f: "Wie lang ist die Mindestfrist für Angebote im offenen Verfahren nach VgV, ohne Verkürzung?",
+      r: "35 Tage",
+      w: ["10 Tage", "30 Tage", "52 Tage", "15 Tage", "21 Tage", "45 Tage"],
+      h: "24 Tage",
+      e: "Gerechnet ab Absendung der Auftragsbekanntmachung; bei elektronischer Angebotsabgabe darf sie um 5 Tage kürzer sein. Quelle: § 15 VgV"
+    },
+    {
+      f: "Was erlaubt eine Verpflichtungsermächtigung?",
+      r: "Verpflichtungen zulasten künftiger Jahre",
+      w: ["Dienstreisen ohne Reisekostenantrag", "Übertragung nicht verbrauchter Mittel", "Überschreitung bewilligter Ausgaben", "Ausgaben ohne Haushaltstitel", "Personaleinstellung ohne Planstelle", "Vergabe ohne Ausschreibung"],
+      h: "Weihnachtsfeiern bis ins Folgejahr",
+      e: "Typisch bei mehrjährigen IT-Verträgen. Das Übertragen von Mitteln heißt dagegen Ausgaberest. Quelle: § 6 und § 38 BHO; § 19 BHO"
+    },
+    {
+      f: "Was gilt, wenn der Bundeshaushalt am 1. Januar noch nicht beschlossen ist?",
+      r: "Vorläufige Haushaltsführung nach Art. 111 GG",
+      w: ["Der Vorjahreshaushalt gilt automatisch doppelt", "Alle Bundesbehörden schließen bis zum Beschluss", "Notbewilligung durch den Bundespräsidenten", "Ausgabesperre bis zum Beschluss", "Haushaltsführung durch den Bundesrat", "Weitergeltung des Finanzplans"],
+      h: "Vorläufige Plätzchenführung nach Art. 24 GG",
+      e: "Dann sind nur Ausgaben erlaubt, die für gesetzliche Aufgaben und rechtliche Verpflichtungen nötig sind. Einen „Shutdown“ wie in den USA gibt es nicht. Quelle: Art. 111 GG"
+    },
+    {
+      f: "Wofür stehen die Buchstaben der MoSCoW-Priorisierung?",
+      r: "Must, Should, Could, Won't have",
+      w: ["Meilenstein, Organisation, Scope, Controlling, Wert", "Must, Should, Can, Will", "Must, Should, Could, Will have", "Minimum, Scope, Cost, Workload", "Money, Scope, Cost, Workload", "Mandatory, Optional, Should, Won't"],
+      h: "Must, Should, Coffee, Won't have",
+      e: "Die kleinen o dienen nur der Aussprache. Die Methode stammt von Dai Clegg (Oracle, 1994). Quelle: Agile Business Consortium (DSDM)"
+    },
+    {
+      f: "Wie heißt das Vorgehensmodell, das der Bund für IT-Projekte bereitstellt?",
+      r: "V-Modell XT Bund",
+      w: ["ITIL", "PRINCE2", "Scrum", "HERMES", "PM²", "Wasserfallmodell Bund"],
+      h: "Y-Modell XT Bund",
+      e: "ITIL ist ein Rahmenwerk für IT-Servicemanagement, PRINCE2 eine britische Projektmanagementmethode. Quelle: cio.bund.de, V-Modell XT"
+    },
+    {
+      f: "Wofür steht „XT“ im V-Modell XT?",
+      r: "Extreme Tailoring",
+      w: ["Zehnte Version (römisch X)", "Extended Technology", "Extended Tailoring", "Cross-Team", "Expert Testing", "Extra Teams"],
+      h: "Xmas Time",
+      e: "Das Modell wird für jedes Projekt zugeschnitten. Vorgänger war das V-Modell 97. Quelle: cio.bund.de, Dokumentation V-Modell XT"
+    },
+    {
+      f: "Was beschreibt ein Lastenheft?",
+      r: "Die Anforderungen des Auftraggebers",
+      w: ["Den Projektplan mit allen Meilensteinen", "Die Umsetzung durch den Auftragnehmer", "Die Abnahmekriterien des Auftragnehmers", "Die Kosten- und Budgetplanung", "Die Risiken des Projekts", "Den Betrieb nach der Einführung"],
+      h: "Den Wunschzettel ans Christkind",
+      e: "Im Pflichtenheft beschreibt der Auftragnehmer, wie er die Anforderungen umsetzt. Quelle: DIN 69901-5; VDI 2519"
+    },
+    {
+      f: "Wofür steht das M in SMART-Zielen?",
+      r: "Messbar",
+      w: ["Modern", "Maßgeblich", "Machbar", "Motivierend", "Managebar", "Marktfähig"],
+      h: "Mittagspause",
+      e: "S spezifisch, M messbar, A attraktiv oder akzeptiert, R realistisch, T terminiert. Quelle: George T. Doran, Management Review (1981)"
+    },
+    {
+      f: "Seit wann muss die DSGVO angewendet werden?",
+      r: "Seit dem 25. Mai 2018",
+      w: ["Seit dem 1. Januar 2008", "Seit dem 24. Mai 2016", "Seit dem 1. Januar 2018", "Seit dem 25. Mai 2020", "Seit dem 1. Juli 2019", "Seit dem 1. Januar 2016"],
+      h: "Seit dem 1. April 2018",
+      e: "In Kraft trat sie bereits am 24.05.2016, verbindlich anzuwenden ist sie seit dem 25.05.2018. Quelle: Art. 99 DSGVO"
+    },
+    {
+      f: "Wofür steht FAIR bei Daten?",
+      r: "Findable, Accessible, Interoperable, Reusable",
+      w: ["Free, Anonymous, Integrated, Reliable", "Findable, Archived, Indexed, Reliable", "Fast, Available, Interlinked, Reliable", "Findable, Accessible, Integrated, Reliable", "Federated, Accessible, Interoperable, Reusable", "Formatted, Anonymised, Indexed, Retained"],
+      h: "Findable, Accessible, Interoperable, Rudolph",
+      e: "Die FAIR-Prinzipien wurden 2016 in der Zeitschrift „Scientific Data“ veröffentlicht. Quelle: Wilkinson et al., Scientific Data 3, 160018 (2016)"
+    },
+    {
+      f: "Wie viele Byte hat ein Kibibyte (KiB)?",
+      r: "1.024",
+      w: ["512", "1.000", "2.048", "1.042", "1.048.576", "8.192"],
+      h: "1.337",
+      e: "Ein Kilobyte (kB) hat nach SI 1.000 Byte. Die Binärpräfixe wie Kibi führte die IEC 1998 ein. Quelle: IEC 80000-13"
+    },
+    {
+      f: "Wo wurde „Stille Nacht, heilige Nacht“ 1818 erstmals aufgeführt?",
+      r: "In Oberndorf bei Salzburg",
+      w: ["In Nürnberg", "In Hallein", "In Salzburg", "In Mariazell", "In Innsbruck", "In Arnsdorf"],
+      h: "In Christkindl bei Steyr",
+      e: "Uraufführung am 24.12.1818 in der Kirche St. Nikola der Salzach-Schiffer; Text Joseph Mohr, Melodie Franz Xaver Gruber, der später in Hallein lebte. Quelle: Stille Nacht Gesellschaft (stillenacht.com)"
+    },
+    {
+      f: "Wer bringt in weiten Teilen Süddeutschlands traditionell die Geschenke?",
+      r: "Das Christkind",
+      w: ["Der Osterhase", "Der Weihnachtsmann", "Der Heilige Nikolaus", "Knecht Ruprecht", "Die Befana", "Väterchen Frost"],
+      h: "Der Paketbote",
+      e: "Martin Luther stellte das Christkind als Gabenbringer gegen den Heiligen Nikolaus; heute ist es vor allem im Süden verbreitet. Quelle: EKD, „Das Christkind“"
+    },
+    {
+      f: "Aus welcher Region stammt der Brauch des geschmückten Weihnachtsbaums?",
+      r: "Aus dem deutschsprachigen Raum",
+      w: ["Aus den USA", "Aus England", "Aus Skandinavien", "Aus Italien", "Aus Russland", "Aus den Niederlanden"],
+      h: "Aus dem Baumarkt",
+      e: "In England machten ihn Königin Victoria und ihr deutscher Ehemann Prinz Albert ab den 1840er-Jahren populär. Quelle: Deutsches Historisches Museum"
+    },
+    {
+      f: "Welche Stadt ist für ihre Lebkuchen weltberühmt?",
+      r: "Nürnberg",
+      w: ["Hamburg", "Aachen", "Lübeck", "Dresden", "Köln", "Bremen"],
+      h: "Neustadt an der Glühweinstraße",
+      e: "„Nürnberger Lebkuchen“ ist eine geschützte geografische Angabe der EU. Aachen ist für Printen bekannt. Quelle: EU-Register eAmbrosia"
+    },
+    {
+      f: "Wo spielt der Film „Kevin – Allein zu Haus“ (1990)?",
+      r: "Im Großraum Chicago",
+      w: ["In Los Angeles", "In New York", "In Boston", "In Seattle", "In Denver", "In Philadelphia"],
+      h: "In Springfield",
+      e: "Gedreht wurde im Vorort Winnetka; New York ist erst der Schauplatz von Teil 2. Quelle: IMDb"
+    },
+    {
+      f: "Aus welchen Ländern stammt der Film „Drei Haselnüsse für Aschenbrödel“ (1973)?",
+      r: "Tschechoslowakei und DDR",
+      w: ["Österreich und Schweiz", "Norwegen und Schweden", "Polen und DDR", "Tschechoslowakei und Österreich", "Ungarn und Tschechoslowakei", "Bundesrepublik und Tschechoslowakei"],
+      h: "Tschechoslowakei und Nordpol",
+      e: "Gedreht wurde unter anderem auf Schloss Moritzburg bei Dresden. 2021 kam eine norwegische Neuverfilmung ins Kino. Quelle: DEFA-Stiftung"
+    },
+    {
+      f: "Hat Coca-Cola den rot gekleideten Weihnachtsmann erfunden?",
+      r: "Nein, er trug schon vorher Rot",
+      w: ["Nein, das war die Deutsche Bundespost", "Ja, mit einer Werbekampagne 1931", "Ja, mit einem Werbeplakat 1886", "Nein, das war Pepsi", "Ja, Rot ist seit 1955 Pflicht", "Nein, das war ein US-Kaufhaus"],
+      h: "Nein, das war die IT-Abteilung",
+      e: "Die Kampagne mit Bildern von Haddon Sundblom ab 1931 machte das Bild weltbekannt, doch rote Weihnachtsmänner gab es schon im 19. Jahrhundert. Quelle: The Coca-Cola Company, „Coke Lore“"
+    },
+    {
+      f: "Als was entstand Rudolph, das Rentier mit der roten Nase, im Jahr 1939?",
+      r: "Als Werbefigur eines Kaufhauses",
+      w: ["Als Figur aus Grimms Märchen", "Als Disney-Zeichentrickfigur", "Als Figur eines Weihnachtslieds", "Als Maskottchen der US-Post", "Als Figur einer Radiosendung", "Als Comicfigur einer Zeitung"],
+      h: "Als Warnsymbol für Erkältung",
+      e: "Robert L. May schrieb die Geschichte für das US-Versandhaus Montgomery Ward. Quelle: Smithsonian Magazine"
+    },
+    {
+      f: "Rentiere, die im Dezember ein Geweih tragen, sind meist …",
+      r: "Weibchen",
+      w: ["Elche", "Männchen", "Leittiere der Herde", "Ältere Männchen", "Rentiere in Gefangenschaft", "Rothirsche"],
+      h: "Schokoladen-Rentiere",
+      e: "Männliche Rentiere werfen ihr Geweih nach der Brunft im Spätherbst ab, Weibchen behalten es bis zum Frühjahr. Quelle: Alaska Department of Fish and Game"
+    },
+    {
+      f: "Wofür steht das X in „Xmas“?",
+      r: "Für den griechischen Buchstaben Chi, Anfang von „Christos“",
+      w: ["Für eine unbekannte Variable", "Für das Kreuz", "Für das lateinische „Christus“", "Für die römische Zahl 10", "Für das englische Wort „Exchange“", "Für ein Symbol der Kirche"],
+      h: "Für einen Kuss unter dem Mistelzweig",
+      e: "Die Abkürzung ist seit Jahrhunderten belegt und kein moderner Werbetrick. Quelle: Merriam-Webster"
+    },
+    {
+      f: "Wie viele Geschenke kommen im Lied „The Twelve Days of Christmas“ insgesamt zusammen?",
+      r: "364",
+      w: ["12", "78", "144", "220", "450", "600"],
+      h: "1.225",
+      e: "Am zwölften Tag allein sind es 78 Geschenke; über alle zwölf Tage summiert sich das auf 364, fast eines pro Tag im Jahr. Quelle: eigene Rechnung (Summe der Dreieckszahlen 1 bis 12)"
+    },
+    {
+      f: "Welches Land schenkt London jedes Jahr den Weihnachtsbaum auf dem Trafalgar Square?",
+      r: "Norwegen",
+      w: ["Kanada", "Dänemark", "Schweden", "Finnland", "Island", "Deutschland"],
+      h: "Die Weihnachtsinsel",
+      e: "Oslo bedankt sich damit seit 1947 für die britische Unterstützung im Zweiten Weltkrieg. Quelle: Westminster City Council"
+    },
+    {
+      f: "Warum verwechseln Programmierer gern Halloween und Weihnachten?",
+      r: "Weil OCT 31 = DEC 25 ist",
+      w: ["Weil an beiden Tagen Wartungsfenster sind", "Weil HEX 31 = DEC 25 ist", "Weil BIN 31 = DEC 25 ist", "Weil OCT 25 = DEC 31 ist", "Weil ASCII 31 = 25 ist", "Weil beide im 4. Quartal liegen"],
+      h: "Weil BOO = HO HO HO ist",
+      e: "Oktal 31 ergibt dezimal 25 (3 × 8 + 1). Hexadezimal 31 wäre dezimal 49. Quelle: eigene Rechnung"
+    },
+    {
+      f: "Welcher Text stand 1992 in der ersten SMS der Welt?",
+      r: "„Merry Christmas“",
+      w: ["„Wo bist du?“", "„Hello World“", "„Frohes neues Jahr“", "„Test“", "„Happy Birthday“", "„Can you hear me?“"],
+      h: "„Bitte Drucker neu starten“",
+      e: "Neil Papworth schickte sie am 03.12.1992 von einem Computer an ein Vodafone-Handy. Quelle: Vodafone UK"
+    },
+    {
+      f: "Wo studierte der Autor des Christmas-Tree-Wurms, der 1987 weltweit Netze lahmlegte?",
+      r: "An der TU Clausthal",
+      w: ["Am MIT in Boston", "An der Universität Karlsruhe", "An der Universität Kiel", "An der TU München", "An der Universität Hamburg", "An der RWTH Aachen"],
+      h: "An der TU Tannenbaum",
+      e: "Das REXX-Skript malte einen Weihnachtsbaum und verschickte sich an alle Kontakte. Es verstopfte EARN, BITNET und IBMs internes VNET. Quelle: Kaspersky Encyclopedia, „Year 1987“; Wikipedia, „Christmas Tree EXEC“"
+    },
+    {
+      f: "Welches Lied wurde 1965 als erstes im Weltraum gespielt?",
+      r: "„Jingle Bells“",
+      w: ["„Space Oddity“", "„Stille Nacht“", "„Fly Me to the Moon“", "„White Christmas“", "„Twinkle, Twinkle, Little Star“", "„Amazing Grace“"],
+      h: "„Rudolph, the Red-Nosed Router“",
+      e: "Die Gemini-6-Crew meldete erst ein „UFO“ mit Schlitten und spielte dann auf Mundharmonika und Glöckchen. Quelle: Smithsonian National Air and Space Museum"
+    },
+    {
+      f: "Welche TCP-Flags sind beim „Xmas-Scan“ von nmap gesetzt?",
+      r: "FIN, PSH und URG",
+      w: ["Nur SYN", "SYN, FIN und RST", "ACK und PSH", "SYN und ACK", "Keine Flags", "Nur FIN"],
+      h: "LED, RGB und XMAS",
+      e: "Das Paket „leuchtet wie ein Christbaum“, daher der Name. Quelle: nmap-Referenzhandbuch, „Port Scanning Techniques“"
+    },
+    {
+      f: "Warum verfolgt die US-Luftverteidigung NORAD seit 1955 den Weihnachtsmann?",
+      r: "Wegen eines Druckfehlers in einer Kaufhausanzeige",
+      w: ["Auf Wunsch des US-Präsidenten", "Wegen eines Radar-Fehlalarms", "Wegen einer Wette zweier Offiziere", "Als Übung im Kalten Krieg", "Wegen eines Werbevertrags", "Wegen eines Kinderbriefs ans Militär"],
+      h: "Wegen eines Antrags auf Luftraumnutzung",
+      e: "Eine Kaufhausanzeige druckte statt der Santa-Hotline die Nummer der Kommandozentrale CONAD. Oberst Harry Shoup ließ den Kindern Auskunft geben. Quelle: noradsanta.org"
+    },
+    {
+      f: "Wer schmückte 1882 als Erster einen Baum mit elektrischen Lichterketten?",
+      r: "Edward H. Johnson, ein Partner Edisons",
+      w: ["Henry Ford", "Werner von Siemens", "Thomas Alva Edison", "Nikola Tesla", "George Westinghouse", "Emil Rathenau"],
+      h: "Rudolph, das Rentier mit der roten Nase",
+      e: "Johnson ließ 80 rote, weiße und blaue Glühbirnen an seinem Baum in New York leuchten. Quelle: Smithsonian Magazine"
+    },
+    {
+      f: "Was ist ein „Change Freeze“ zum Jahresende?",
+      r: "Eine Phase ohne Änderungen an produktiven Systemen",
+      w: ["Die Kühlung im Rechenzentrum", "Eine Sperre für neue Benutzerkonten", "Ein Einstellungsstopp im IT-Bereich", "Ein Ausgabestopp zum Jahresende", "Eine Datensicherung zum Jahresende", "Eine Pause aller Projekte bis Januar"],
+      h: "Eine Tiefkühlphase für Plätzchenreste",
+      e: "Viele IT-Betriebe frieren Änderungen über die Feiertage ein, weil dann weniger Personal für Störungen bereitsteht. Quelle: ITIL 4, Change Enablement (übliche Praxis)"
+    },
+    {
+      f: "Welcher Wurm verbreitete sich im Jahr 2000 nach demselben Prinzip wie der Christmas-Tree-Wurm?",
+      r: "ILOVEYOU",
+      w: ["Conficker", "Stuxnet", "Melissa", "Sasser", "Blaster", "WannaCry"],
+      h: "IHATEMONDAYS",
+      e: "Beide verschickten sich an alle Adressbuchkontakte; ILOVEYOU lief auf Windows-PCs statt auf Großrechnern. Quelle: Wikipedia, „Christmas Tree EXEC“"
+    },
+    {
+      f: "Wie hieß der Wurm, der im Dezember 1988 Weihnachtsgrüße im DECnet verschickte?",
+      r: "Father Christmas",
+      w: ["Rudolph", "Christmas Tree", "Morris", "Santa Claus", "Season's Greetings", "Xmas Worm"],
+      h: "Knecht Ruprecht",
+      e: "Ein Jahr nach dem Christmas-Tree-Wurm traf es das DECnet; ein Ableger suchte gezielt nach leicht zu ratenden Passwörtern. Quelle: NIST, NISTIR „Threats“, Abschnitt Worms"
+    },
+    {
+      f: "Was setzt die WSV im Winter ein, damit Wasserstraßen befahrbar bleiben?",
+      r: "Eisbrecher",
+      w: ["Streusalz per Hubschrauber", "Heizdrähte im Kanalbett", "Frostschutzmittel im Wasser", "Dauerhaftes Absenken des Wasserstands", "Abdeckplanen über den Fahrrinnen", "Schneepflüge auf dem Eis"],
+      h: "Serverabwärme",
+      e: "Bei Frost brechen WSV-Eisbrecher Fahrrinnen frei, etwa die „Frankfurt“ auf Elbe, Oder und den Kanälen in Ostdeutschland. Quelle: wsv.de; Wikipedia, „Icebreakers of Germany“"
+    },
+    {
+      f: "Wie kommt Sinterklaas in den Niederlanden traditionell an?",
+      r: "Per Dampfschiff aus Spanien",
+      w: ["Per Heißluftballon", "Per Schlitten aus Lappland", "Per Pferd aus der Türkei", "Per Zug aus Belgien", "Per Kutsche aus Amsterdam", "Per Flugzeug aus Spanien"],
+      h: "Per Binnenschiff über die Mosel",
+      e: "Die landesweite Ankunft im November wird jedes Jahr live im Fernsehen übertragen. Quelle: NTR, „Sinterklaasjournaal“"
+    },
+    {
+      f: "Wie heißt die Zeit zwischen Weihnachten und Neujahr umgangssprachlich?",
+      r: "Zwischen den Jahren",
+      w: ["Fastenzeit", "Brückentage", "Jahresendspurt", "Stille Zeit", "Adventszeit", "Fastnacht"],
+      h: "Resturlaubsabbau",
+      e: "Der Ausdruck stammt aus der Zeit, als Kalender das Jahr an unterschiedlichen Tagen beginnen ließen. Quelle: Duden; Gesellschaft für deutsche Sprache"
+    },
+    {
+      f: "Was gilt nach TVöD für Beschäftigte am 24. und 31. Dezember?",
+      r: "Freistellung, soweit es der Dienst zulässt",
+      w: ["Pflicht zu Überstunden", "Ab 12 Uhr frei mit Zeitgutschrift", "Halber Urlaubstag wird angerechnet", "Ganzer Urlaubstag wird angerechnet", "Normaler Arbeitstag ohne Besonderheit", "Frei nur mit Gleitzeitabbau"],
+      h: "Plätzchentest, soweit es der Dienst zulässt",
+      e: "Die Freistellung erfolgt unter Fortzahlung des Entgelts, soweit die dienstlichen oder betrieblichen Verhältnisse es zulassen. Quelle: § 6 Abs. 3 TVöD"
+    },
+    {
+      f: "Wie heißt das „Weihnachtsgeld“ im TVöD offiziell?",
+      r: "Jahressonderzahlung",
+      w: ["Dezemberzulage", "13. Monatsgehalt", "Weihnachtszuwendung", "Leistungsentgelt", "Treueprämie", "Jahresprämie"],
+      h: "Plätzchenpauschale",
+      e: "Sie wird mit dem Entgelt für November ausgezahlt. Quelle: § 20 TVöD"
+    },
+    {
+      f: "Woran erkennt die Schifffahrt nachts einen bestimmten Leuchtturm?",
+      r: "An seiner Kennung, also Farbe und Rhythmus des Lichts",
+      w: ["Am Namen in Leuchtschrift", "An der Farbe des Turms", "An der Höhe des Turms über dem Meer", "An der Form der Turmspitze", "An der Helligkeit des Lichts", "Am Zeitpunkt des Einschaltens"],
+      h: "An seinem WLAN-Namen",
+      e: "Jedes Leuchtfeuer hat eine eigene Folge aus Blitzen, Pausen und Farben, verzeichnet im Leuchtfeuerverzeichnis. Die WSV betreibt die Leuchtfeuer an der deutschen Küste. Quelle: wsv.de; BSH, Leuchtfeuerverzeichnis"
+    },
+    {
+      f: "Was gilt für Bargeld als Geschenk an Beschäftigte der Bundesverwaltung?",
+      r: "Grundsätzlich nie genehmigungsfähig",
+      w: ["Erlaubt, wenn quittiert", "Bis 50 € ohne Genehmigung erlaubt", "Bis 25 € ohne Genehmigung erlaubt", "Erlaubt mit Genehmigung der Behörde", "Bis 10 € ohne Genehmigung erlaubt", "Erlaubt, wenn an alle verteilt"],
+      h: "Erlaubt, wenn aus Schokolade",
+      e: "So regelt es das BMI-Rundschreiben zum Verbot der Annahme von Belohnungen oder Geschenken in der Bundesverwaltung vom 08.11.2004. Quelle: BMI-Rundschreiben vom 08.11.2004"
+    },
+    {
+      f: "Bis zu welchem Betrag je Person ist eine Weihnachtsfeier für Arbeitnehmer steuerfrei (Freibetrag)?",
+      r: "110 €",
+      w: ["1.000 €", "50 €", "44 €", "60 €", "250 €", "500 €"],
+      h: "24,12 €",
+      e: "Gilt für bis zu zwei Betriebsveranstaltungen im Jahr. 50 € ist die monatliche Freigrenze für Sachbezüge. Quelle: § 19 Abs. 1 Satz 1 Nr. 1a EStG; § 8 Abs. 2 Satz 11 EStG"
+    }
+  ]
+};
+
+/* ===== ZIEHUNG =====
+   Erzeugt Durchläufe (F-01 bis F-04): seltener gespielte Fragen zuerst, innerhalb gleicher Häufigkeit zufällig,
+   die letzte Frage eines Durchlaufs ist nie die erste des nächsten. Wählt je Anzeige die drei falschen Antworten:
+   eine humorvolle mit 50 % Wahrscheinlichkeit, die übrigen zufällig aus den ernsthaften. */
+QZ.ziehung = (() => {
+  const H = QZ.hilfen;
+  const HUMOR_WAHRSCHEINLICHKEIT = 0.5;
+  function fortschritt(){ return QZ.speicher.lies("fortschritt", {}); }
+  function anzahlGespielt(katId, frageId){ const f = fortschritt()[katId]; return f && f[frageId] ? f[frageId][0] : 0; }
+  function alsGespieltZaehlen(katId, frageId){
+    const alle = fortschritt(), f = alle[katId] || (alle[katId] = {});
+    const alt = f[frageId] ? f[frageId][0] : 0;
+    f[frageId] = [alt + 1, H.tagSchluessel()];
+    QZ.speicher.schreib("fortschritt", alle);
+  }
+  function neuerDurchlauf(ids, zaehler, letzteId){
+    const gruppen = new Map();
+    for(const id of ids){ const n = zaehler(id); if(!gruppen.has(n)) gruppen.set(n, []); gruppen.get(n).push(id); }
+    const stufen = [...gruppen.keys()].sort((a, b) => a - b).map(n => H.mischen(gruppen.get(n)));
+    const reihe = stufen.flat();
+    if(reihe.length > 1 && reihe[0] === letzteId){
+      const erste = stufen[0];
+      const tausch = erste.length > 1 ? 1 + H.zufallInt(erste.length - 1) : 1;
+      [reihe[0], reihe[tausch]] = [reihe[tausch], reihe[0]];
+    }
+    return reihe;
+  }
+  /* Laufender Durchlauf je Katalog: { ids, pos }. Passt er nicht mehr zum Katalog, entsteht ein neuer. */
+  function durchlauf(katalog){
+    const alle = QZ.speicher.lies("durchlauf", {});
+    let d = alle[katalog.id];
+    const ids = katalog.fragen.map(q => q.id);
+    const passend = d && Array.isArray(d.ids) && d.ids.length === ids.length && d.ids.every(id => ids.includes(id));
+    if(!passend){
+      d = { ids: neuerDurchlauf(ids, id => anzahlGespielt(katalog.id, id), null), pos: 0 };
+      alle[katalog.id] = d; QZ.speicher.schreib("durchlauf", alle);
+    }
+    return d;
+  }
+  function aktuelleId(katalog){
+    const d = durchlauf(katalog);
+    if(d.pos >= d.ids.length){
+      const letzte = d.ids[d.ids.length - 1];
+      d.ids = neuerDurchlauf(katalog.fragen.map(q => q.id), id => anzahlGespielt(katalog.id, id), letzte);
+      d.pos = 0;
+      const alle = QZ.speicher.lies("durchlauf", {}); alle[katalog.id] = d; QZ.speicher.schreib("durchlauf", alle);
+    }
+    return { id: d.ids[d.pos], pos: d.pos + 1, von: d.ids.length };
+  }
+  function weiterruecken(katalog, frageId){
+    const alle = QZ.speicher.lies("durchlauf", {}), d = alle[katalog.id];
+    if(d && d.ids[d.pos] === frageId){ d.pos++; QZ.speicher.schreib("durchlauf", alle); }
+  }
+  function vergiss(katId){
+    const alle = QZ.speicher.lies("durchlauf", {}); delete alle[katId]; QZ.speicher.schreib("durchlauf", alle);
+  }
+  function optionen(frage, zufall = Math.random){
+    const ernst = H.mischen(frage.w.slice());
+    const plaetze = [];
+    if(frage.h && zufall() < HUMOR_WAHRSCHEINLICHKEIT) plaetze.push({ t: frage.h, ok: false, humor: true });
+    while(plaetze.length < 3 && ernst.length) plaetze.push({ t: ernst.shift(), ok: false });
+    return H.mischen([{ t: frage.r, ok: true }, ...plaetze]);
+  }
+  function zufallsFrage(katalog, ausser){
+    const kandidaten = katalog.fragen.filter(q => q.id !== ausser);
+    return (kandidaten.length ? kandidaten : katalog.fragen)[H.zufallInt(kandidaten.length || katalog.fragen.length)];
+  }
+  return { neuerDurchlauf, durchlauf, aktuelleId, weiterruecken, vergiss, optionen, zufallsFrage, alsGespieltZaehlen, anzahlGespielt };
+})();
+
+/* ===== UHR =====
+   Anhaltbare Uhr auf Basis von Zeitstempeln (performance.now), nicht gezählter Sekunden, weil Browser Zeitgeber
+   in Hintergrund-Tabs drosseln. Kennt Stoppuhr und Countdown und meldet Schwellen. Zeitquelle austauschbar für Tests. */
+QZ.uhr = (() => {
+  function neu({ quelle = () => performance.now(), countdownMs = 0, schwellenMs = [10000, 0] } = {}){
+    let start = 0, gesammelt = 0, laeuft = false;
+    const gemeldet = new Set();
+    const vergangen = () => gesammelt + (laeuft ? quelle() - start : 0);
+    return {
+      starten(){ gesammelt = 0; start = quelle(); laeuft = true; gemeldet.clear(); },
+      anhalten(){ if(laeuft){ gesammelt += quelle() - start; laeuft = false; } },
+      fortsetzen(){ if(!laeuft){ start = quelle(); laeuft = true; } },
+      laeuft: () => laeuft,
+      vergangenMs: vergangen,
+      restMs: () => Math.max(0, countdownMs - vergangen()),
+      /* Liefert neu erreichte Schwellen des Countdowns, z. B. [10000] für „noch 10 Sekunden“, [0] für „abgelaufen“. */
+      schwellen(){
+        if(!countdownMs) return [];
+        const rest = countdownMs - vergangen(), neuErreicht = [];
+        for(const s of schwellenMs) if(rest <= s && !gemeldet.has(s)){ gemeldet.add(s); neuErreicht.push(s); }
+        return neuErreicht;
+      }
+    };
+  }
+  return { neu };
+})();
+
+/* ===== PUNKTE =====
+   Punkte und Wertungen als reine Funktionen (S-07, M-10, M-11). In Version 1 nur vorbereitet und getestet,
+   Endlos wertet die Serie. Alle Faktoren an einer Stelle, damit sie später in den Einstellungen anpassbar sind. */
+QZ.punkte = (() => {
+  const FAKTOREN = {
+    richtig: 100, bonusMax: 50, schonfristS: 2, zeichenJeSekunde: 25, bonusFensterS: 15,
+    falsch: -60, ausdauer: 0.02, abbruch: 0.5, klauenRichtig: 50, klauenFalsch: -30,
+    survivalLeben: 200, versusMindestFragen: 5
+  };
+  /* Annahme: „Zeichen“ meint Fragetext plus die vier angezeigten Antworten. */
+  function jeFrage({ richtig, sekunden, zeichen = 0, joker = false }, f = FAKTOREN){
+    if(!richtig) return f.falsch;
+    const grund = joker ? f.richtig / 2 : f.richtig;
+    const schonfrist = f.schonfristS + Math.floor(zeichen / f.zeichenJeSekunde);
+    const ueber = Math.max(0, sekunden - schonfrist);
+    const bonus = Math.max(0, f.bonusMax * (1 - ueber / f.bonusFensterS));
+    return Math.round(grund + bonus);
+  }
+  function timeAttack({ roh, minuten, abgebrochen = false }, f = FAKTOREN){
+    const L = 1 + f.ausdauer * (minuten - 3), A = abgebrochen ? f.abbruch : 1;
+    return roh / minuten * L * A;
+  }
+  function survival({ rohOhneMinus, uebrigeLeben = 0, katalogEnde = false }, f = FAKTOREN){
+    return rohOhneMinus + (katalogEnde ? uebrigeLeben * f.survivalLeben : 0);
+  }
+  function versus({ punkte, fragen, abgebrochen = false }, f = FAKTOREN){
+    if(fragen < f.versusMindestFragen) return null;
+    return punkte / fragen * 10 * (abgebrochen ? f.abbruch : 1);
+  }
+  return { FAKTOREN, jeFrage, timeAttack, survival, versus };
+})();
+
+/* ===== MODI =====
+   Modi sind Beschreibungen, die der Kern liest. Version 1 spielt nur Endlos; alle anderen erscheinen im Menü als „bald“. */
+QZ.modi = (() => {
+  const liste = [
+    { id: "endlos", name: "Endlos", gruppe: "allein", aktiv: true, text: "Alle Fragen zufällig, ohne Ende",
+      teams: 1, eingabe: "einzeln", zeitJeFrageS: 0, gesamtzeitS: 0, ende: "keins", wertung: "serie", kennzahl: "Längste Serie", joker: "nachladen" },
+    { id: "countdown", name: "Countdown", gruppe: "allein", aktiv: false, text: "Zeitlimit je Frage" },
+    { id: "timeattack", name: "Time Attack", gruppe: "allein", aktiv: false, text: "So viele Fragen wie möglich in 2 bis 15 Minuten" },
+    { id: "survival", name: "Survival", gruppe: "allein", aktiv: false, text: "Drei Leben, jeder Fehler kostet eins" },
+    { id: "versus", name: "Versus", gruppe: "gegen", aktiv: false, text: "2 bis 6 Teams im Wechsel" },
+    { id: "versuscountdown", name: "Versus Countdown", gruppe: "gegen", aktiv: false, text: "Teams mit Zeitlimit je Frage" },
+    { id: "versustimeattack", name: "Versus Time Attack", gruppe: "gegen", aktiv: false, text: "Teams gegen eine gemeinsame Uhr" },
+    { id: "lastteam", name: "Last Team Standing", gruppe: "gegen", aktiv: false, text: "Wer falsch antwortet, scheidet aus" }
+  ];
+  return { liste, hole: id => liste.find(m => m.id === id), gruppe: g => liste.filter(m => m.gruppe === g) };
+})();
+
+/* ===== EINSTELLUNGEN (Teil von SPEICHER) =====
+   Lautstärke, Ansicht, Joker, Direktstart, aktiver Katalog und Zähler für Gast-Namen. */
+QZ.einstellungen = (() => {
+  const STANDARD = { laut: 60, ansicht: "auto", joker: false, direkt: false, katalog: "standard", gastNr: 0, letzteVersion: "" };
+  let werte = Object.assign({}, STANDARD, QZ.speicher.lies("einstellungen", {}));
+  return {
+    wert: k => werte[k],
+    setze(k, v){ werte[k] = v; QZ.speicher.schreib("einstellungen", werte); },
+    naechsterGast(){ werte.gastNr = (werte.gastNr || 0) + 1; QZ.speicher.schreib("einstellungen", werte); return "Gast " + werte.gastNr; },
+    vorschauGast: () => "Gast " + ((werte.gastNr || 0) + 1)
+  };
+})();
+
+/* ===== STATISTIK =====
+   Je Modus und Katalog: gestellt, richtig, falsch, Antwortzeiten, längste Serie und Tageswerte der letzten 30 Tage (S-01). */
+QZ.statistik = (() => {
+  const H = QZ.hilfen, TAGE = 30;
+  const schluessel = (modus, katId) => modus + "|" + katId;
+  function alle(){ return QZ.speicher.lies("statistik", {}); }
+  function leer(){ return { gestellt: 0, richtig: 0, falsch: 0, msSumme: 0, msAnzahl: 0, laengsteSerie: 0, tage: {} }; }
+  function hole(modus, katId){ return Object.assign(leer(), alle()[schluessel(modus, katId)] || {}); }
+  function aendern(modus, katId, fn){
+    const a = alle(), k = schluessel(modus, katId), s = Object.assign(leer(), a[k] || {});
+    fn(s);
+    const grenze = H.tagSchluessel(new Date(Date.now() - (TAGE - 1) * 86400000));
+    for(const t of Object.keys(s.tage)) if(t < grenze) delete s.tage[t];
+    a[k] = s; QZ.speicher.schreib("statistik", a);
+  }
+  function antwort(modus, katId, richtig, ms){
+    aendern(modus, katId, s => {
+      s.gestellt++; richtig ? s.richtig++ : s.falsch++;
+      if(ms > 0 && ms < 600000){ s.msSumme += ms; s.msAnzahl++; }
+      const t = H.tagSchluessel(), w = s.tage[t] || [0, 0];
+      w[0]++; if(richtig) w[1]++; s.tage[t] = w;
+    });
+  }
+  function serie(modus, katId, wert){ aendern(modus, katId, s => { if(wert > s.laengsteSerie) s.laengsteSerie = wert; }); }
+  function tageswerte(modus, katId){
+    const s = hole(modus, katId), aus = [];
+    for(let i = TAGE - 1; i >= 0; i--){ const t = H.tagSchluessel(new Date(Date.now() - i * 86400000)); aus.push({ tag: t, n: (s.tage[t] || [0, 0])[0], r: (s.tage[t] || [0, 0])[1] }); }
+    return aus;
+  }
+  function zuruecksetzen(){ QZ.speicher.loesch("statistik"); }
+  return { hole, antwort, serie, tageswerte, zuruecksetzen };
+})();
+
+/* ===== BESTENLISTE =====
+   Je Modus und Katalog bis zu 50 Einträge, angezeigt die besten 10 (S-02). Gleiche Werte ordnet das Datum, die ältere zuerst.
+   Endlos: längste Serie, Eintrag ab 3; Namenseingabe nur bei einem Platz in den Top 10, sonst „Gast“ mit laufender Nummer. */
+QZ.bestenliste = (() => {
+  const MAX = 50, TOP = 10, MINDEST_SERIE = 3;
+  const schluessel = (modus, katId) => modus + "|" + katId;
+  function alle(){ return QZ.speicher.lies("bestenlisten", {}); }
+  function liste(modus, katId){
+    return (alle()[schluessel(modus, katId)] || []).slice().sort((a, b) => b.w - a.w || a.t - b.t);
+  }
+  function platz(modus, katId, wert){ return liste(modus, katId).filter(e => e.w >= wert).length + 1; }
+  function waereTop(modus, katId, wert){ return platz(modus, katId, wert) <= TOP; }
+  function eintragen(modus, katId, name, wert){
+    const a = alle(), k = schluessel(modus, katId);
+    const l = (a[k] || []).concat([{ n: String(name).slice(0, 20), w: wert, t: Date.now(), d: QZ.hilfen.tagSchluessel() }]);
+    l.sort((x, y) => y.w - x.w || x.t - y.t);
+    a[k] = l.slice(0, MAX); QZ.speicher.schreib("bestenlisten", a);
+  }
+  function zuruecksetzen(){ QZ.speicher.loesch("bestenlisten"); }
+  return { liste, platz, waereTop, eintragen, zuruecksetzen, TOP, MINDEST_SERIE };
+})();
+
+/* ===== KERN =====
+   Zustandsmaschine des Spiels. Kennt weder Bildschirm noch Tastatur: nimmt Befehle an, prüft sie gegen den Zustand
+   und gibt über den Kanal ein vollständiges Zustandsbild aus. Zustände: aus, frage, aufloesung, automatik, name.
+   Teams: Ein Einzelspieler ist ein Team mit dem Namen „Ich“. */
+QZ.kern = (() => {
+  const ERLAUBT = {
+    aus: ["starten"],
+    frage: ["antworten", "joker", "automatik", "verlassen"],
+    aufloesung: ["weiter", "automatik", "verlassen"],
+    automatik: ["teaserNeu", "teaserAntworten", "teaserUebernehmen", "verlassen"],
+    name: ["eintragen", "verlassen"]
+  };
+  const STANDBY_NACH_TEASERN = 20;
+  let z = null;
+  let jetzt = () => performance.now();
+
+  function leererZustand(){
+    return { phase: "aus", modus: null, katalog: null, team: null, frage: null, optionen: [], wahl: -1, weg: [], mitJoker: false,
+      pos: 0, von: 0, antwortMs: 0, uhr: null, teaser: null, teaserZahl: 0, nameOffen: null, ereignisse: [], jokerAn: false };
+  }
+  z = leererZustand();
+
+  function neuesTeam(){ return { id: 1, name: "Ich", punkte: 0, serie: 0, joker: 1, lade: 0, gestellt: 0, richtig: 0, falsch: 0 }; }
+  function zeigeFrage(frage, aussenPos){
+    z.frage = frage;
+    z.optionen = QZ.ziehung.optionen(frage);
+    z.wahl = -1; z.weg = []; z.mitJoker = false;
+    if(aussenPos){ z.pos = aussenPos.pos; z.von = aussenPos.von; }
+    z.uhr = QZ.uhr.neu({ quelle: jetzt }); z.uhr.starten();
+    z.phase = "frage";
+  }
+  function naechsteFrage(){
+    const a = QZ.ziehung.aktuelleId(z.katalog);
+    zeigeFrage(z.katalog.fragen.find(q => q.id === a.id), a);
+  }
+  /* Beendet die laufende Serie. ab 3: Top 10 → Namenseingabe, sonst stiller Eintrag als „Gast n“. */
+  function serieBeenden(wert, ohneName){
+    const t = z.team;
+    t.serie = 0; t.lade = 0;
+    if(wert > 0) QZ.statistik.serie(z.modus.id, z.katalog.id, wert);
+    if(wert < QZ.bestenliste.MINDEST_SERIE) return;
+    if(!ohneName && QZ.bestenliste.waereTop(z.modus.id, z.katalog.id, wert)){
+      z.nameOffen = { wert, platz: QZ.bestenliste.platz(z.modus.id, z.katalog.id, wert) };
+      return;
+    }
+    const name = QZ.einstellungen.naechsterGast();
+    QZ.bestenliste.eintragen(z.modus.id, z.katalog.id, name, wert);
+    z.ereignisse.push({ art: "stillEingetragen", name, wert });
+  }
+  function offeneNamenAlsGast(){
+    if(!z.nameOffen) return;
+    const name = QZ.einstellungen.naechsterGast();
+    QZ.bestenliste.eintragen(z.modus.id, z.katalog.id, name, z.nameOffen.wert);
+    z.ereignisse.push({ art: "stillEingetragen", name, wert: z.nameOffen.wert });
+    z.nameOffen = null;
+  }
+
+  const befehle = {
+    starten({ modusId = "endlos", katalog, jokerAn = false, frageId = null }){
+      z = leererZustand();
+      z.modus = QZ.modi.hole(modusId); z.katalog = katalog; z.team = neuesTeam(); z.jokerAn = jokerAn;
+      const d = QZ.ziehung.aktuelleId(katalog);
+      if(frageId){ const q = katalog.fragen.find(x => x.id === frageId); zeigeFrage(q || katalog.fragen[0], d); }
+      else zeigeFrage(katalog.fragen.find(q => q.id === d.id), d);
+    },
+    antworten({ index }){
+      if(!(index >= 0 && index < z.optionen.length) || z.weg.includes(index)) return false;
+      z.uhr.anhalten(); z.antwortMs = z.uhr.vergangenMs();
+      z.wahl = index; z.phase = "aufloesung";
+      const richtig = z.optionen[index].ok, t = z.team;
+      t.gestellt++; richtig ? t.richtig++ : t.falsch++;
+      QZ.ziehung.alsGespieltZaehlen(z.katalog.id, z.frage.id);
+      QZ.ziehung.weiterruecken(z.katalog, z.frage.id);
+      QZ.statistik.antwort(z.modus.id, z.katalog.id, richtig, z.antwortMs);
+      if(richtig){
+        z.ereignisse.push({ art: "richtig" });
+        if(!z.mitJoker){
+          t.serie++;
+          if(t.serie === 5 || (t.serie >= 10 && t.serie % 10 === 0)) z.ereignisse.push({ art: "blitz", wert: t.serie });
+          if(z.jokerAn && !t.joker){ t.lade++; if(t.lade >= 5){ t.joker = 1; t.lade = 0; z.ereignisse.push({ art: "jokerGeladen" }); } }
+        }
+      } else {
+        z.ereignisse.push({ art: "falsch" });
+        serieBeenden(t.serie, false);
+      }
+      return true;
+    },
+    joker(){
+      if(!z.jokerAn || !z.team.joker || z.weg.length) return false;
+      const falsch = z.optionen.map((o, i) => o.ok ? -1 : i).filter(i => i >= 0);
+      z.weg = QZ.hilfen.mischen(falsch).slice(0, 2);
+      z.team.joker = 0; z.team.lade = 0; z.mitJoker = true;
+      z.ereignisse.push({ art: "joker" });
+      return true;
+    },
+    weiter(){
+      if(z.nameOffen){ z.nameOffen.nachher = "spiel"; z.phase = "name"; return true; }
+      naechsteFrage(); return true;
+    },
+    /* Beginn des Automatikbetriebs (B-01): beendet die Serie, auch bei offener Auflösung, ohne Namenseingabe. */
+    automatik(){
+      offeneNamenAlsGast();
+      if(z.team.serie) serieBeenden(z.team.serie, true);
+      z.team.lade = 0;
+      z.phase = "automatik"; z.teaserZahl = 1;
+      z.teaser = { frage: QZ.ziehung.zufallsFrage(z.katalog, z.frage && z.frage.id) };
+      z.teaser.optionen = QZ.ziehung.optionen(z.teaser.frage);
+      z.ereignisse.push({ art: "automatik" });
+      return true;
+    },
+    teaserNeu(){
+      if(z.teaserZahl >= STANDBY_NACH_TEASERN){ z.phase = "aus"; z.ereignisse.push({ art: "standby" }); return true; }
+      z.teaserZahl++;
+      z.teaser = { frage: QZ.ziehung.zufallsFrage(z.katalog, z.teaser.frage.id) };
+      z.teaser.optionen = QZ.ziehung.optionen(z.teaser.frage);
+      return true;
+    },
+    teaserAntworten({ index }){
+      const { frage, optionen } = z.teaser;
+      zeigeFrage(frage); z.optionen = optionen; z.teaser = null;
+      return befehle.antworten({ index });
+    },
+    teaserUebernehmen(){
+      const { frage, optionen } = z.teaser;
+      zeigeFrage(frage); z.optionen = optionen; z.teaser = null;
+      return true;
+    },
+    eintragen({ name }){
+      const n = String(name || "").trim().slice(0, 20) || QZ.einstellungen.naechsterGast();
+      QZ.bestenliste.eintragen(z.modus.id, z.katalog.id, n, z.nameOffen.wert);
+      z.ereignisse.push({ art: "eingetragen", name: n, wert: z.nameOffen.wert });
+      const nachher = z.nameOffen.nachher;
+      z.nameOffen = null;
+      if(nachher === "menu"){ z.phase = "aus"; z.ereignisse.push({ art: "zumMenue" }); }
+      else naechsteFrage();
+      return true;
+    },
+    /* Spiel verlassen: Serie endet. Bei Top-10-Platz erst Namenseingabe, danach Menü. */
+    verlassen(){
+      if(z.phase === "name"){ offeneNamenAlsGast(); z.phase = "aus"; z.ereignisse.push({ art: "zumMenue" }); return true; }
+      if(z.team.serie) serieBeenden(z.team.serie, false);
+      if(z.nameOffen){ z.nameOffen.nachher = "menu"; z.phase = "name"; return true; }
+      z.phase = "aus"; z.ereignisse.push({ art: "zumMenue" });
+      return true;
+    }
+  };
+
+  function befehl(name, daten = {}){
+    if(!(ERLAUBT[z.phase] || []).includes(name)) return { ok: false, grund: `Befehl „${name}“ ist im Zustand „${z.phase}“ nicht erlaubt` };
+    const ok = befehle[name](daten) !== false;
+    QZ.kanal.senden(bild());
+    return { ok };
+  }
+  /* Vollständiges Zustandsbild für die Anzeige. Ereignisse werden genau einmal ausgeliefert. */
+  function bild(){
+    const ereignisse = z.ereignisse; z.ereignisse = [];
+    return {
+      phase: z.phase, modus: z.modus && z.modus.id, katalogId: z.katalog && z.katalog.id,
+      frage: z.frage, optionen: z.optionen.map(o => ({ ...o })), wahl: z.wahl, weg: z.weg.slice(), mitJoker: z.mitJoker,
+      pos: z.pos, von: z.von, team: z.team && { ...z.team }, jokerAn: z.jokerAn,
+      teaser: z.teaser && { frage: z.teaser.frage, optionen: z.teaser.optionen.map(o => ({ ...o })) }, teaserZahl: z.teaserZahl,
+      nameOffen: z.nameOffen && { ...z.nameOffen }, ereignisse
+    };
+  }
+  return { befehl, bild, phase: () => z.phase, setzeJokerAn(an){ z.jokerAn = an; if(an && z.team) { z.team.joker = 1; z.team.lade = 0; } },
+    _zeitquelle(fn){ jetzt = fn; }, _zuruecksetzen(){ z = leererZustand(); } };
+})();
+
+/* ===== KANAL =====
+   Verbindung zwischen Kern und Anzeige. In Version 1 ein direkter Funktionsaufruf im selben Fenster;
+   später kann hier ein zweites Fenster (P-03 a) oder eine Netzverbindung angeschlossen werden. */
+QZ.kanal = (() => {
+  const empfaenger = new Set();
+  return {
+    senden(bild){ for(const fn of empfaenger) fn(bild); },
+    abonnieren(fn){ empfaenger.add(fn); return () => empfaenger.delete(fn); }
+  };
+})();
+
+/* ===== AUDIO =====
+   Alle Klänge synthetisch mit der Web Audio API (T-01). Der Audiokontext entsteht beim Tippen auf „Los geht’s“ (A-09).
+   Lautstärke 0 bis 100, 0 = stumm (T-02). Tick-Tack, Zeitablauf und Wecker sind für spätere Modi vorbereitet. */
+QZ.audio = (() => {
+  let ctx = null;
+  function freischalten(){
+    try{ ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if(ctx.state === "suspended") ctx.resume(); }catch(e){ ctx = null; }
+  }
+  function lautstaerke(){ return QZ.einstellungen.wert("laut") / 100 * 0.25; }
+  function ton(folge, form = "sine"){
+    if(!ctx || !lautstaerke()) return;
+    const t0 = ctx.currentTime, v = lautstaerke();
+    for(const [f, start, dauer, f2] of folge){
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = form;
+      o.frequency.setValueAtTime(f, t0 + start);
+      if(f2) o.frequency.linearRampToValueAtTime(f2, t0 + start + dauer);
+      g.gain.setValueAtTime(v, t0 + start);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + start + dauer);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t0 + start); o.stop(t0 + start + dauer + 0.02);
+    }
+  }
+  function rauschen(dauer, staerke){
+    if(!ctx || !lautstaerke()) return;
+    const n = Math.floor(ctx.sampleRate * dauer), puffer = ctx.createBuffer(1, n, ctx.sampleRate), d = puffer.getChannelData(0);
+    for(let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const q = ctx.createBufferSource(), g = ctx.createGain();
+    q.buffer = puffer; g.gain.value = lautstaerke() * staerke;
+    q.connect(g); g.connect(ctx.destination); q.start();
+  }
+  return {
+    freischalten,
+    richtig: () => ton([[660, 0, 0.12], [880, 0.12, 0.12]]),
+    falsch: () => ton([[220, 0, 0.3, 150]], "sawtooth"),
+    klick: () => ton([[1200, 0, 0.03]]),
+    tick: (laut = false) => rauschen(0.04, laut ? 1 : 0.35),
+    zeitablauf: () => ton([[880, 0, 0.15], [660, 0.18, 0.15], [440, 0.36, 0.25]]),
+    wecker: () => ton(Array.from({ length: 10 }, (_, i) => [i % 2 ? 1200 : 1000, i * 0.2, 0.18]), "square")
+  };
+})();
+
+/* ===== WAECHTER =====
+   Inaktivität (B-01) und wacher Bildschirm (A-10). Endlos: nach 60 Sekunden ohne Eingabe Automatikbetrieb,
+   20 Sekunden vorher einmal „Noch da?“. Automatik: alle 15 Sekunden ein neuer Teaser, nach 20 Teasern Standby.
+   Namenseingabe: nach 60 Sekunden ohne Eingabe Eintrag mit Dummy-Namen. Standby: Bildwechsel alle 10 Sekunden. */
+QZ.waechter = (() => {
+  const BIS_AUTOMATIK = 60000, VORWARNUNG = 20000, TEASER_TAKT = 15000, NAME_FRIST = 60000, FOLIE_TAKT = 10000;
+  let letzteEingabe = performance.now(), letzterTakt = performance.now(), wachsperre = null, wachGewuenscht = false;
+  function eingabe(){ letzteEingabe = performance.now(); }
+  function taktNeu(){ letzterTakt = performance.now(); }
+  function pruefen(){
+    const ui = QZ.ui, jetzt = performance.now(), still = jetzt - letzteEingabe;
+    if(ui.zustand.scr === "spiel"){
+      const phase = QZ.kern.phase();
+      if(phase === "frage" || phase === "aufloesung"){
+        if(still >= BIS_AUTOMATIK){ ui.nochDa(null); ui.schliesseDialog(); taktNeu(); QZ.kern.befehl("automatik"); return; }
+        if(still >= BIS_AUTOMATIK - VORWARNUNG) ui.nochDa(Math.ceil((BIS_AUTOMATIK - still) / 1000));
+      } else if(phase === "automatik" && jetzt - letzterTakt >= TEASER_TAKT){ taktNeu(); QZ.kern.befehl("teaserNeu"); }
+    } else if(ui.zustand.scr === "name" && still >= NAME_FRIST){
+      eingabe(); QZ.kern.befehl("eintragen", { name: "" });
+    } else if(ui.zustand.scr === "standby" && jetzt - letzterTakt >= FOLIE_TAKT){ taktNeu(); ui.naechsteFolie(); }
+  }
+  async function wachHalten(){
+    wachGewuenscht = true;
+    try{ if("wakeLock" in navigator && document.visibilityState === "visible" && !wachsperre){
+      wachsperre = await navigator.wakeLock.request("screen");
+      wachsperre.addEventListener("release", () => { wachsperre = null; });
+    } }catch(e){ wachsperre = null; }
+  }
+  function starten(){
+    for(const art of ["pointerdown", "keydown", "wheel", "touchstart"]) document.addEventListener(art, eingabe, { capture: true, passive: true });
+    document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible" && wachGewuenscht) wachHalten(); });
+    setInterval(pruefen, 250);
+  }
+  return { starten, eingabe, taktNeu, wachHalten };
+})();
+
+/* ===== UI =====
+   Bildschirme: Start, Menü, Modi, Spiel, Namenseingabe, Bestenliste, Statistik, Einstellungen, Info, Standby,
+   dazu Dialoge und Hinweise. Jeder Bildschirm ist eine Funktion, die Elemente baut. Die Anzeige zeichnet nur das
+   Zustandsbild des Kerns und erzeugt Befehle, sie rechnet keine Spielregeln. */
+QZ.ui = (() => {
+  const H = QZ.hilfen;
+  const app = document.getElementById("app");
+  const zustand = { scr: "start", modal: null, toast: null, ansicht: "handy", bild: null, animieren: false, nochDa: null,
+    filterKat: null, folie: 0, folienFragen: [] };
+  let toastTimer = 0, gestartet = false;
+
+  /* Symbole: feste SVG-Zeichnungen, Strich in Textfarbe. Enthalten keine Daten aus Katalogen. */
+  const sv = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const SYMBOLE = {
+    blitz: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4 13.5h6.5L9 22l11-12.5h-6.8z" fill="var(--blitz)"/></svg>`,
+    menu: sv('<path d="M4 6h16M4 12h16M4 18h16"/>'),
+    zurueck: sv('<path d="M15 5l-7 7 7 7"/>'),
+    person: sv('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'),
+    leute: sv('<circle cx="8" cy="8" r="3.2"/><circle cx="16.5" cy="9" r="2.8"/><path d="M2 20c1-3.5 3.3-5.3 6-5.3s5 1.8 6 5.3M14.5 14.8c2.8-.4 5.6 1 7 4.7"/>'),
+    pokal: sv('<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8"/>'),
+    stat: sv('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+    zahnrad: sv('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 14.1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9c.3.6.9 1 1.6 1H21a2 2 0 1 1 0 4h-.1c-.7 0-1.3.4-1.5 1z"/>'),
+    info: sv('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'),
+    hilfe: sv('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17v.3"/>'),
+    voll: sv('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),
+    muell: sv('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),
+    datei: sv('<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M12 11v6M9 14l3-3 3 3"/>'),
+    laden: sv('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>')
+  };
+  function ikon(name){
+    const vorlage = document.createElement("template");
+    vorlage.innerHTML = SYMBOLE[name];
+    return el("span", { klasse: "ikon" }, vorlage.content.firstChild);
+  }
+  function knopf(klasse, beschriftung, fn, attr = {}){
+    return el("button", { klasse, type: "button", ...attr, bei: { click: ev => { QZ.audio.klick(); fn(ev); } } }, beschriftung);
+  }
+  const kopf = (titel, ziel = "menu") => el("header", { klasse: "top" },
+    knopf("ico", ikon("zurueck"), () => geh(ziel), { "aria-label": "Zurück", "data-k": "zurueck" }), el("h2", { text: titel }));
+
+  function aktiverKatalogName(){ return QZ.katalog.aktiv().name; }
+  function berechneAnsicht(){
+    const e = QZ.einstellungen.wert("ansicht");
+    return e === "auto" ? (window.innerWidth >= 900 ? "beamer" : "handy") : e;
+  }
+
+  /* ---------- Bildschirme ---------- */
+  const SCHIRME = {
+    start(){
+      const warnung = typeof DecompressionStream === "undefined"
+        ? el("p", { klasse: "warnung", text: "Dieser Browser ist veraltet: Excel-Kataloge lassen sich nicht importieren. Bitte den Browser aktualisieren." }) : null;
+      return [
+        el("div", { klasse: "start" },
+          el("div", { klasse: "logo" }, ikon("blitz"), "Hirnblitz"),
+          el("p", { klasse: "untertitel", text: aktiverKatalogName() }),
+          knopf("haupt", "Los geht’s", losGehts, { "data-k": "los" }),
+          el("p", { klasse: "hinweis", text: "Tippen schaltet auch den Ton frei." }),
+          warnung),
+        el("p", { klasse: "version", text: "Version " + QZ.VERSION })
+      ];
+    },
+    menu(){
+      return [
+        el("header", { klasse: "top" }, el("div", { klasse: "logo", stil: "font-size:1.3em;flex:1" }, ikon("blitz"), "Hirnblitz"),
+          el("span", { klasse: "hinweis", text: aktiverKatalogName() })),
+        el("div", { klasse: "rumpf", stil: "display:flex;flex-direction:column;padding:0" },
+          el("div", { klasse: "leer" }),
+          el("div", { klasse: "wahl" },
+            knopf("gross", [ikon("person"), el("b", { text: "Allein" }), el("span", { text: "Endlos spielen, weitere Modi folgen" })], () => geh("allein"), { "data-k": "allein" }),
+            knopf("gross", [ikon("leute"), el("b", { text: "Gegeneinander" }), el("span", { text: "Teams am selben Gerät, folgt in einer späteren Version" })], () => geh("gegen"), { "data-k": "gegen" })),
+          el("div", { klasse: "leer" }),
+          el("div", { klasse: "neben-reihe" },
+            knopf("neben", [ikon("pokal"), "Bestenliste"], () => geh("beste"), { "data-k": "beste" }),
+            knopf("neben", [ikon("stat"), "Statistik"], () => geh("stat"), { "data-k": "stat" }),
+            knopf("neben", [ikon("zahnrad"), "Einstellungen"], () => geh("einst"), { "data-k": "einst" }),
+            knopf("neben", [ikon("info"), "Info"], () => geh("info"), { "data-k": "info" }),
+            knopf("neben nur-beamer", [ikon("voll"), "Vollbild"], vollbild, { "data-k": "voll" })))
+      ];
+    },
+    allein: () => kacheln("Allein", QZ.modi.gruppe("allein")),
+    gegen: () => kacheln("Gegeneinander", QZ.modi.gruppe("gegen")),
+
+    spiel(){
+      const b = zustand.bild;
+      if(!b) return [];
+      const auto = b.phase === "automatik";
+      const frage = auto ? b.teaser.frage : b.frage;
+      const optionen = auto ? b.teaser.optionen : b.optionen;
+      const auf = b.phase === "aufloesung";
+      const richtig = auf && b.optionen[b.wahl] && b.optionen[b.wahl].ok;
+      const opts = optionen.map((o, i) => {
+        let k = "", mk = "";
+        if(auf){
+          if(i === b.wahl){ k = o.ok ? "ok" : "no"; mk = o.ok ? "✓" : "✗"; }
+          else if(o.ok){ k = "ok-zeig"; mk = "✓"; }
+          else k = "matt";
+          if(i === b.wahl && zustand.animieren) k += " neu";
+        } else if(!auto && b.weg.includes(i)) k = "weg";
+        const gesperrt = auf || k === "weg";
+        const beschr = auto ? "teaser" : "";
+        return el("button", { klasse: `opt ${k} ${beschr}`, type: "button", disabled: gesperrt, "data-i": i, "data-k": "opt" + i,
+          "aria-label": `${"ABCD"[i]}: ${o.t}${mk === "✓" ? ", richtige Antwort" : mk === "✗" ? ", falsch gewählt" : ""}`,
+          bei: auto ? null : { click: () => { QZ.audio.klick(); QZ.kern.befehl("antworten", { index: i }); } } },
+          el("span", { klasse: "bu", text: "ABCD"[i], "aria-hidden": "true" }), el("span", { klasse: "tx", text: o.t }), el("span", { klasse: "mk", text: mk, "aria-hidden": "true" }));
+      });
+      const erlText = frage.e ? [el("h3", { text: "Gut zu wissen" }), frage.e] : ["Zu dieser Frage gibt es keine Erläuterung."];
+      let fuss;
+      if(auf){
+        fuss = el("div", { klasse: "fuss" },
+          el("div", { klasse: "erl nur-beamer" }, erlText),
+          knopf("neben nur-handy", [ikon("hilfe"), "Erläuterung"], () => oeffneDialog({ art: "erl" }), { "data-k": "erl" }),
+          knopf("haupt", "Weiter", () => QZ.kern.befehl("weiter"), { "data-k": "weiter" }));
+      } else {
+        let joker = null;
+        if(!auto && b.jokerAn){
+          const bereit = b.team.joker && !b.weg.length;
+          joker = el("button", { klasse: "joker", type: "button", disabled: !bereit, "aria-label": bereit ? "Joker 50:50, bereit" : `Joker 50:50, lädt ${b.team.lade} von 5`, "data-k": "joker",
+            bei: { click: () => { QZ.audio.klick(); QZ.kern.befehl("joker"); } } }, "50:50 ", el("small", { text: bereit ? "bereit" : (b.mitJoker ? "genutzt" : `lädt ${b.team.lade}/5`) }));
+        }
+        fuss = el("div", { klasse: "fuss" }, joker, el("span", { klasse: "leer" }), el("span", { klasse: "tasten nur-beamer", text: "Tasten A–D oder 1–4" }));
+      }
+      const urteil = auf ? el("div", { klasse: "urteil " + (richtig ? "ok" : "no"), text: richtig ? "✓ Richtig" : "✗ Leider falsch" }) : null;
+      const serie = b.team ? b.team.serie : 0;
+      return [
+        el("header", { klasse: "top" },
+          knopf("ico", ikon("menu"), () => verlassenFragen(), { "aria-label": "Menü", "data-k": "menue" }),
+          el("div", { klasse: "pos", text: `Frage ${b.pos} von ${b.von}` }),
+          knopf("serie", [ikon("blitz"), el("span", { text: "Serie" }), el("b", { text: String(serie) })], () => oeffneDialog({ art: "serie" }),
+            { title: "Richtige Antworten in Folge", "aria-label": `Serie: ${serie} richtige in Folge. Erklärung öffnen`, "data-k": "serie" })),
+        el("div", { klasse: "spiel" },
+          el("div", { klasse: "frage-box" }, urteil, el("div", { klasse: "frage", role: "heading", "aria-level": "2" }, frage.f)),
+          el("div", { klasse: "opts", role: "group", "aria-label": "Antworten" }, opts),
+          fuss),
+        auto ? el("div", { klasse: "autoband", role: "status" }, ikon("blitz"), "Automatik · Weißt du es? Tippen zum Antworten") : null
+      ];
+    },
+
+    name(){
+      const b = zustand.bild, n = b.nameOffen;
+      if(!n) return [];
+      const gast = QZ.einstellungen.vorschauGast();
+      const eingabe = el("input", { id: "name", maxlength: "20", autocomplete: "off", placeholder: gast, enterkeyhint: "done" });
+      const eintragen = () => QZ.kern.befehl("eintragen", { name: eingabe.value });
+      return [el("div", { klasse: "ergebnis" },
+        el("h2", { stil: "font-size:1.6em", text: "Serie beendet" }),
+        el("div", { klasse: "zahl", text: String(n.wert) }),
+        el("p", {}, "richtige Antworten in Folge. Das ist ", el("b", { text: `Platz ${n.platz}` }), " in der Bestenliste."),
+        el("div", {}, el("label", { for: "name", text: "Name für die Bestenliste (Spitzname geht auch)" }), eingabe),
+        el("div", { klasse: "reihe" },
+          knopf("neben", "Überspringen", () => QZ.kern.befehl("eintragen", { name: "" }), { "data-k": "ueberspringen" }),
+          knopf("haupt", n.nachher === "menu" ? "Eintragen" : "Eintragen und weiterspielen", eintragen, { "data-k": "eintragen" })),
+        el("p", { klasse: "hinweis", text: `Ohne Namen (Überspringen oder nach 60 Sekunden) wird „${gast}“ eingetragen. Der Name bleibt auf diesem Gerät.` }))];
+    },
+
+    beste(){
+      const kat = filterKatalog(), l = QZ.bestenliste.liste("endlos", kat.id).slice(0, QZ.bestenliste.TOP);
+      const inhalt = l.length
+        ? l.map((e, i) => el("div", { klasse: "zeile" }, el("span", { klasse: "rang", text: String(i + 1) }),
+            el("div", {}, el("b", { text: e.n }), el("small", { text: H.datumDe(e.d) })), el("span", { klasse: "wert", text: String(e.w) })))
+        : [el("p", { klasse: "leerliste", text: "Noch keine Einträge. Ab 3 richtigen Antworten in Folge kommst du in die Bestenliste." })];
+      return [kopf("Bestenliste"), el("div", { klasse: "rumpf" },
+        filterChips(),
+        el("div", { klasse: "liste" }, inhalt),
+        el("p", { klasse: "hinweis", stil: "text-align:center;padding:.6em", text: "Endlos: längste Serie richtiger Antworten" }))];
+    },
+
+    stat(){
+      const kat = filterKatalog(), s = QZ.statistik.hole("endlos", kat.id), tage = QZ.statistik.tageswerte("endlos", kat.id);
+      const max = Math.max(1, ...tage.map(t => t.n));
+      const quote = s.gestellt ? Math.round(s.richtig / s.gestellt * 100) + " %" : "–";
+      const zeit = s.msAnzahl ? H.zahlDe(s.msSumme / s.msAnzahl / 1000, 1) + " s" : "–";
+      return [kopf("Statistik"), el("div", { klasse: "rumpf" }, el("div", { klasse: "eng" },
+        filterChips(),
+        el("div", { klasse: "kpis" },
+          kpi(H.zahlDe(s.gestellt), "Fragen beantwortet"), kpi(quote, "richtig"), kpi(zeit, "Ø Antwortzeit"), kpi(String(s.laengsteSerie), "längste Serie")),
+        el("div", { klasse: "balken" },
+          el("h3", { text: "Beantwortete Fragen je Tag, letzte 30 Tage" }),
+          el("div", { klasse: "saeulen", role: "img", "aria-label": `Säulendiagramm, heute ${tage[29].n} Fragen` },
+            tage.map((t, i) => el("i", { klasse: i === 29 ? "heute" : "", stil: `height:${t.n / max * 100}%`, title: `${H.datumDe(t.tag)}: ${t.n}` }))),
+          el("div", { klasse: "achse" }, el("span", { text: H.datumDe(tage[0].tag).slice(0, 6) }), el("span", { text: `heute: ${tage[29].n}` })))))];
+    },
+
+    einst(){
+      const e = QZ.einstellungen, aktiv = QZ.katalog.aktivId();
+      const ansicht = el("select", { id: "ans", bei: { change: ev => { e.setze("ansicht", ev.target.value); zeichne(); } } },
+        ...[["auto", "Automatisch"], ["handy", "Handy"], ["beamer", "Beamer"]].map(([v, t]) => el("option", { value: v, selected: e.wert("ansicht") === v, text: t })));
+      const laut = el("input", { id: "laut", type: "range", min: "0", max: "100", step: "10", wert: String(e.wert("laut")),
+        bei: { change: ev => { e.setze("laut", Number(ev.target.value)); zeichne(); QZ.audio.klick(); } } });
+      const kataloge = QZ.katalog.alle().map(k => el("div", { klasse: "feld" },
+        el("button", { klasse: "waehlbar", type: "button", role: "radio", "aria-checked": String(k.id === aktiv), "data-k": "kat:" + k.id,
+          bei: { click: () => { QZ.audio.klick(); QZ.katalog.setzeAktiv(k.id); zeigeHinweis(`Aktiver Katalog: ${k.name}`); zeichne(); } } },
+          el("span", { klasse: "radio" + (k.id === aktiv ? " an" : "") }),
+          el("span", { klasse: "lab" }, k.name, el("small", { text: `${k.fragen.length} Fragen${k.eingebaut ? " · eingebaut" : ""}` }))),
+        k.eingebaut ? null : knopf("loesch", ikon("muell"), () => oeffneDialog({ art: "katweg", katalog: k }), { "aria-label": `Katalog ${k.name} löschen`, "data-k": "katweg:" + k.id })));
+      return [kopf("Einstellungen"), el("div", { klasse: "rumpf" }, el("div", { klasse: "eng" },
+        el("div", { klasse: "gruppe" }, el("h3", { text: "Spiel" }), el("div", { klasse: "liste" },
+          schalter("joker", "Joker 50:50", "Entfernt zwei falsche Antworten, lädt nach 5 richtigen in Folge", e.wert("joker"), an => { e.setze("joker", an); }),
+          schalter("direkt", "Direktstart in Endlos", "Für den Kiosk: „Los geht’s“ überspringt das Menü", e.wert("direkt"), an => {
+            e.setze("direkt", an); if(an) zeigeHinweis("Achtung Kiosk: Am Kiosk kann jeder die Einstellungen ändern."); }))),
+        el("div", { klasse: "gruppe" }, el("h3", { text: "Anzeige und Ton" }), el("div", { klasse: "liste" },
+          el("div", { klasse: "feld" }, el("span", { klasse: "lab" }, el("label", { for: "ans", text: "Ansicht" }), el("small", { text: "Automatisch: ab 900 Pixel Breite Beamer" })), ansicht),
+          el("div", { klasse: "feld" }, el("span", { klasse: "lab" }, el("label", { for: "laut", text: "Lautstärke" }), el("small", { text: e.wert("laut") === 0 ? "stumm" : e.wert("laut") + " %" })), laut))),
+        el("div", { klasse: "gruppe" }, el("h3", { text: "Fragenkatalog" }), el("div", { klasse: "liste", role: "radiogroup", "aria-label": "Aktiver Katalog" },
+          kataloge,
+          el("div", { klasse: "feld" }, knopf("textknopf", [ikon("datei"), "Katalog importieren (XLSX oder CSV)"], importieren, { "data-k": "import" })))),
+        el("div", { klasse: "gruppe" }, el("h3", { text: "Schutz und Daten" }), el("div", { klasse: "liste" },
+          el("div", { klasse: "feld" }, el("span", { klasse: "lab" }, "PIN", el("span", { klasse: "spaeter", text: "folgt später" }), el("small", { text: "Einstellungen sind frei zugänglich" }))),
+          el("div", { klasse: "feld" }, el("span", { klasse: "lab" }, "Bestenlisteneinträge einzeln löschen", el("span", { klasse: "spaeter", text: "folgt später" }))),
+          el("div", { klasse: "feld" }, el("span", { klasse: "lab", text: "Statistik und Bestenlisten" }),
+            knopf("textknopf rot", "Zurücksetzen", () => oeffneDialog({ art: "reset" }), { "data-k": "reset" }))))))];
+    },
+
+    info(){
+      return [kopf("Info"), el("div", { klasse: "rumpf" }, el("div", { klasse: "eng" }, el("div", { klasse: "liste" },
+        el("div", { klasse: "feld" }, el("span", { klasse: "lab" }, el("b", { text: "Hirnblitz" }), el("small", { text: `Version ${QZ.VERSION} · ${QZ.STAND}` }))),
+        el("div", { klasse: "feld" }, el("span", { klasse: "lab" }, "Anleitung", el("small", { text: "Start, Spielmodi, Einstellungen, eigener Katalog" })),
+          knopf("textknopf", "Öffnen", () => oeffneDialog({ art: "doku", welche: "anleitung" }), { "data-k": "anleitung" })),
+        el("div", { klasse: "feld" }, el("span", { klasse: "lab" }, "Änderungslog", el("small", { text: "Was ist neu in welcher Version" })),
+          knopf("textknopf", "Öffnen", () => oeffneDialog({ art: "doku", welche: "aenderungslog" }), { "data-k": "log" })),
+        el("div", { klasse: "feld" }, el("span", { klasse: "lab" }, "Datenschutz", el("small", { text: "Alle Ergebnisse und Namen bleiben auf diesem Gerät. Die App sendet keine Daten." }))),
+        QZ.speicher.verfuegbar() ? null : el("div", { klasse: "feld" }, el("span", { klasse: "lab" }, "Speicher", el("small", { text: "Ergebnisse werden auf diesem Gerät nicht gespeichert (Speicher gesperrt oder voll)." }))))))];
+    },
+
+    standby(){
+      const i = zustand.folie, kat = QZ.katalog.aktiv();
+      let inhalt;
+      if(i % 2 === 1){
+        const q = zustand.folienFragen[(i - 1) / 2] || kat.fragen[0];
+        const opts = QZ.hilfen.mischen([q.r, ...q.w.slice(0, 3)]);
+        inhalt = el("div", { klasse: "teaser-box" },
+          el("p", { klasse: "untertitel", text: "Weißt du es?" }),
+          el("div", { klasse: "frage", text: q.f }),
+          el("div", { klasse: "opts" }, opts.map((t, n) => el("div", { klasse: "opt" }, el("span", { klasse: "bu", text: "ABCD"[n] }), el("span", { klasse: "tx", text: t }), el("span", { klasse: "mk" })))),
+          el("p", { klasse: "puls", text: "Tippen zum Antworten" }));
+      } else if(i === 0){
+        inhalt = [el("div", { klasse: "logo" }, ikon("blitz"), "Hirnblitz"), el("p", { klasse: "untertitel", text: kat.name }), el("p", { klasse: "puls", text: "Tippen zum Spielen" })];
+      } else if(i === 2){
+        const l = QZ.bestenliste.liste("endlos", kat.id).slice(0, 5);
+        inhalt = [el("h2", { stil: "font-size:1.4em", text: "Bestenliste Endlos" }),
+          l.length ? el("div", { klasse: "liste", stil: "width:100%;max-width:22em;text-align:left" },
+            l.map((e, n) => el("div", { klasse: "zeile" }, el("span", { klasse: "rang", text: String(n + 1) }), el("b", { text: e.n }), el("span", { klasse: "wert", text: String(e.w) }))))
+            : el("p", { text: "Noch frei. Ab 3 richtigen in Folge stehst du hier." })];
+      } else {
+        const heute = QZ.statistik.tageswerte("endlos", kat.id)[29];
+        inhalt = heute.n
+          ? [el("p", { klasse: "untertitel", text: "Heute beantwortet" }), el("div", { klasse: "kennzahl", text: H.zahlDe(heute.n) }),
+             el("p", { text: `Fragen, davon ${Math.round(heute.r / heute.n * 100)} % richtig` })]
+          : [el("p", { klasse: "untertitel", text: "Heute beantwortet" }), el("div", { klasse: "kennzahl", text: "0" }), el("p", { text: "Fragen. Wer macht den Anfang?" })];
+      }
+      return [el("div", { klasse: "standby", bei: { click: standbyAntippen } },
+        el("div", { klasse: "folie" }, inhalt),
+        el("div", { klasse: "punkte" }, [0, 1, 2, 3, 4, 5].map(n => el("button", { type: "button", "aria-label": `Bild ${n + 1}`, "aria-current": String(n === i),
+          bei: { click: ev => { ev.stopPropagation(); zustand.folie = n; QZ.waechter.taktNeu(); zeichne(); } } }))))];
+    }
+  };
+
+  function kpi(wert, text){ return el("div", { klasse: "kpi" }, el("b", { text: wert }), el("span", { text })); }
+  function filterKatalog(){ return QZ.katalog.hole(zustand.filterKat) || QZ.katalog.aktiv(); }
+  function filterChips(){
+    const kat = filterKatalog();
+    return el("div", { klasse: "chips eng" },
+      el("span", { klasse: "chip", "aria-pressed": "true", text: "Endlos" }),
+      QZ.katalog.alle().map(k => el("button", { klasse: "chip", type: "button", "aria-pressed": String(k.id === kat.id), text: k.name, "data-k": "filter:" + k.id,
+        bei: { click: () => { zustand.filterKat = k.id; zeichne(); } } })));
+  }
+  function kacheln(titel, modi){
+    return [kopf(titel), el("div", { klasse: "rumpf" }, el("div", { klasse: "kacheln" }, modi.map(m => m.aktiv
+      ? knopf("kachel", [el("b", {}, m.name, " ", el("span", { klasse: "etikett", text: "Spielen" })), el("span", { text: m.text })], () => starteEndlos(), { "data-k": "modus:" + m.id })
+      : el("div", { klasse: "kachel bald", "aria-disabled": "true" }, el("b", {}, m.name, " ", el("span", { klasse: "etikett", text: "bald" })), el("span", { text: m.text })))))];
+  }
+  function schalter(id, titel, unter, an, fn){
+    return el("div", { klasse: "feld" },
+      el("span", { klasse: "lab", id: "l-" + id }, titel, el("small", { text: unter })),
+      el("button", { klasse: "schalter", type: "button", role: "switch", "aria-checked": String(!!an), "aria-labelledby": "l-" + id, "data-k": "schalter:" + id,
+        bei: { click: () => { QZ.audio.klick(); fn(!an); zeichne(); } } }));
+  }
+
+  /* ---------- Dialoge ---------- */
+  const DIALOGE = {
+    erl(){
+      const q = zustand.bild && zustand.bild.frage;
+      return [el("h2", { text: "Gut zu wissen" }), el("p", { stil: "white-space:pre-line", text: q && q.e ? q.e : "Zu dieser Frage gibt es keine Erläuterung." }),
+        knopf("haupt", "Schließen", schliesseDialog)];
+    },
+    serie(){
+      return [el("h2", {}, ikon("blitz"), "Serie"),
+        el("p", { text: "Zählt deine richtigen Antworten in Folge. Eine falsche Antwort setzt sie auf 0." }),
+        el("p", { text: "Ab 3 richtigen in Folge kommst du in die Bestenliste. Bei 5, 10 und jeder weiteren vollen Zehn gibt es einen Blitz." }),
+        QZ.einstellungen.wert("joker") ? el("p", { text: "Eine mit dem Joker beantwortete Frage hält die Serie, erhöht sie aber nicht." }) : null,
+        knopf("haupt", "Verstanden", schliesseDialog)];
+    },
+    verlassen(){
+      const b = zustand.bild;
+      return [el("h2", { text: "Spiel verlassen?" }),
+        el("p", { text: `Deine Serie von ${b.team.serie} endet. Beim nächsten Start geht es mit der nächsten Frage weiter.` }),
+        el("div", { klasse: "reihe" }, knopf("haupt", "Weiterspielen", schliesseDialog), knopf("neben", "Zum Menü", () => { schliesseDialog(); QZ.kern.befehl("verlassen"); }))];
+    },
+    reset(){
+      return [el("h2", { text: "Statistik und Bestenlisten zurücksetzen?" }),
+        el("p", { text: "Alle Ergebnisse auf diesem Gerät werden gelöscht, für alle Kataloge. Das lässt sich nicht rückgängig machen." }),
+        el("div", { klasse: "reihe" }, knopf("neben", "Abbrechen", schliesseDialog), knopf("haupt rot", "Zurücksetzen", () => {
+          QZ.statistik.zuruecksetzen(); QZ.bestenliste.zuruecksetzen(); schliesseDialog(); zeigeHinweis("Statistik und Bestenlisten zurückgesetzt"); }))];
+    },
+    katweg(m){
+      return [el("h2", { text: "Katalog löschen?" }),
+        el("p", { text: `„${m.katalog.name}“ wird von diesem Gerät entfernt. Statistik und Bestenlisten dazu bleiben erhalten.` }),
+        el("div", { klasse: "reihe" }, knopf("neben", "Abbrechen", schliesseDialog), knopf("haupt rot", "Löschen", () => {
+          QZ.katalog.loeschen(m.katalog.id); schliesseDialog(); zeigeHinweis("Katalog gelöscht"); }))];
+    },
+    laden(m){ return [el("h2", { text: "Datei wird geprüft" }), el("p", { text: m.datei })]; },
+    fehler(m){ return [el("h2", { text: "Import nicht möglich" }), el("p", { klasse: "no-text", text: m.text }), knopf("haupt", "Schließen", schliesseDialog)]; },
+    bericht(m){
+      const r = m.bericht, vorhanden = QZ.katalog.hole(r.id);
+      const zeilen = [
+        ...r.fehler.map(f => el("li", { text: `Zeile ${f.zeile}: ${f.grund}` })),
+        ...r.hinweise.map(h => el("li", { text: `Hinweis Zeile ${h.zeile}: ${h.text}` }))];
+      const MAX = 60, gekuerzt = zeilen.length > MAX ? el("li", { text: `… und ${zeilen.length - MAX} weitere` }) : null;
+      return [el("h2", { text: "Prüfbericht" }),
+        el("p", {}, el("b", { text: r.datei }), " · " + r.quelle),
+        el("p", { text: `Katalogname: ${r.name}` }),
+        el("p", {}, el("span", { klasse: "ok-text", text: `✓ ${r.fragen.length} Fragen erkannt` }),
+          r.fehler.length ? [el("br"), el("span", { klasse: "no-text", text: `✗ ${r.fehler.length} Zeile${r.fehler.length === 1 ? "" : "n"} übersprungen` })] : null,
+          r.hinweise.length ? [el("br"), `${r.hinweise.length} Hinweis${r.hinweise.length === 1 ? "" : "e"}`] : null),
+        zeilen.length ? el("ul", { klasse: "bericht" }, zeilen.slice(0, MAX), gekuerzt) : null,
+        !r.genugFragen ? el("p", { klasse: "no-text", text: `Zu wenige gültige Fragen. Ein Katalog braucht mindestens ${QZ.katalog.MIN_FRAGEN}.` }) : null,
+        r.genugFragen && vorhanden ? el("p", { text: `Ein Katalog „${vorhanden.name}“ mit diesem Dateinamen ist schon vorhanden. Übernehmen ersetzt ihn. Statistik und Bestenlisten bleiben erhalten.` }) : null,
+        el("div", { klasse: "reihe" }, knopf("neben", "Abbrechen", schliesseDialog),
+          r.genugFragen ? knopf("haupt", vorhanden ? "Ersetzen" : "Übernehmen", () => uebernehmen(r)) : null)];
+    },
+    doku(m){
+      const anleitung = m.welche === "anleitung";
+      const md = anleitung ? QZ.anleitung.text : QZ.aenderungslog.alsMarkdown();
+      const datei = anleitung ? QZ.anleitung.datei : QZ.aenderungslog.datei;
+      const fertig = anleitung ? QZ.anleitung.fertig : QZ.aenderungslog.fertig;
+      return [el("div", { klasse: "doku" }, markdownZuElementen(md)),
+        el("div", { klasse: "reihe" },
+          fertig ? knopf("neben", [ikon("laden"), "Als Datei (.md)"], () => H.herunterladen(datei, md)) : null,
+          knopf("haupt", "Schließen", schliesseDialog))];
+    }
+  };
+
+  /* Kleiner Markdown-Leser für Anleitung und Änderungslog: Überschriften, Absätze, Listen, **fett**, Tabellen. */
+  function inline(text){
+    const teile = String(text).split(/\*\*(.+?)\*\*/g);
+    return teile.map((t, i) => i % 2 ? el("strong", { text: t }) : t);
+  }
+  function markdownZuElementen(md){
+    const aus = [], zeilen = String(md).replace(/\r\n?/g, "\n").split("\n");
+    let i = 0;
+    while(i < zeilen.length){
+      const z = zeilen[i];
+      if(!z.trim()){ i++; continue; }
+      let m;
+      if((m = /^(#{1,3})\s+(.*)$/.exec(z))){ aus.push(el("h" + m[1].length, {}, inline(m[2]))); i++; continue; }
+      if(/^\s*[-*]\s+/.test(z) || /^\s*\d+\.\s+/.test(z)){
+        const geordnet = /^\s*\d+\.\s+/.test(z), liste = el(geordnet ? "ol" : "ul");
+        while(i < zeilen.length && (geordnet ? /^\s*\d+\.\s+/ : /^\s*[-*]\s+/).test(zeilen[i])){
+          liste.appendChild(el("li", {}, inline(zeilen[i].replace(/^\s*([-*]|\d+\.)\s+/, "")))); i++;
+        }
+        aus.push(liste); continue;
+      }
+      if(/^\s*\|/.test(z)){
+        const tab = el("table"), reihen = [];
+        while(i < zeilen.length && /^\s*\|/.test(zeilen[i])){ reihen.push(zeilen[i]); i++; }
+        const zellen = r => r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+        reihen.forEach((r, n) => {
+          if(/^\s*\|?\s*:?-{3,}/.test(r)) return;
+          tab.appendChild(el("tr", {}, zellen(r).map(c => el(n === 0 ? "th" : "td", {}, inline(c)))));
+        });
+        aus.push(tab); continue;
+      }
+      const absatz = [];
+      while(i < zeilen.length && zeilen[i].trim() && !/^(#{1,3}\s|\s*[-*]\s|\s*\d+\.\s|\s*\|)/.test(zeilen[i])){ absatz.push(zeilen[i].trim()); i++; }
+      aus.push(el("p", {}, inline(absatz.join(" "))));
+    }
+    return aus;
+  }
+
+  /* ---------- Aktionen ---------- */
+  function geh(scr){ zustand.scr = scr; zustand.modal = null; if(scr === "beste" || scr === "stat") zustand.filterKat = null; zeichne(); }
+  function losGehts(){
+    QZ.audio.freischalten();
+    QZ.waechter.wachHalten();
+    if(QZ.einstellungen.wert("direkt")) return starteEndlos();
+    geh("menu");
+  }
+  function starteEndlos(frageId = null){
+    QZ.waechter.eingabe();
+    QZ.kern.befehl("starten", { modusId: "endlos", katalog: QZ.katalog.aktiv(), jokerAn: QZ.einstellungen.wert("joker"), frageId });
+    zustand.scr = "spiel"; zustand.modal = null;
+    zeichne();
+  }
+  function verlassenFragen(){
+    const b = zustand.bild;
+    if(b && b.phase === "automatik") return;
+    if(b && b.team && b.team.serie >= 1) return oeffneDialog({ art: "verlassen" });
+    QZ.kern.befehl("verlassen");
+  }
+  function standbyAntippen(){
+    const i = zustand.folie;
+    if(i % 2 === 1){ const q = zustand.folienFragen[(i - 1) / 2]; if(q) return starteEndlos(q.id); }
+    if(QZ.einstellungen.wert("direkt")) return starteEndlos();
+    geh("start");
+  }
+  function naechsteFolie(){
+    zustand.folie = (zustand.folie + 1) % 6;
+    zeichne();
+  }
+  function zumStandby(){
+    const kat = QZ.katalog.aktiv();
+    zustand.folienFragen = [0, 1, 2].map(() => QZ.ziehung.zufallsFrage(kat));
+    zustand.folie = 0; zustand.scr = "standby"; zustand.modal = null; zustand.nochDa = null;
+    QZ.waechter.taktNeu();
+    if(neueVersionBereit) return location.reload();
+    zeichne();
+  }
+  function vollbild(){
+    const d = document;
+    if(d.fullscreenElement) return d.exitFullscreen();
+    const r = d.documentElement.requestFullscreen || d.documentElement.webkitRequestFullscreen;
+    if(r) r.call(d.documentElement).catch?.(() => zeigeHinweis("Vollbild ist hier nicht möglich."));
+    else zeigeHinweis("Vollbild ist in diesem Browser nicht verfügbar.");
+  }
+  function importieren(){
+    const wahl = el("input", { type: "file", accept: ".xlsx,.csv,.xlsm,.txt", stil: "display:none" });
+    wahl.addEventListener("change", async () => {
+      const datei = wahl.files && wahl.files[0];
+      wahl.remove();
+      if(!datei) return;
+      oeffneDialog({ art: "laden", datei: datei.name });
+      try{ oeffneDialog({ art: "bericht", bericht: await QZ.katalog.einlesen(datei) }); }
+      catch(e){ oeffneDialog({ art: "fehler", text: e instanceof QZ.zip.ZipFehler ? e.message : "Die Datei ließ sich nicht lesen. Ist es eine Excel- oder CSV-Datei?" }); }
+    });
+    document.body.appendChild(wahl);
+    wahl.click();
+  }
+  function uebernehmen(bericht){
+    if(!QZ.katalog.speichern(bericht)){ oeffneDialog({ art: "fehler", text: "Der Katalog konnte nicht gespeichert werden. Der Speicher des Browsers ist voll oder gesperrt." }); return; }
+    QZ.ziehung.vergiss(bericht.id);
+    QZ.katalog.setzeAktiv(bericht.id);
+    schliesseDialog();
+    zeigeHinweis(`Katalog übernommen und aktiv: ${bericht.fragen.length} Fragen`);
+  }
+
+  /* ---------- Dialoge, Hinweise, Overlay ---------- */
+  function oeffneDialog(m){ zustand.modal = m; zeichne(); }
+  function schliesseDialog(){ if(!zustand.modal) return; zustand.modal = null; zeichne(); }
+  function zeigeHinweis(text, aktion = null, dauer = 4000){
+    zustand.toast = { text, aktion };
+    clearTimeout(toastTimer);
+    if(dauer) toastTimer = setTimeout(() => { zustand.toast = null; zeichne(); }, dauer);
+    zeichne();
+  }
+  function nochDa(sekunden){
+    if(sekunden === zustand.nochDa) return;
+    const vorher = zustand.nochDa;
+    zustand.nochDa = sekunden;
+    const ring = app.querySelector("#noch-ring");
+    if(sekunden !== null && vorher !== null && ring){ ring.textContent = String(sekunden); return; }
+    zeichne();
+  }
+  function nochDaElement(){
+    const b = zustand.bild, serie = b && b.team ? b.team.serie : 0;
+    const schliessen = ev => { ev.stopPropagation(); QZ.waechter.eingabe(); zustand.nochDa = null; zeichne(); };
+    return el("div", { klasse: "noch", role: "alertdialog", "aria-label": "Noch da?", bei: { click: schliessen } },
+      el("div", {}, el("span", { klasse: "ring", id: "noch-ring", text: String(zustand.nochDa) }),
+        el("h2", { text: "Noch da?" }),
+        el("p", { text: "Gleich startet der Automatikbetrieb." + (serie >= 1 ? ` Deine Serie von ${serie} endet dann.` : "") }),
+        el("p", { klasse: "hinweis", text: "Tippen zum Weiterspielen" })));
+  }
+
+  /* ---------- Zeichnen ---------- */
+  function zeichne(){
+    if(!gestartet) return;
+    zustand.ansicht = berechneAnsicht();
+    const fokus = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : null;
+    const auto = zustand.scr === "spiel" && zustand.bild && zustand.bild.phase === "automatik";
+    app.className = "app " + zustand.ansicht + (auto ? " auto-an" : "");
+    const teile = [SCHIRME[zustand.scr]()];
+    if(zustand.nochDa !== null && zustand.scr === "spiel") teile.push(nochDaElement());
+    if(zustand.modal){
+      const breit = zustand.modal.art === "doku" || zustand.modal.art === "bericht";
+      teile.push(el("div", { klasse: "schleier", bei: { click: ev => { if(ev.target === ev.currentTarget && zustand.modal.art !== "laden") schliesseDialog(); } } },
+        el("div", { klasse: "dialog" + (breit ? " breit" : ""), role: "dialog", "aria-modal": "true" }, DIALOGE[zustand.modal.art](zustand.modal))));
+    }
+    if(zustand.toast){
+      const t = zustand.toast;
+      teile.push(el("div", { klasse: "toast", role: "status" }, ikon("info"), el("span", { text: t.text }),
+        t.aktion ? el("button", { klasse: "textknopf", type: "button", text: t.aktion.text, bei: { click: () => { zustand.toast = null; t.aktion.fn(); zeichne(); } } }) : null));
+    }
+    app.replaceChildren(...teile.flat(Infinity).filter(Boolean));
+    zustand.animieren = false;
+    const name = app.querySelector("#name");
+    if(name) name.focus();
+    else if(zustand.modal){ const d = app.querySelector(".dialog button"); if(d) d.focus({ preventScroll: true }); }
+    else if(fokus){ const z = Array.from(app.querySelectorAll("[data-k]")).find(e => e.dataset.k === fokus); if(z) z.focus({ preventScroll: true }); }
+  }
+
+  /* Blitz bei 5, 10 und jeder vollen Zehn: eigene Ebene über der App, damit ein Neuzeichnen ihn nicht neu startet. */
+  function blitzEffekt(wert){
+    const ebene = document.getElementById("ebene");
+    ebene.className = "ebene " + berechneAnsicht();
+    const fx = el("div", { klasse: "blitzfx" }, ikon("blitz"), el("b", { text: `${wert} in Folge!` }));
+    ebene.replaceChildren(fx);
+    setTimeout(() => fx.remove(), 950);
+  }
+
+  /* Zustandsbilder vom Kern über den Kanal. Ereignisse lösen Ton, Effekte und Bildschirmwechsel aus. */
+  function empfange(bild){
+    zustand.bild = bild;
+    for(const e of bild.ereignisse){
+      if(e.art === "richtig"){ QZ.audio.richtig(); zustand.animieren = true; }
+      else if(e.art === "falsch"){ QZ.audio.falsch(); zustand.animieren = true; }
+      else if(e.art === "blitz") blitzEffekt(e.wert);
+      else if(e.art === "stillEingetragen") zeigeHinweis(`Serie von ${e.wert} als „${e.name}“ eingetragen`);
+      else if(e.art === "eingetragen") zeigeHinweis(`Eingetragen: ${e.name} mit ${e.wert} in Folge`);
+      else if(e.art === "automatik"){ zustand.nochDa = null; zustand.modal = null; }
+      else if(e.art === "zumMenue"){ zustand.scr = "menu"; zustand.modal = null; }
+      else if(e.art === "standby") return zumStandby();
+    }
+    if(bild.phase === "name") zustand.scr = "name";
+    else if(["frage", "aufloesung", "automatik"].includes(bild.phase)) zustand.scr = "spiel";
+    if(bild.phase !== "frage" && bild.phase !== "aufloesung") zustand.nochDa = null;
+    zeichne();
+  }
+
+  /* ---------- Tastatur (A-07) ---------- */
+  function taste(ev){
+    if(document.querySelector(".testseite")) return;
+    const k = ev.key, kl = k.toLowerCase();
+    if(ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    if(ev.target.closest && ev.target.closest("input,select,textarea")){
+      if(k === "Enter" && ev.target.id === "name"){ ev.preventDefault(); QZ.kern.befehl("eintragen", { name: ev.target.value }); }
+      return;
+    }
+    const b = zustand.bild, phase = QZ.kern.phase();
+    const antwortIndex = "1234".includes(kl) && kl.length === 1 ? "1234".indexOf(kl) : ("abcd".includes(kl) && kl.length === 1 ? "abcd".indexOf(kl) : -1);
+    if(zustand.nochDa !== null && zustand.scr === "spiel"){ ev.preventDefault(); zustand.nochDa = null; return zeichne(); }
+    if(zustand.scr === "spiel" && phase === "automatik" && !zustand.modal){
+      if(["Shift", "Tab"].includes(k)) return;
+      ev.preventDefault();
+      return antwortIndex >= 0 ? QZ.kern.befehl("teaserAntworten", { index: antwortIndex }) : QZ.kern.befehl("teaserUebernehmen");
+    }
+    if(zustand.modal){
+      if(k === "Escape" && zustand.modal.art !== "laden"){ ev.preventDefault(); schliesseDialog(); }
+      return;
+    }
+    if(zustand.scr === "standby"){ ev.preventDefault(); return standbyAntippen(); }
+    if(zustand.scr === "start" && (k === "Enter" || k === " ")){ ev.preventDefault(); return losGehts(); }
+    if(zustand.scr === "spiel"){
+      if(phase === "frage" && antwortIndex >= 0){ ev.preventDefault(); return QZ.kern.befehl("antworten", { index: antwortIndex }); }
+      if(phase === "aufloesung" && (k === "Enter" || k === " ")){ ev.preventDefault(); return QZ.kern.befehl("weiter"); }
+      if(phase === "aufloesung" && kl === "h" && zustand.ansicht === "handy"){ ev.preventDefault(); return oeffneDialog({ art: "erl" }); }
+      if(k === "Escape"){ ev.preventDefault(); return verlassenFragen(); }
+      return;
+    }
+    if(k === "Escape" && !["start", "menu", "name"].includes(zustand.scr)){ ev.preventDefault(); geh("menu"); }
+  }
+
+  /* Klicks im Automatikbetrieb: Antwort antippen wertet genau diese Frage, jedes andere Antippen holt sie ins Spiel. */
+  function klickAutomatik(ev){
+    if(zustand.scr !== "spiel" || QZ.kern.phase() !== "automatik" || zustand.modal) return;
+    ev.preventDefault(); ev.stopPropagation();
+    QZ.audio.klick();
+    const opt = ev.target.closest(".opt[data-i]");
+    if(opt) QZ.kern.befehl("teaserAntworten", { index: Number(opt.dataset.i) });
+    else QZ.kern.befehl("teaserUebernehmen");
+  }
+
+  let neueVersionBereit = false;
+  function neueVersion(){
+    if(neueVersionBereit) return;
+    neueVersionBereit = true;
+    if(zustand.scr === "standby") return location.reload();
+    zeigeHinweis("Neue Version verfügbar", { text: "Neu laden", fn: () => location.reload() }, 0);
+  }
+
+  function starten(){
+    gestartet = true;
+    app.addEventListener("click", klickAutomatik, { capture: true });
+    document.addEventListener("keydown", taste);
+    let breite = window.innerWidth;
+    window.addEventListener("resize", () => { if((window.innerWidth >= 900) !== (breite >= 900)){ breite = window.innerWidth; zeichne(); } breite = window.innerWidth; });
+    QZ.kanal.abonnieren(empfange);
+    zeichne();
+  }
+  return { zustand, starten, zeichne, zeigeHinweis, oeffneDialog, schliesseDialog, nochDa, naechsteFolie, neueVersion, markdownZuElementen };
+})();
+
+/* ===== ANLEITUNG =====
+   Anleitung für die User als Markdown-Text (H-01 bis H-03). Das Quiz zeigt sie unter Info → Anleitung
+   und bietet sie dort als md-Datei zum Herunterladen an. Der vollständige Text folgt mit Version 1.0. */
+QZ.anleitung = {
+  get datei(){ return `Anleitung_Hirnblitz_v${QZ.VERSION}.md`; },
+  fertig: false,
+  text: `# Anleitung Hirnblitz
+
+Die vollständige Anleitung ist ab Version 1.0 hier enthalten und lässt sich dann auch als Datei herunterladen.
+
+## Kurz vorab
+
+- „Los geht’s“ antippen, dann „Allein“ und „Endlos“ wählen.
+- Eine Antwort antippen oder am Laptop die Taste A bis D (oder 1 bis 4) drücken.
+- „Weiter“ oder Eingabetaste führt zur nächsten Frage.
+- Eigene Kataloge importierst du unter Einstellungen → Fragenkatalog.`
+};
+
+/* ===== AENDERUNGSLOG =====
+   Änderungslog als strukturierte Daten (V-05 bis V-07): je Version Monat und Jahr, Einträge nach Neu, Verbessert, Behoben.
+   Anzeige im Quiz und md-Datei zum Herunterladen entstehen aus denselben Daten. Der vollständige Text folgt mit Version 1.0. */
+QZ.aenderungslog = {
+  get datei(){ return `Hirnblitz_Aenderungslog_v${QZ.VERSION}.md`; },
+  fertig: false,
+  eintraege: [
+    { version: "0.2", monat: "Dezember 2026",
+      neu: ["Neuer Standardkatalog „IT-XMAS-Quiz der WSV“ mit 100 Fragen und mehr Abwechslung bei den Antworten"],
+      verbessert: ["Frage und Antworten bleiben bei der Auflösung an ihrem Platz"], behoben: [] },
+    { version: "0.1", monat: "Dezember 2026",
+      neu: ["Erste Testversion mit dem Modus Endlos, Bestenliste, Statistik, Standby und Import eigener Kataloge"],
+      verbessert: [], behoben: [] }
+  ],
+  alsMarkdown(){
+    const teile = ["# Änderungslog Hirnblitz", ""];
+    for(const e of this.eintraege){
+      teile.push(`## ${e.monat} · Version ${e.version}`, "");
+      for(const [schluessel, titel] of [["neu", "Neu"], ["verbessert", "Verbessert"], ["behoben", "Behoben"]]){
+        if(!e[schluessel] || !e[schluessel].length) continue;
+        teile.push(`### ${titel}`, "", ...e[schluessel].map(t => "- " + t), "");
+      }
+    }
+    return teile.join("\n").trim() + "\n";
+  }
+};
+
+/* ===== SELBSTTEST =====
+   Läuft nur beim Aufruf mit #selbsttest in der Adresse. Prüft die Abschnitte ohne Oberfläche und zeigt grün oder rot.
+   Test-Excel-Dateien entstehen zur Laufzeit mit der browsereigenen Packfunktion. Der Speicher wird dabei nicht verändert. */
+QZ.selbsttest = (() => {
+  const ergebnisse = [];
+  function pruefe(name, bedingung, info = ""){ ergebnisse.push({ name, ok: !!bedingung, info }); }
+  function gleich(name, ist, soll){ const a = JSON.stringify(ist), b = JSON.stringify(soll); pruefe(name, a === b, a === b ? "" : `ist ${a}, erwartet ${b}`); }
+
+  const CRC = (() => { const t = new Uint32Array(256); for(let n = 0; n < 256; n++){ let c = n; for(let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(d){ let c = 0xffffffff; for(const b of d) c = CRC[(c ^ b) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+  async function deflate(d){ return new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer()); }
+  async function zipBauen(dateien, packen){
+    const enc = new TextEncoder(), lokal = [], zentral = [];
+    let offset = 0;
+    for(const [name, text] of Object.entries(dateien)){
+      const roh = enc.encode(text), n = enc.encode(name), daten = packen ? await deflate(roh) : roh;
+      const l = new DataView(new ArrayBuffer(30));
+      l.setUint32(0, 0x04034b50, true); l.setUint16(4, 20, true); l.setUint16(8, packen ? 8 : 0, true);
+      l.setUint32(14, crc32(roh), true); l.setUint32(18, daten.length, true); l.setUint32(22, roh.length, true); l.setUint16(26, n.length, true);
+      const z = new DataView(new ArrayBuffer(46));
+      z.setUint32(0, 0x02014b50, true); z.setUint16(4, 20, true); z.setUint16(6, 20, true); z.setUint16(10, packen ? 8 : 0, true);
+      z.setUint32(16, crc32(roh), true); z.setUint32(20, daten.length, true); z.setUint32(24, roh.length, true); z.setUint16(28, n.length, true); z.setUint32(42, offset, true);
+      lokal.push(new Uint8Array(l.buffer), n, daten); zentral.push(new Uint8Array(z.buffer), n);
+      offset += 30 + n.length + daten.length;
+    }
+    const groesse = zentral.reduce((s, t) => s + t.length, 0), e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, Object.keys(dateien).length, true); e.setUint16(10, Object.keys(dateien).length, true);
+    e.setUint32(12, groesse, true); e.setUint32(16, offset, true);
+    return await new Blob([...lokal, ...zentral, new Uint8Array(e.buffer)]).arrayBuffer();
+  }
+  const NS = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  function testMappe(mitInfo){
+    const mappe = `<?xml version="1.0"?><workbook ${NS}><sheets><sheet name="Fragen" sheetId="1" r:id="rId1"/>${mitInfo ? '<sheet name="Info" sheetId="2" r:id="rId2"/>' : ""}</sheets></workbook>`;
+    const rels = `<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Target="/xl/worksheets/sheet2.xml"/></Relationships>`;
+    const ss = `<?xml version="1.0"?><sst ${NS}><si><t>Frage</t></si><si><t>Wie viel ist 2 + 2?</t></si><si><r><t>Vi</t></r><r><t>er</t></r></si><si><t>Katalogname</t></si><si><t>Testkatalog</t></si></sst>`;
+    const zeile = (r, zellen) => `<row r="${r}">${zellen}</row>`;
+    const blatt = `<?xml version="1.0"?><worksheet ${NS}><sheetData>`
+      + zeile(1, '<c r="A1" t="s"><v>0</v></c>')
+      + zeile(2, '<c r="A2" t="s"><v>1</v></c><c r="B2" t="s"><v>2</v></c><c r="C2" t="inlineStr"><is><t>Drei</t></is></c><c r="D2" t="inlineStr"><is><t>Fünf</t></is></c><c r="E2"><v>91.8</v></c><c r="J2" t="inlineStr"><is><t>Grundrechnen</t></is></c>')
+      + zeile(3, '<c r="A3" t="inlineStr"><is><t>Zweite Frage?</t></is></c><c r="B3" t="inlineStr"><is><t>Ja</t></is></c><c r="C3" t="inlineStr"><is><t>Nein</t></is></c><c r="D3" t="b"><v>1</v></c><c r="E3" t="inlineStr"><is><t>Vielleicht</t></is></c>')
+      + zeile(5, '<c r="A5" t="inlineStr"><is><t>Fehlerzeile</t></is></c><c r="B5" t="e"><v>#NV</v></c>')
+      + `</sheetData></worksheet>`;
+    const info = `<?xml version="1.0"?><worksheet ${NS}><sheetData>${zeile(1, '<c r="A1" t="s"><v>3</v></c><c r="B1" t="s"><v>4</v></c>')}</sheetData></worksheet>`;
+    const d = { "xl/workbook.xml": mappe, "xl/_rels/workbook.xml.rels": rels, "xl/sharedStrings.xml": ss, "xl/worksheets/sheet1.xml": blatt };
+    if(mitInfo) d["xl/worksheets/sheet2.xml"] = info;
+    return d;
+  }
+
+  async function ausfuehren(){
+    QZ.speicher._nurFluechtig();
+    const K = QZ.katalog, H = QZ.hilfen;
+
+    // CSV
+    let c = QZ.csv.zerlegen('Frage;Richtig;F1;F2;F3\n"Mit ""Zitat"";";A;B;C;D\r\n"Zeilen\numbruch";1;2;3;4\n');
+    gleich("CSV Semikolon: Zeilen", c.zeilen.length, 3);
+    gleich("CSV Anführungszeichen", c.zeilen[1].zellen[0], 'Mit "Zitat";');
+    gleich("CSV Zeilenumbruch im Feld", c.zeilen[2].zellen[0], "Zeilen\numbruch");
+    c = QZ.csv.zerlegen("\ufeffa,b,c\n1,2,3");
+    gleich("CSV Komma und BOM", [c.trennzeichen, c.zeilen[0].zellen[0], c.zeilen[1].zellen[2]], [",", "a", "3"]);
+    gleich("CSV UTF-8", QZ.csv.dekodieren(new TextEncoder().encode("Bär")).kodierung, "UTF-8");
+    const w1252 = QZ.csv.dekodieren(new Uint8Array([0x42, 0xe4, 0x72]));
+    gleich("CSV Windows-1252", [w1252.kodierung, w1252.text], ["Windows-1252", "Bär"]);
+
+    // XLSX
+    if(typeof CompressionStream === "undefined" || typeof DecompressionStream === "undefined"){
+      pruefe("XLSX: Browser kann packen und entpacken", false, "CompressionStream fehlt");
+    } else for(const packen of [true, false]){
+      try{
+        const x = await QZ.xlsx.lesen(await zipBauen(testMappe(true), packen));
+        const z2 = x.zeilen.find(z => z.nr === 2), z3 = x.zeilen.find(z => z.nr === 3), z5 = x.zeilen.find(z => z.nr === 5);
+        const art = packen ? "gepackt" : "ungepackt";
+        gleich(`XLSX ${art}: gemeinsame Textliste und Formatabschnitte`, [z2.zellen[0], z2.zellen[1]], ["Wie viel ist 2 + 2?", "Vier"]);
+        gleich(`XLSX ${art}: Text in der Zelle, Zahl deutsch`, [z2.zellen[2], z2.zellen[4]], ["Drei", "91,8"]);
+        gleich(`XLSX ${art}: leere Zellen über Adresse`, [z2.zellen[5], z2.zellen[9]], ["", "Grundrechnen"]);
+        gleich(`XLSX ${art}: Wahrheitswert`, z3.zellen[3], "WAHR");
+        gleich(`XLSX ${art}: Fehlerwert`, z5.zellen[1], { fehler: "#NV" });
+        gleich(`XLSX ${art}: Blatt Info liefert Katalognamen`, x.katalogname, "Testkatalog");
+        const p = K.pruefen(x.zeilen);
+        gleich(`XLSX ${art}: Prüfregeln`, [p.fragen.length, p.fehler.length, p.fehler[0] && p.fehler[0].zeile], [2, 1, 5]);
+      }catch(e){ pruefe("XLSX " + (packen ? "gepackt" : "ungepackt"), false, e.message); }
+    }
+    try{ QZ.zip.verzeichnis(new ArrayBuffer(6 * 1024 * 1024)); pruefe("XLSX: Datei über 5 MB wird abgelehnt", false); }
+    catch(e){ pruefe("XLSX: Datei über 5 MB wird abgelehnt", /5 MB/.test(e.message), e.message); }
+    try{ QZ.zip.verzeichnis(new TextEncoder().encode("keine zip").buffer); pruefe("XLSX: keine ZIP-Datei wird abgelehnt", false); }
+    catch(e){ pruefe("XLSX: keine ZIP-Datei wird abgelehnt", e instanceof QZ.zip.ZipFehler); }
+
+    // Prüfregeln
+    const std = STANDARDKATALOG.fragen.map((q, i) => ({ nr: i + 2, zellen: [q.f, q.r, ...q.w.concat(["", "", "", "", "", ""]).slice(0, 6), q.h, q.e] }));
+    const ps = K.pruefen([{ nr: 1, zellen: ["Frage"] }, ...std]);
+    gleich("Standardkatalog: alle Fragen erkannt, keine Zeile übersprungen", [ps.fragen.length, ps.fehler.length], [STANDARDKATALOG.fragen.length, 0]);
+    gleich("Standardkatalog: Name aus dem Blatt Info", STANDARDKATALOG.name, "IT-XMAS-Quiz der WSV");
+    pruefe("Standardkatalog: 100 Fragen", STANDARDKATALOG.fragen.length === 100, String(STANDARDKATALOG.fragen.length));
+    const r = K.pruefen([
+      { nr: 2, zellen: ["F1", "R", "a", "A ", "b", "c"] },
+      { nr: 3, zellen: ["F2", "R", "a", "a", "R"] },
+      { nr: 4, zellen: ["f1", "X", "a", "b", "c"] },
+      { nr: 5, zellen: ["F3", "R", "a", "", "c"] },
+      { nr: 6, zellen: ["", "", "", ""] },
+      { nr: 7, zellen: ["F4", "12", "13", "14", "15", "", "", "", "Witz", "Erklärung", "ignoriert"] }
+    ]);
+    gleich("Prüfregeln: Doppelte falsche Antwort verworfen, Zeile bleibt", r.fragen[0] && r.fragen[0].w, ["a", "b", "c"]);
+    gleich("Prüfregeln: übersprungene Zeilen", r.fehler.map(f => f.zeile), [3, 4, 5]);
+    gleich("Prüfregeln: humorvolle Antwort und Erläuterung", r.fragen[1] && [r.fragen[1].h, r.fragen[1].e], ["Witz", "Erklärung"]);
+    pruefe("Prüfregeln: Hinweis auf numerische Antworten", r.hinweise.some(h => h.zeile === 7 && /numerisch/.test(h.text)));
+    gleich("Katalog-ID ohne Versionsendung", [K.idAusDateiname("Weihnachtsquiz_v1.xlsx") === K.idAusDateiname("Weihnachtsquiz_v2.xlsx"), K.idAusDateiname("Weihnachtsquiz_2027_v1.xlsx") === K.idAusDateiname("Weihnachtsquiz_v2.xlsx")], [true, false]);
+    gleich("Anzeigename aus Dateiname", K.basisName("IT-Weihnachtsquiz_v12.csv"), "IT-Weihnachtsquiz");
+
+    // Ziehung
+    const ids = Array.from({ length: 20 }, (_, i) => "q" + i);
+    let ohneWiederholung = true, letzteNieErste = true, selteneZuerst = true;
+    for(let n = 0; n < 200; n++){
+      const d = QZ.ziehung.neuerDurchlauf(ids, id => (id === "q3" || id === "q7") ? 0 : 1, "q3");
+      if(new Set(d).size !== ids.length) ohneWiederholung = false;
+      if(d[0] === "q3") letzteNieErste = false;
+      if(!(d.slice(0, 2).includes("q3") && d.slice(0, 2).includes("q7"))) selteneZuerst = false;
+    }
+    pruefe("Ziehung: keine Wiederholung im Durchlauf", ohneWiederholung);
+    pruefe("Ziehung: letzte Frage nie erste des nächsten Durchlaufs", letzteNieErste);
+    pruefe("Ziehung: seltene Fragen zuerst", selteneZuerst);
+    let humor = 0, ok = true;
+    for(let n = 0; n < 400; n++){
+      const o = QZ.ziehung.optionen({ r: "R", w: ["a", "b", "c", "d", "e"], h: "H" });
+      if(o.length !== 4 || o.filter(x => x.ok).length !== 1) ok = false;
+      if(o.some(x => x.humor)) humor++;
+    }
+    pruefe("Ziehung: immer vier Optionen, genau eine richtig", ok);
+    pruefe("Ziehung: humorvolle Antwort etwa in der Hälfte der Fälle", humor > 140 && humor < 260, `${humor} von 400`);
+
+    // Kern
+    const testKat = { id: "selbsttest", name: "Test", fragen: Array.from({ length: 6 }, (_, i) => ({ id: "t" + i, f: "Frage " + i, r: "R" + i, w: ["a", "b", "c"], h: "", e: "" })) };
+    const kern = QZ.kern;
+    kern._zuruecksetzen();
+    gleich("Kern: unerlaubter Befehl wird abgewiesen", kern.befehl("antworten", { index: 0 }).ok, false);
+    kern.befehl("starten", { katalog: testKat, jokerAn: true });
+    const richtigIndex = () => kern.bild().optionen.findIndex(o => o.ok);
+    const falschIndex = () => kern.bild().optionen.findIndex(o => !o.ok);
+    for(let n = 0; n < 3; n++){ kern.befehl("antworten", { index: richtigIndex() }); kern.befehl("weiter"); }
+    gleich("Kern: Serie zählt richtige Antworten", kern.bild().team.serie, 3);
+    kern.befehl("antworten", { index: richtigIndex() });
+    gleich("Kern: gesperrte Antwort bleibt gesperrt", kern.befehl("antworten", { index: 0 }).ok, false);
+    kern.befehl("weiter");
+    kern.befehl("joker");
+    gleich("Kern: Joker entfernt zwei falsche Antworten", kern.bild().weg.length, 2);
+    kern.befehl("antworten", { index: richtigIndex() });
+    gleich("Kern: Frage mit Joker hält die Serie, erhöht sie nicht", kern.bild().team.serie, 4);
+    kern.befehl("weiter");
+    kern.befehl("antworten", { index: falschIndex() });
+    gleich("Kern: falsche Antwort beendet die Serie", kern.bild().team.serie, 0);
+    gleich("Kern: Serie ab 3 in den Top 10 führt zur Namenseingabe", kern.bild().nameOffen && kern.bild().nameOffen.wert, 4);
+    kern.befehl("weiter");
+    gleich("Kern: Zustand Namenseingabe", kern.phase(), "name");
+    kern.befehl("eintragen", { name: "Testname" });
+    gleich("Kern: Eintrag in der Bestenliste", QZ.bestenliste.liste("endlos", "selbsttest")[0].n, "Testname");
+    kern.befehl("antworten", { index: richtigIndex() });
+    kern.befehl("automatik");
+    gleich("Kern: Automatikbetrieb bei offener Auflösung beendet die Serie", [kern.phase(), kern.bild().team.serie], ["automatik", 0]);
+    let letztesBild = null;
+    const abmelden = QZ.kanal.abonnieren(b => { letztesBild = b; });
+    for(let n = 0; n < 19; n++) kern.befehl("teaserNeu");
+    gleich("Kern: nach 19 Wechseln noch Automatik (20 Teaser)", kern.phase(), "automatik");
+    kern.befehl("teaserNeu");
+    gleich("Kern: nach 20 Teasern Standby", [kern.phase(), letztesBild.ereignisse.some(e => e.art === "standby")], ["aus", true]);
+    abmelden();
+    kern._zuruecksetzen();
+
+    // Uhr
+    let t = 1000;
+    const u = QZ.uhr.neu({ quelle: () => t, countdownMs: 20000 });
+    u.starten(); t += 4000; u.anhalten(); t += 10000;
+    gleich("Uhr: Anhalten", u.vergangenMs(), 4000);
+    u.fortsetzen(); t += 1500;
+    gleich("Uhr: Fortsetzen", u.vergangenMs(), 5500);
+    gleich("Uhr: keine Schwelle vor 10 s Rest", u.schwellen(), []);
+    t += 4500;
+    gleich("Uhr: Schwelle noch 10 Sekunden", u.schwellen(), [10000]);
+    t += 20000;
+    gleich("Uhr: abgelaufen", [u.schwellen(), u.restMs()], [[0], 0]);
+
+    // Punkte
+    const P = QZ.punkte;
+    gleich("Punkte: richtig sofort", P.jeFrage({ richtig: true, sekunden: 1, zeichen: 0 }), 150);
+    gleich("Punkte: halber Bonus", P.jeFrage({ richtig: true, sekunden: 2 + 2 + 7.5, zeichen: 50 }), 125);
+    gleich("Punkte: falsch", P.jeFrage({ richtig: false, sekunden: 3 }), -60);
+    gleich("Punkte: Joker halbiert den Grundwert", P.jeFrage({ richtig: true, sekunden: 30, joker: true }), 50);
+    gleich("Punkte: Time Attack", Math.round(P.timeAttack({ roh: 1000, minuten: 5 }) * 100) / 100, 208);
+    gleich("Punkte: Time Attack Abbruch", Math.round(P.timeAttack({ roh: 1000, minuten: 5, abgebrochen: true }) * 100) / 100, 104);
+    gleich("Punkte: Survival", P.survival({ rohOhneMinus: 900, uebrigeLeben: 2, katalogEnde: true }), 1300);
+    gleich("Punkte: Versus unter 5 Fragen ohne Eintrag", P.versus({ punkte: 400, fragen: 4 }), null);
+    gleich("Punkte: Versus", P.versus({ punkte: 500, fragen: 5 }), 1000);
+
+    // Anleitung, Änderungslog, Darstellung
+    const md = QZ.ui.markdownZuElementen("# T\n\nText **fett**\n\n- a\n- b\n\n| x | y |\n|---|---|\n| 1 | 2 |");
+    gleich("Markdown: Elemente", md.map(e => e.tagName), ["H1", "P", "UL", "TABLE"]);
+    pruefe("Änderungslog: Markdown enthält die aktuelle Version", QZ.aenderungslog.alsMarkdown().includes("Version " + QZ.VERSION));
+    const boes = QZ.hilfen.el("div", {}, "<img src=x onerror=alert(1)>");
+    pruefe("Darstellung: Text wird nie als HTML eingesetzt", boes.children.length === 0);
+
+    zeigen();
+  }
+  function zeigen(){
+    const fehler = ergebnisse.filter(e => !e.ok).length;
+    const seite = el("div", { klasse: "testseite" },
+      el("h1", { klasse: fehler ? "schlecht" : "gut", text: fehler ? `Selbsttest: ${fehler} von ${ergebnisse.length} Prüfungen fehlgeschlagen` : `Selbsttest: alle ${ergebnisse.length} Prüfungen bestanden` }),
+      el("p", { text: `Hirnblitz Version ${QZ.VERSION} · ${navigator.userAgent}` }),
+      el("ul", {}, ergebnisse.map(e => el("li", { klasse: e.ok ? "gut" : "schlecht", text: (e.ok ? "✓ " : "✗ ") + e.name + (e.info ? " – " + e.info : "") }))),
+      el("p", {}, el("a", { href: location.pathname, text: "Zur App" })));
+    document.body.appendChild(seite);
+    document.title = (fehler ? "✗ " : "✓ ") + "Selbsttest Hirnblitz";
+  }
+  return { ausfuehren, ergebnisse };
+})();
+
+/* ===== START =====
+   Verdrahtet alle Abschnitte. In der gehosteten Fassung kommen Manifest und Service Worker dazu (A-05),
+   lokal geöffnet läuft die Datei ohne weitere Dateien. */
+(() => {
+  QZ.katalog.setzeStandard(STANDARDKATALOG);
+  if(location.hash === "#selbsttest"){ QZ.selbsttest.ausfuehren(); window.QZ_GESTARTET = true; return; }
+
+  let speicherGewarnt = false;
+  const speicherWarnung = () => { if(speicherGewarnt) return; speicherGewarnt = true; QZ.ui.zeigeHinweis("Ergebnisse werden auf diesem Gerät nicht gespeichert.", null, 6000); };
+  QZ.speicher.beiFehler(speicherWarnung);
+
+  QZ.waechter.starten();
+  QZ.ui.starten();
+  if(!QZ.speicher.verfuegbar()) speicherWarnung();
+
+  const vorher = QZ.einstellungen.wert("letzteVersion");
+  if(vorher && vorher !== QZ.VERSION)
+    QZ.ui.zeigeHinweis(`Aktualisiert auf Version ${QZ.VERSION}`, { text: "Was ist neu?", fn: () => QZ.ui.oeffneDialog({ art: "doku", welche: "aenderungslog" }) }, 10000);
+  if(vorher !== QZ.VERSION) QZ.einstellungen.setze("letzteVersion", QZ.VERSION);
+
+  if(location.protocol === "https:" || location.hostname === "localhost"){
+    document.head.append(el("link", { rel: "manifest", href: "manifest.webmanifest" }), el("link", { rel: "apple-touch-icon", href: "symbol-180.png" }));
+    if("serviceWorker" in navigator){
+      navigator.serviceWorker.addEventListener("message", ev => { if(ev.data && ev.data.art === "neueVersion") QZ.ui.neueVersion(); });
+      navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(reg => {
+        if(reg.active) reg.active.postMessage({ art: "status" });
+      }).catch(() => {});
+    }
+  }
+  window.QZ_GESTARTET = true;
+})();
+</script>
+<script>
+/* Hinweis für Browser, die den Programmcode nicht ausführen können. */
+if(!window.QZ_GESTARTET){
+  var a = document.getElementById("app");
+  a.textContent = "";
+  var p = document.createElement("p");
+  p.setAttribute("style", "padding:2em;font-size:18px;line-height:1.5;color:#fff");
+  p.textContent = "Hirnblitz läuft in diesem Browser nicht. Bitte eine aktuelle Version von Chrome, Firefox, Edge oder Safari verwenden.";
+  a.appendChild(p);
+}
+</script>
+</body>
+</html>
