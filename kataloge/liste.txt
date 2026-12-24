@@ -1,4 +1,7 @@
 # Bereitgestellte Fragenkataloge für Hirnblitz
 # Ein Dateiname je Zeile. Die Dateien liegen in diesem Ordner (kataloge/), Format wie die Katalogvorlage (XLSX oder CSV).
-# Zeilen mit # am Anfang werden ignoriert. Beispiel:
-# Weihnachtsquiz_2027.xlsx
+# Zeilen mit # am Anfang werden ignoriert.
+Klima-Quiz_v1.xlsx
+Wintergrillen_Greek-New-Year_v1.xlsx
+# Der WSV-Katalog ist als Standardkatalog fest eingebaut. Als Datei hier eingetragen erschiene er doppelt:
+# Fragenkatalog_IT-Weihnachtsquiz_GDWS_v2.xlsx
