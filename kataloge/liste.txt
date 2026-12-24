@@ -1,1 +1,4 @@
-
+# Bereitgestellte Fragenkataloge für Hirnblitz
+# Ein Dateiname je Zeile. Die Dateien liegen in diesem Ordner (kataloge/), Format wie die Katalogvorlage (XLSX oder CSV).
+# Zeilen mit # am Anfang werden ignoriert. Beispiel:
+# Weihnachtsquiz_2027.xlsx
