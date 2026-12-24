@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zekrguZcanq9NHGoXg7r7x9kAH8xFFW38A0W/CLol68=' 'sha256-3xt03wJe8Ve9/1sqVSfTPlkzoTiOza5XrQnMlaSdtfM='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hirnblitz.goatcounter.com/count; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CD92JQo6yTYjezGWhLaoPOks6aE93qwaulCevJXDqKs=' 'sha256-3xt03wJe8Ve9/1sqVSfTPlkzoTiOza5XrQnMlaSdtfM='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hirnblitz.goatcounter.com/count; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="author" content="Junghans, Marek">
 <meta name="description" content="Hirnblitz: Quiz für Handy und Beamer">
 <meta name="theme-color" content="#142152">
@@ -348,7 +348,7 @@ const QZ = {};
 /* ===== VERSION =====
    Versionsnummer der herunterladbaren App (V-01 bis V-04). Vor der Freigabe 0.x, erste Freigabe 1.0.
    Sichtbar auf dem Startbildschirm und im Bildschirm Info. */
-QZ.VERSION = "0.7";
+QZ.VERSION = "0.8";
 QZ.STAND = "Dezember 2026";
 
 /* ===== HILFEN =====
@@ -1797,7 +1797,8 @@ QZ.nutzung = (() => {
   const KENNUNG = "hirnblitz";
   const ADRESSE = "https://" + KENNUNG + ".goatcounter.com/count";
   const unterwegs = new Set();
-  let gesperrt = false, testweise = false;
+  /* blockiert: das letzte Zählbild kam nicht an, meist wegen eines Werbeblockers. Nur im Arbeitsspeicher. */
+  let gesperrt = false, testweise = false, blockiert = false;
   const online = () => testweise || (location.protocol === "https:" && !["localhost", "127.0.0.1", "[::1]"].includes(location.hostname));
   const erlaubt = () => QZ.einstellungen.wert("zaehlen") !== false;
   const aktiv = () => !gesperrt && online() && erlaubt();
@@ -1810,8 +1811,8 @@ QZ.nutzung = (() => {
     if(!aktiv()) return false;
     const bild = new Image();
     bild.referrerPolicy = "no-referrer";
-    const fertig = () => unterwegs.delete(bild);
-    bild.onload = fertig; bild.onerror = fertig;
+    const fertig = ok => () => { unterwegs.delete(bild); blockiert = !ok && navigator.onLine !== false; };
+    bild.onload = fertig(true); bild.onerror = fertig(false);
     unterwegs.add(bild);
     bild.src = ADRESSE + "?p=" + encodeURIComponent(pfad) + (ereignis ? "&e=1" : "") + "&rnd=" + Math.random().toString(36).slice(2, 10);
     return true;
@@ -1819,6 +1820,7 @@ QZ.nutzung = (() => {
   return {
     ADRESSE,
     aktiv, erlaubt, katalogTeil,
+    blockiert: () => blockiert,
     online: () => online(),
     aufruf: () => senden("aufruf", false),
     katalogGeladen: () => senden("katalog/eigener-katalog-geladen", true),
@@ -3259,7 +3261,7 @@ QZ.ui = (() => {
         inhalt: [el("div", { klasse: "doku" }, markdownZuElementen(md.replace(/^#\s+.+\n?/m, ""))),
           /* Widerspruch gegen die Nutzungszählung, ohne PIN erreichbar (BL-39). */
           m.welche === "datenschutz" && QZ.nutzung.online() ? schalter("zaehlen", "Nutzung mitzählen",
-            "Aufrufe und gestartete Spiele ohne Namen und Gerätekennung",
+            QZ.nutzung.erlaubt() && QZ.nutzung.blockiert() ? "Dein Browser blockiert die Zählung, zum Beispiel durch einen Werbeblocker. Es wird nichts gezählt." : "Aufrufe und gestartete Spiele ohne Namen und Gerätekennung",
             QZ.nutzung.erlaubt(), an => QZ.nutzung.setze(an)) : null],
         fuss: [el("div", { klasse: "reihe" },
           fertig ? knopf("neben", [ikon("laden"), "Als Datei (.md)"], () => H.herunterladen(datei, anleitung ? QZ.anleitung.lang : md)) : null,
@@ -3742,6 +3744,10 @@ QZ.aenderungslog = {
   get datei(){ return `Hirnblitz_Aenderungslog_v${QZ.VERSION}.md`; },
   fertig: false,
   eintraege: [
+    { version: "0.8", monat: "Dezember 2026",
+      neu: [],
+      verbessert: ["Die Datenschutzhinweise zeigen an, wenn der Browser die Nutzungszählung blockiert."],
+      behoben: [] },
     { version: "0.7", monat: "Dezember 2026",
       neu: ["Nutzungszählung ohne Namen und Gerätekennung in der Online-Fassung, abschaltbar in den Datenschutzhinweisen."],
       verbessert: [],
