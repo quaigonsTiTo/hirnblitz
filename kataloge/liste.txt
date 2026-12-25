@@ -3,5 +3,6 @@
 # Zeilen mit # am Anfang werden ignoriert.
 Klima-Quiz_v1.xlsx
 Wintergrillen_Greek-New-Year_v1.xlsx
+Segeltoern_v1.xlsx
 # Der WSV-Katalog ist als Standardkatalog fest eingebaut. Als Datei hier eingetragen erschiene er doppelt:
 # Fragenkatalog_IT-Weihnachtsquiz_GDWS_v2.xlsx
