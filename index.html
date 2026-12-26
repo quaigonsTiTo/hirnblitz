@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OtMkt10mHl/7DqcOxmk8rFxLTZ/fjwLlOF4hqhxj+Ds=' 'sha256-3xt03wJe8Ve9/1sqVSfTPlkzoTiOza5XrQnMlaSdtfM='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hirnblitz.goatcounter.com/count; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3WpaWXnyhO64F6+lcI0DyohBjX+uGrU9/5DMM2yhg1U=' 'sha256-3xt03wJe8Ve9/1sqVSfTPlkzoTiOza5XrQnMlaSdtfM='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hirnblitz.goatcounter.com/count; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="author" content="Junghans, Marek">
 <meta name="description" content="Hirnblitz: Quiz für Handy und Beamer">
 <meta name="theme-color" content="#142152">
@@ -172,7 +172,7 @@ button.serie:hover{background:var(--flaeche-hover)}
 .opt.matt .bu{background:var(--matt-bu)}
 .opt.weg{background:transparent;border:1.5px dashed var(--strich);color:var(--hell-2)!important;text-decoration:line-through}
 .opt.weg .bu{background:#3a4a8a;color:#fff}
-.opt[disabled]{cursor:default}
+.opt[disabled]{cursor:default;opacity:1}
 .fuss{display:flex;align-items:center;gap:.6em;margin-top:auto;flex:none;min-height:3em}
 .app.beamer .fuss{height:4.9em}
 .app.beamer .fuss .erl{align-self:stretch;max-height:none}
@@ -350,6 +350,31 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .teamchip.amzug b{color:var(--blitz)}
 .ergebnis .liste small{display:block;color:var(--grau,#5b6478);font-size:.8em}
 .schritte{padding-left:1.3em;line-height:1.5}
+.eigenzahl{max-width:12em}
+.app.beamer .teamleiste ~ .spiel .opt{font-size:1.05em;line-height:1.2;padding-top:.2em;padding-bottom:.2em}
+.app.beamer .teamleiste ~ .spiel{gap:.45em;padding-top:.7em;padding-bottom:.6em}
+.app.beamer .teamchip{flex-direction:row;justify-content:center;gap:.7em}
+.chip[disabled]{opacity:.4;cursor:default}
+.urteil.info{background:var(--blitz);color:var(--tinte)}
+.urteil.info.ruhig{background:#3a4a8a;color:#fff}
+.uhr-text.ruhig{visibility:hidden}
+.urteil{max-width:calc(100% - 3em);overflow:hidden;text-overflow:ellipsis}
+.teamchip .tz{display:flex;align-items:center;gap:.4em}
+.teamchip kbd{font:inherit;font-weight:800;line-height:1.3;min-width:1.5em;text-align:center;background:var(--hell);color:var(--tinte);border-radius:.3em;padding:0 .3em}
+.teamchip.raus,.teamchip.zufrueh{opacity:.5}
+.teamchip.raus .tn{text-decoration:line-through}
+.taste{font:inherit;font-weight:700;background:#e7ebf7;color:var(--tinte);border-radius:.4em;padding:.2em .6em;white-space:nowrap}
+.dialog .hinweis.dunkel{color:var(--tinte-2)}
+.buzzfuss{min-height:5em}
+.buzzhinweis{flex:1;text-align:center;color:var(--hell-2)}
+.buzzer{flex:1;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--flaeche);color:var(--hell-2);border:2px solid var(--strich);border-radius:var(--r-gross);font-weight:800;font-size:1.3em;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.buzzer small{font-size:.6em;font-weight:600}
+.buzzer.frei{background:var(--falsch);border-color:var(--hell);color:#fff}
+.teamwahl{position:absolute;left:0;right:0;bottom:0;z-index:5;background:var(--flaeche);border-top:2px solid var(--blitz);border-radius:var(--r-gross) var(--r-gross) 0 0;padding:1em 1em 1.2em;display:flex;flex-direction:column;gap:.8em;text-align:center}
+.teamwahl-knoepfe{display:grid;grid-template-columns:1fr 1fr;gap:.6em}
+.app.beamer .teamwahl-knoepfe{grid-template-columns:repeat(3,1fr)}
+.teamwahl-knoepfe .haupt{min-height:3.6em;overflow-wrap:anywhere}
+.teamwahl-knoepfe .haupt[disabled]{opacity:.35;cursor:default}
 </style>
 </head>
 <body>
@@ -365,7 +390,7 @@ const QZ = {};
 /* ===== VERSION =====
    Versionsnummer der herunterladbaren App (V-01 bis V-04). Vor der Freigabe 0.x, erste Freigabe 1.0.
    Sichtbar auf dem Startbildschirm und im Bildschirm Info. */
-QZ.VERSION = "0.9";
+QZ.VERSION = "0.10";
 QZ.STAND = "Dezember 2026";
 
 /* ===== HILFEN =====
@@ -1716,14 +1741,17 @@ QZ.modi = (() => {
       wertung: "punkte", kennzahl: "Wertung", joker: "einmal", ende: "ergebnis", jokerSchluessel: "jokerTimeattack", gesamtzeit: "timeattackMin" },
     { id: "survival", name: "Survival", gruppe: "allein", aktiv: true, text: "Drei Leben, jeder Fehler kostet eins",
       wertung: "punkte", kennzahl: "Punkte", joker: "einmal", ende: "ergebnis", jokerSchluessel: "jokerSurvival", zeitJeFrage: "survivalS" },
-    { id: "versus", name: "Versus", gruppe: "gegen", aktiv: true, text: "2 bis 6 Teams im Wechsel", team: true,
+    { id: "versus", name: "Versus", gruppe: "gegen", aktiv: true, text: "2 bis 6 Teams, abwechselnd oder mit Buzzer", team: true,
+      wertung: "versus", kennzahl: "Wertung", joker: "nachladen", ende: "ergebnis", jokerSchluessel: "jokerVersus" },
+    /* Versus mit Buzzer (BL-15, BL-16): keine eigene Kachel, aber eigene Bestenliste und Statistik. Gezählt wird es als „versus“. */
+    { id: "versusbuzzer", name: "Versus Buzzer", gruppe: "", aktiv: true, text: "Alle Teams an derselben Frage", team: true, buzzer: true, zaehltAls: "versus",
       wertung: "versus", kennzahl: "Wertung", joker: "nachladen", ende: "ergebnis", jokerSchluessel: "jokerVersus" },
     { id: "versuscountdown", name: "Versus Countdown", gruppe: "gegen", aktiv: false, text: "Teams mit Zeitlimit je Frage" },
     { id: "versustimeattack", name: "Versus Time Attack", gruppe: "gegen", aktiv: false, text: "Teams gegen eine gemeinsame Uhr" },
     { id: "lastteam", name: "Last Team Standing", gruppe: "gegen", aktiv: false, text: "Wer falsch antwortet, scheidet aus" }
   ];
   const WAHL = { countdownS: [10, 15, 20, 30, 45, 60], timeattackMin: [2, 3, 5, 10, 15], survivalS: [0, 10, 15, 20, 30, 45, 60],
-    versusFragen: [5, 10, 15, 20, 0], versusTeams: [2, 3, 4, 5, 6] };
+    versusFragen: [5, 10, 15, 20, 0], versusTeams: [2, 3, 4, 5, 6], versusEingabe: ["abwechseln", "buzzerteam", "buzzeralle"] };
   return { liste, WAHL, hole: id => liste.find(m => m.id === id), gruppe: g => liste.filter(m => m.gruppe === g),
     spielbar: () => liste.filter(m => m.aktiv) };
 })();
@@ -1735,7 +1763,7 @@ QZ.einstellungen = (() => {
   const STANDARD = { laut: 60, ansicht: "auto", joker: false, direkt: false, humor: true, katalog: "standard", gastNr: 0, letzteVersion: "",
     bisAutomatikS: 60, teaserS: 15, standbyMin: 5,
     jokerCountdown: false, jokerTimeattack: false, jokerSurvival: false, countdownS: 15, timeattackMin: 5, survivalS: 0,
-    jokerVersus: false, versusFragen: 10, versusTeams: 2, teamNamen: [],
+    jokerVersus: false, versusFragen: 10, versusTeams: 2, versusEingabe: "abwechseln", teamNamen: [], buzzerTasten: null,
     faktoren: {}, pinHash: "" };
   let werte = Object.assign({}, STANDARD, QZ.speicher.lies("einstellungen", {}));
   return {
@@ -1744,6 +1772,48 @@ QZ.einstellungen = (() => {
     naechsterGast(){ werte.gastNr = (werte.gastNr || 0) + 1; QZ.speicher.schreib("einstellungen", werte); return "Gast " + werte.gastNr; },
     vorschauGast: () => "Gast " + ((werte.gastNr || 0) + 1)
   };
+})();
+
+/* ===== TASTEN (Teil von EINSTELLUNGEN) =====
+   Buzzer-Tasten: je Team eine und eine für den gemeinsamen Buzzer. Gemerkt wird die Lage auf der Tastatur (code) und
+   die Beschriftung. Erlaubt sind nur Tasten, die im Spiel nichts anderes auslösen: nicht A bis D und 1 bis 6 (Antwort,
+   Teamwahl), nicht Eingabe, Esc, Umschalt, Strg, Alt, Tab und F-Tasten. Gespeicherte Werte werden beim Lesen geprüft. */
+QZ.tasten = (() => {
+  const STANDARD = { teams: [{ code: "KeyQ", text: "Q" }, { code: "KeyP", text: "P" }, { code: "KeyZ", text: "Y" }, { code: "KeyM", text: "M" }],
+    alle: { code: "Space", text: "Leertaste" } };
+  const NAMEN = { Space: "Leertaste", ArrowUp: "↑", ArrowDown: "↓", ArrowLeft: "←", ArrowRight: "→", Insert: "Einfg", Delete: "Entf", Home: "Pos1", End: "Ende",
+    PageUp: "Bild ↑", PageDown: "Bild ↓", Backspace: "Rücktaste", NumpadAdd: "Num +", NumpadSubtract: "Num −", NumpadMultiply: "Num ×", NumpadDivide: "Num ÷", NumpadDecimal: "Num ," };
+  const ZEICHEN = /^(Key[A-Z]|Digit[07-9]|Comma|Period|Slash|Minus|Equal|Semicolon|Quote|Bracket(Left|Right)|Backslash|IntlBackslash|IntlRo|IntlYen|Backquote)$/;
+  const nummer = code => (/^Numpad([07-9])$/.exec(code) || [])[1];
+  const codeErlaubt = code => typeof code === "string" && (Object.prototype.hasOwnProperty.call(NAMEN, code) || ZEICHEN.test(code) || nummer(code) !== undefined);
+  const gueltig = t => !!t && typeof t === "object" && codeErlaubt(t.code) && typeof t.text === "string" && t.text.length >= 1 && t.text.length <= 12 && !/^[a-d1-6]$/i.test(t.text);
+  /* Aus einem Tastendruck: { code, text } oder null, wenn die Taste gesperrt ist. Beschriftung nach der Belegung des Geräts. */
+  function ausDruck({ code, key }){
+    if(!codeErlaubt(code) || /^[a-d1-6]$/i.test(key)) return null;
+    if(NAMEN[code]) return { code, text: NAMEN[code] };
+    if(nummer(code) !== undefined) return { code, text: "Num " + nummer(code) };
+    const gross = String(key).toLocaleUpperCase("de"), zeichen = [...String(key)].length === 1 ? (gross.length === 1 ? gross : key) : code.replace(/^(Key|Digit)/, "").slice(0, 12);
+    return { code, text: zeichen };
+  }
+  function lesen(){
+    const g = QZ.einstellungen.wert("buzzerTasten"), roh = g && typeof g === "object" ? g : {};
+    const teams = Array.isArray(roh.teams) && roh.teams.length === 4 && roh.teams.every(gueltig) && new Set(roh.teams.map(t => t.code)).size === 4 ? roh.teams : STANDARD.teams;
+    return { teams: teams.map(t => ({ code: t.code, text: t.text })), alle: gueltig(roh.alle) ? { code: roh.alle.code, text: roh.alle.text } : { ...STANDARD.alle } };
+  }
+  /* wer: 0 bis 3 oder „alle“. Liefert "" oder die Meldung, warum es nicht geht. */
+  function setzen(wer, druck){
+    const t = ausDruck(druck), alt = lesen();
+    if(!t) return "Diese Taste ist im Spiel schon vergeben oder gehört dem Browser. Bitte eine andere drücken.";
+    if(wer === "alle") alt.alle = t;
+    else {
+      const i = alt.teams.findIndex((x, n) => n !== wer && x.code === t.code);
+      if(i >= 0) return `„${t.text}“ gehört schon Team ${i + 1}. Bitte eine andere Taste drücken.`;
+      alt.teams[wer] = t;
+    }
+    QZ.einstellungen.setze("buzzerTasten", alt);
+    return "";
+  }
+  return { STANDARD, lesen, setzen, ausDruck, zuruecksetzen: () => QZ.einstellungen.setze("buzzerTasten", null) };
 })();
 
 /* ===== PIN (Teil von EINSTELLUNGEN) =====
@@ -2215,10 +2285,15 @@ QZ.bereitstellung = (() => {
    Endlos und Countdown laufen über den gespeicherten Durchlauf des Katalogs und werten die Serie. Time Attack und
    Survival ziehen je Spiel eine eigene Reihe ohne Wiederholung, zählen Punkte und enden mit einem Ergebnis.
    Versus (BL-04, BL-14): 2 bis 6 Teams sind reihum dran, jedes mit eigener Frage, eigenen Punkten, eigener Serie und
-   eigenem Joker. Gewertet wird je Team (M-11). Die Reihe wird bei Bedarf verlängert, damit auch kleine Kataloge reichen. */
+   eigenem Joker. Gewertet wird je Team (M-11). Die Reihe wird bei Bedarf verlängert, damit auch kleine Kataloge reichen.
+   Versus mit Buzzer (BL-15, BL-16): Alle Teams sehen dieselbe Frage. Eine Frage läuft durch die Stufen lesen (2 s),
+   frei (20 s), teamwahl (5 s, nur beim gemeinsamen Buzzer) und antwort (10 s). Dazu gehören die Zustände buzzern,
+   teamwahl und frage. Falsch beantwortet wird der Buzzer für die übrigen Teams wieder frei. */
 QZ.kern = (() => {
   const ERLAUBT = {
     aus: ["starten"],
+    buzzern: ["buzzern", "verlassen", "abbrechen"],
+    teamwahl: ["teamWaehlen", "verlassen", "abbrechen"],
     frage: ["antworten", "joker", "automatik", "verlassen", "abbrechen"],
     aufloesung: ["weiter", "automatik", "verlassen", "abbrechen"],
     automatik: ["teaserNeu", "teaserAntworten", "teaserUebernehmen", "verlassen"],
@@ -2226,6 +2301,9 @@ QZ.kern = (() => {
     ende: ["eintragen", "nochmal", "verlassen", "starten"]
   };
   const LEBEN = 3;
+  /* Dauer der Buzzerstufen in ms und Sperre nach einem Fehlstart. */
+  const STUFEN = { lesen: 2000, frei: 20000, teamwahl: 5000, antwort: 10000 }, FEHLSTART_MS = 3000;
+  const OFFEN = ["frage", "buzzern", "teamwahl"];
   let z = null;
   let jetzt = () => performance.now();
 
@@ -2233,19 +2311,21 @@ QZ.kern = (() => {
     return { phase: "aus", modus: null, katalog: null, team: null, frage: null, optionen: [], wahl: -1, weg: [], mitJoker: false,
       pos: 0, von: 0, antwortMs: 0, uhr: null, gesamtUhr: null, teaser: null, teaserZahl: 0, teaserGrenze: 20, nameOffen: null,
       ereignisse: [], jokerAn: false, einstellung: {}, reihe: null, idx: 0, leben: 0, roh: 0, rohPlus: 0, letztePunkte: null,
-      zeitAbgelaufen: false, ergebnis: null, pausiert: false, startDaten: null, teams: [], amZug: 0, runde: 0, fragenJeTeam: 0 };
+      zeitAbgelaufen: false, ergebnis: null, pausiert: false, startDaten: null, teams: [], amZug: 0, runde: 0, fragenJeTeam: 0,
+      buzz: null, frageUhr: null, gestelltGesamt: 0, pausierte: [] };
   }
   z = leererZustand();
 
-  const zeitJeFrageMs = () => (z.einstellung.zeitJeFrageS || 0) * 1000;
+  const zeitJeFrageMs = () => z.buzz ? STUFEN[z.buzz.stufe] : (z.einstellung.zeitJeFrageS || 0) * 1000;
   const mitPunkten = () => z.modus && z.modus.wertung !== "serie";
   const mitTeams = () => !!(z.modus && z.modus.team);
+  const mitBuzzer = () => !!(z.modus && z.modus.buzzer);
   const mitReihe = () => z.modus && z.modus.ende === "ergebnis";
 
   function neuesTeam(id = 1, name = "Ich"){ return { id, name, punkte: 0, serie: 0, joker: 1, lade: 0, gestellt: 0, richtig: 0, falsch: 0 }; }
   /* Teamnamen aus der Einrichtung: 2 bis 6, je höchstens 20 Zeichen, leer wird „Team n“, doppelte bekommen eine Nummer. */
-  function teamsAus(namen){
-    const liste = (Array.isArray(namen) ? namen : []).slice(0, 6);
+  function teamsAus(namen, hoechstens = 6){
+    const liste = (Array.isArray(namen) ? namen : []).slice(0, hoechstens);
     while(liste.length < 2) liste.push("");
     const vergeben = new Set();
     return liste.map((n, i) => {
@@ -2264,12 +2344,69 @@ QZ.kern = (() => {
     if(z.gesamtUhr){ if(z.gesamtUhr.vergangenMs() === 0 && !z.gesamtUhr.laeuft()) z.gesamtUhr.starten(); else z.gesamtUhr.fortsetzen(); }
     z.phase = "frage";
   }
+  /* ---- Buzzer ---- */
+  const schnappschuss = () => z.teams.map(t => ({ ...t }));
+  /* z.uhr misst immer die laufende Stufe, z.frageUhr die Zeit bis zum Buzzern (Tempobonus). Sie steht, während ein Team dran ist. */
+  function buzzStufe(name){
+    const bz = z.buzz;
+    if(z.uhr) z.uhr.anhalten();
+    bz.stufe = name;
+    if(name === "frei" && bz.freiUhr){ z.uhr = bz.freiUhr; z.uhr.fortsetzen(); }
+    else { z.uhr = QZ.uhr.neu({ quelle: jetzt, countdownMs: STUFEN[name] }); z.uhr.starten(); }
+    if(name === "frei") bz.freiUhr = z.uhr;
+    z.phase = { teamwahl: "teamwahl", antwort: "frage" }[name] || "buzzern";
+    if(z.phase === "buzzern"){ z.frageUhr.fortsetzen(); z.amZug = -1; } else z.frageUhr.anhalten();
+  }
+  function buzzFrageBeginnen(){
+    z.buzz = { stufe: "lesen", raus: [], sperren: {}, freiUhr: null, ms: 0, meldung: null, gezaehlt: false, niemand: false, vorher: schnappschuss() };
+    z.frageUhr = QZ.uhr.neu({ quelle: jetzt }); z.frageUhr.starten();
+    buzzStufe("lesen");
+  }
+  function teamDran(i){
+    z.amZug = i; z.team = z.teams[i]; z.zeitAbgelaufen = false; z.buzz.meldung = null;
+    buzzStufe("antwort");
+  }
+  /* Nach einer Antwort im Buzzerspiel: auflösen oder den Buzzer für die übrigen Teams freigeben. Aufgelöst wird auch,
+     wenn nur noch eine Antwort übrig ist, sonst bekäme das letzte Team die Punkte geschenkt. */
+  function nachBuzzAntwort(richtig, index){
+    const bz = z.buzz;
+    if(!richtig){
+      bz.raus.push(z.amZug);
+      if(index >= 0) z.weg.push(index);
+      if(bz.raus.length < z.teams.length && z.optionen.length - z.weg.length > 1){
+        bz.meldung = { team: z.team.name, punkte: z.letztePunkte, zeit: z.zeitAbgelaufen };
+        bz.freiUhr = null; z.wahl = -1; z.zeitAbgelaufen = false;
+        buzzStufe("frei");
+        z.ereignisse.push({ art: "buzzerFrei", nachFehler: true });
+        return;
+      }
+    }
+    z.gestelltGesamt++;
+  }
+  function buzzAblauf(){
+    const bz = z.buzz;
+    if(bz.stufe === "lesen"){ buzzStufe("frei"); z.ereignisse.push({ art: "buzzerFrei" }); }
+    else if(bz.stufe === "teamwahl"){ bz.meldung = { keineWahl: true }; buzzStufe("frei"); z.ereignisse.push({ art: "buzzerFrei" }); }
+    else if(bz.stufe === "antwort") befehle.zeitAblauf();
+    else {
+      z.uhr.anhalten(); z.frageUhr.anhalten();
+      bz.niemand = true; bz.meldung = null; z.wahl = -1; z.phase = "aufloesung"; z.gestelltGesamt++;
+      z.ereignisse.push({ art: "keinBuzz" });
+    }
+  }
+  /* Beendet Fehlstartsperren. Die Sperrzeit läuft mit z.frageUhr und steht deshalb bei offenen Dialogen. */
+  function sperrenLoesen(){
+    let geloest = false;
+    for(const k of Object.keys(z.buzz.sperren)) if(z.buzz.sperren[k] <= z.frageUhr.vergangenMs()){ delete z.buzz.sperren[k]; geloest = true; }
+    return geloest;
+  }
   function naechsteFrage(){
     if(mitReihe()){
       if(mitTeams() && z.idx >= z.reihe.length)
         z.reihe = z.reihe.concat(QZ.ziehung.neuerDurchlauf(z.katalog.fragen.map(q => q.id), id => QZ.ziehung.anzahlGespielt(z.katalog.id, id), z.reihe[z.reihe.length - 1]));
       const id = z.reihe[z.idx];
       zeigeFrage(z.katalog.fragen.find(q => q.id === id), mitTeams() ? { pos: z.runde, von: z.fragenJeTeam } : { pos: z.idx + 1, von: z.reihe.length });
+      if(mitBuzzer()) buzzFrageBeginnen();
       return;
     }
     const a = QZ.ziehung.aktuelleId(z.katalog);
@@ -2331,11 +2468,14 @@ QZ.kern = (() => {
   /* Versus: Wertung je Team (Durchschnitt je Frage × 10, Abbruch × Faktor, nie unter 0), Eintrag ab 5 Fragen unter
      dem Teamnamen, ohne Namenseingabe. Gleiche Wertung teilt sich den Platz. Bei „endlos“ ist Beenden kein Abbruch. */
   function beendenVersus(abgebrochen, f){
+    /* Mit Buzzer zählt die laufende Frage nicht: Stand vor der Frage. Geteilt wird durch alle gestellten Fragen. */
+    if(z.buzz && z.phase !== "aufloesung") z.teams = z.buzz.vorher;
     for(const t of z.teams) if(t.serie) QZ.statistik.serie(z.modus.id, z.katalog.id, t.serie);
     const teams = z.teams.map(t => {
-      const roh = QZ.punkte.versus({ punkte: t.punkte, fragen: t.gestellt, abgebrochen }, f);
+      const fragen = mitBuzzer() ? z.gestelltGesamt : t.gestellt;
+      const roh = QZ.punkte.versus({ punkte: t.punkte, fragen, abgebrochen }, f);
       const wert = roh === null ? null : Math.max(0, Math.round(roh));
-      const e = { id: t.id, name: t.name, punkte: t.punkte, gestellt: t.gestellt, richtig: t.richtig, wert, rang: 0, eingetragen: false, platz: 0 };
+      const e = { id: t.id, name: t.name, punkte: t.punkte, fragen, gestellt: t.gestellt, richtig: t.richtig, wert, rang: 0, eingetragen: false, platz: 0 };
       if(wert !== null){
         QZ.bestenliste.eintragen(z.modus.id, z.katalog.id, t.name, wert);
         e.eingetragen = true;
@@ -2343,7 +2483,7 @@ QZ.kern = (() => {
       return e;
     });
     /* Rang im Spiel: nach Wertung, ohne Wertung nach Durchschnitt; Platz in der Bestenliste nach allen Einträgen. */
-    const schluessel = e => e.wert !== null ? 1e9 + e.wert : (e.gestellt ? e.punkte / e.gestellt : -1e9);
+    const schluessel = e => e.wert !== null ? 1e9 + e.wert : (e.fragen ? e.punkte / e.fragen : -1e9);
     teams.sort((a, b) => schluessel(b) - schluessel(a) || a.id - b.id);
     teams.forEach((e, i) => { e.rang = i && schluessel(teams[i - 1]) === schluessel(e) ? teams[i - 1].rang : i + 1; });
     for(const e of teams) if(e.eingetragen){
@@ -2358,7 +2498,8 @@ QZ.kern = (() => {
   function auswerten(richtig, ms, zeitAblauf){
     const t = z.team, f = QZ.punkte.aktuelle();
     t.gestellt++; richtig ? t.richtig++ : t.falsch++;
-    if(!zeitAblauf) QZ.ziehung.alsGespieltZaehlen(z.katalog.id, z.frage.id);
+    /* Beim Buzzern können mehrere Teams dieselbe Frage beantworten, als gespielt zählt sie einmal. */
+    if(!zeitAblauf && !(z.buzz && z.buzz.gezaehlt)){ QZ.ziehung.alsGespieltZaehlen(z.katalog.id, z.frage.id); if(z.buzz) z.buzz.gezaehlt = true; }
     if(!mitReihe()) QZ.ziehung.weiterruecken(z.katalog, z.frage.id);
     QZ.statistik.antwort(z.modus.id, z.katalog.id, richtig, zeitAblauf ? 0 : ms);
     if(mitPunkten()){
@@ -2391,10 +2532,10 @@ QZ.kern = (() => {
       z.modus = QZ.modi.hole(modusId); z.katalog = katalog; z.team = neuesTeam(); z.jokerAn = jokerAn;
       z.einstellung = Object.assign({}, einstellung);
       z.startDaten = { modusId, katalog, jokerAn, einstellung: z.einstellung };
-      QZ.nutzung.spiel(modusId, katalog);
+      QZ.nutzung.spiel(z.modus.zaehltAls || modusId, katalog);
       if(z.modus.id === "survival") z.leben = LEBEN;
       if(mitTeams()){
-        z.teams = teamsAus(z.einstellung.teams); z.amZug = 0; z.team = z.teams[0]; z.runde = 1;
+        z.teams = teamsAus(z.einstellung.teams, z.einstellung.eingabe === "buzzerteam" ? 4 : 6); z.amZug = 0; z.team = z.teams[0]; z.runde = 1;
         z.fragenJeTeam = Math.max(0, Math.min(1000, Math.floor(Number(z.einstellung.fragenJeTeam) || 0)));
       }
       if(mitReihe()){
@@ -2411,9 +2552,30 @@ QZ.kern = (() => {
     antworten({ index }){
       if(!(index >= 0 && index < z.optionen.length) || z.weg.includes(index)) return false;
       z.uhr.anhalten(); if(z.gesamtUhr) z.gesamtUhr.anhalten();
-      z.antwortMs = z.uhr.vergangenMs();
+      z.antwortMs = z.buzz ? z.buzz.ms : z.uhr.vergangenMs();
       z.wahl = index; z.phase = "aufloesung";
       auswerten(z.optionen[index].ok, z.antwortMs, false);
+      if(z.buzz) nachBuzzAntwort(z.optionen[index].ok, index);
+      return true;
+    },
+    /* Buzzern. team: Nummer des Teams beim Buzzer je Team, beim gemeinsamen Buzzer ohne Angabe. Zu früh: 3 s Sperre. */
+    buzzern({ team } = {}){
+      const bz = z.buzz, wer = z.einstellung.eingabe === "buzzerteam" ? team : "alle";
+      if(wer !== "alle" && (!Number.isInteger(wer) || !z.teams[wer] || bz.raus.includes(wer))) return false;
+      sperrenLoesen();
+      if(bz.sperren[wer]) return false;
+      const ms = z.frageUhr.vergangenMs();
+      if(bz.stufe === "lesen" && z.uhr.restMs() > 0){
+        bz.sperren[wer] = ms + FEHLSTART_MS; z.ereignisse.push({ art: "fehlstart" }); return true;
+      }
+      bz.ms = ms;
+      z.ereignisse.push({ art: "buzz", wer });
+      if(wer === "alle"){ bz.meldung = null; buzzStufe("teamwahl"); } else teamDran(wer);
+      return true;
+    },
+    teamWaehlen({ index }){
+      if(!Number.isInteger(index) || !z.teams[index] || z.buzz.raus.includes(index)) return false;
+      teamDran(index);
       return true;
     },
     joker(){
@@ -2426,6 +2588,11 @@ QZ.kern = (() => {
     },
     weiter(){
       if(z.nameOffen){ z.nameOffen.nachher = "spiel"; z.phase = "name"; return true; }
+      if(mitBuzzer()){
+        if(z.fragenJeTeam && z.runde >= z.fragenJeTeam){ beenden(); return true; }
+        z.idx++; z.runde++;
+        naechsteFrage(); return true;
+      }
       if(mitTeams()){
         z.idx++; z.amZug++;
         if(z.amZug >= z.teams.length){
@@ -2499,7 +2666,7 @@ QZ.kern = (() => {
     verlassen(){
       if(z.phase === "name"){ offeneNamenAlsGast(); z.phase = "aus"; z.ereignisse.push({ art: "zumMenue" }); return true; }
       if(z.phase === "ende"){ offeneNamenAlsGast(); z.phase = "aus"; z.ereignisse.push({ art: "zumMenue" }); return true; }
-      if(z.modus.ende === "ergebnis" && (z.phase === "frage" || z.phase === "aufloesung")){ beenden({ abgebrochen: !(mitTeams() && !z.fragenJeTeam) }); return true; }
+      if(z.modus.ende === "ergebnis" && (OFFEN.includes(z.phase) || z.phase === "aufloesung")){ beenden({ abgebrochen: !(mitTeams() && !z.fragenJeTeam) }); return true; }
       if(z.team.serie) serieBeenden(z.team.serie, false);
       if(z.nameOffen){ z.nameOffen.nachher = "menu"; z.phase = "name"; return true; }
       z.phase = "aus"; z.ereignisse.push({ art: "zumMenue" });
@@ -2519,6 +2686,7 @@ QZ.kern = (() => {
       z.antwortMs = z.uhr.vergangenMs();
       z.wahl = -1; z.zeitAbgelaufen = true; z.phase = "aufloesung";
       auswerten(false, z.antwortMs, true);
+      if(z.buzz) nachBuzzAntwort(false, -1);
       return true;
     },
     /* Ende der Gesamtzeit in Time Attack: die laufende Frage zählt als nicht gestellt. */
@@ -2537,23 +2705,30 @@ QZ.kern = (() => {
   }
   /* Vom Wächter regelmäßig aufgerufen: prüft die Uhren und löst Zeitablauf aus. Sendet nur, wenn etwas passiert. */
   function uhrenPruefen(){
-    if(z.phase !== "frage" || z.pausiert) return false;
+    if(!OFFEN.includes(z.phase) || z.pausiert) return false;
+    if(z.buzz){
+      const geloest = sperrenLoesen(), abgelaufen = z.uhr.restMs() <= 0;
+      if(abgelaufen) buzzAblauf();
+      if(abgelaufen || geloest) QZ.kanal.senden(bild());
+      return abgelaufen || geloest;
+    }
     if(z.gesamtUhr && z.gesamtUhr.restMs() <= 0){ befehle.gesamtAblauf(); QZ.kanal.senden(bild()); return true; }
     if(zeitJeFrageMs() && z.uhr.restMs() <= 0){ befehle.zeitAblauf(); QZ.kanal.senden(bild()); return true; }
     return false;
   }
   /* Uhren anhalten, solange ein Dialog die Frage verdeckt (F-07). */
   function pause(an){
-    if(z.phase !== "frage" || z.pausiert === an) return;
+    if(!OFFEN.includes(z.phase) || z.pausiert === an) return;
     z.pausiert = an;
-    for(const u of [z.uhr, z.gesamtUhr]) if(u) an ? u.anhalten() : u.fortsetzen();
+    if(an) z.pausierte = [z.uhr, z.gesamtUhr, z.frageUhr].filter(u => u && u.laeuft());
+    for(const u of z.pausierte) an ? u.anhalten() : u.fortsetzen();
   }
   /* Laufende Restzeiten für die Anzeige, ohne neues Zustandsbild. */
   function zeiten(){
     return {
       frageMs: zeitJeFrageMs(), frageRestMs: z.uhr && zeitJeFrageMs() ? z.uhr.restMs() : 0,
       gesamtMs: z.gesamtUhr ? z.einstellung.gesamtMin * 60000 : 0, gesamtRestMs: z.gesamtUhr ? z.gesamtUhr.restMs() : 0,
-      laeuft: z.phase === "frage" && !z.pausiert
+      laeuft: OFFEN.includes(z.phase) && !z.pausiert, stufe: z.buzz ? z.buzz.stufe : null
     };
   }
   /* Vollständiges Zustandsbild für die Anzeige. Ereignisse werden genau einmal ausgeliefert. */
@@ -2564,6 +2739,7 @@ QZ.kern = (() => {
       frage: z.frage, optionen: z.optionen.map(o => ({ ...o })), wahl: z.wahl, weg: z.weg.slice(), mitJoker: z.mitJoker,
       pos: z.pos, von: z.von, team: z.team && { ...z.team }, jokerAn: z.jokerAn,
       teams: z.teams.map(t => ({ ...t })), amZug: z.amZug, runde: z.runde, fragenJeTeam: z.fragenJeTeam,
+      buzz: z.buzz && { stufe: z.buzz.stufe, raus: z.buzz.raus.slice(), gesperrt: Object.keys(z.buzz.sperren), meldung: z.buzz.meldung && { ...z.buzz.meldung }, niemand: z.buzz.niemand },
       teaser: z.teaser && { frage: z.teaser.frage, optionen: z.teaser.optionen.map(o => ({ ...o })) }, teaserZahl: z.teaserZahl,
       nameOffen: z.nameOffen && { ...z.nameOffen }, ereignisse,
       leben: z.leben, letztePunkte: z.letztePunkte, zeitAbgelaufen: z.zeitAbgelaufen, einstellung: { ...z.einstellung },
@@ -2572,7 +2748,7 @@ QZ.kern = (() => {
   }
   return { befehl, bild, uhrenPruefen, pause, zeiten, phase: () => z.phase, modus: () => z.modus, offenerName: () => !!z.nameOffen,
     setzeJokerAn(an){ z.jokerAn = an; if(an && z.team) { z.team.joker = 1; z.team.lade = 0; } },
-    _zeitquelle(fn){ jetzt = fn; }, _zuruecksetzen(){ z = leererZustand(); }, LEBEN };
+    _zeitquelle(fn){ jetzt = fn; }, _zuruecksetzen(){ z = leererZustand(); }, LEBEN, STUFEN };
 })();
 
 /* ===== KANAL =====
@@ -2588,7 +2764,8 @@ QZ.kanal = (() => {
 
 /* ===== AUDIO =====
    Alle Klänge synthetisch mit der Web Audio API (T-01). Der Audiokontext entsteht beim Tippen auf „Los geht’s“ (A-09).
-   Lautstärke 0 bis 100, 0 = stumm (T-02). Tick-Tack, Zeitablauf und Wecker für Modi mit Zeit und „Noch da?“ (T-03, BL-34). */
+   Lautstärke 0 bis 100, 0 = stumm (T-02). Tick-Tack, Zeitablauf und Wecker für Modi mit Zeit und „Noch da?“ (T-03, BL-34).
+   Buzzerklänge für Versus (BL-15, BL-16). */
 QZ.audio = (() => {
   let ctx = null;
   function freischalten(){
@@ -2617,7 +2794,11 @@ QZ.audio = (() => {
     /* Tick-Tack (T-03): abwechselnd hell und dunkel, in den letzten 10 Sekunden lauter. */
     tick: (laut = false, tack = false) => ton([[tack ? 1300 : 1900, 0, 0.035]], "triangle", laut ? 0.9 : 0.3),
     zeitablauf: () => ton([[880, 0, 0.15], [660, 0.18, 0.15], [440, 0.36, 0.25]]),
-    wecker: () => ton(Array.from({ length: 10 }, (_, i) => [i % 2 ? 1200 : 1000, i * 0.2, 0.18]), "square")
+    wecker: () => ton(Array.from({ length: 10 }, (_, i) => [i % 2 ? 1200 : 1000, i * 0.2, 0.18]), "square"),
+    /* Buzzer: je Team eine eigene Tonhöhe, damit man hört, wer schneller war; „alle“ klingt tief und kräftig. */
+    buzzer: i => i === "alle" ? ton([[196, 0, 0.4], [294, 0, 0.4]], "square", 0.7) : ton([[[330, 494, 659, 880][i] || 440, 0, 0.4]], "square", 0.7),
+    buzzerFrei: (spaeter = 0) => ton([[1480, spaeter, 0.16]], "sine", 0.9),
+    fehlstart: () => ton([[130, 0, 0.22, 85]], "triangle", 1.4)
   };
 })();
 /* ===== WAECHTER =====
@@ -2659,11 +2840,12 @@ QZ.waechter = (() => {
     ui.uhrenZeichnen();
     if(ui.zustand.scr === "spiel"){
       const phase = QZ.kern.phase(), modus = QZ.kern.modus();
-      if(phase === "frage" && QZ.kern.uhrenPruefen()) return;
-      if(phase === "frage" || phase === "aufloesung"){
+      const offen = ["frage", "buzzern", "teamwahl"].includes(phase);
+      if(offen && QZ.kern.uhrenPruefen()) return;
+      if(offen || phase === "aufloesung"){
         const z = QZ.kern.zeiten();
         if(z.laeuft && z.gesamtMs) ticken("gesamt", z.gesamtRestMs);
-        else if(z.laeuft && z.frageMs) ticken("frage", z.frageRestMs);
+        else if(z.laeuft && z.frageMs && (!z.stufe || z.stufe === "antwort")) ticken("frage", z.frageRestMs);
         if(modus && modus.id === "endlos"){
           const bis = bisAutomatik();
           if(still >= bis){ ui.nochDa(null); ui.schliesseDialog(); taktNeu(); QZ.audio.zeitablauf(); QZ.kern.befehl("automatik", { teaserGrenze: teaserGrenze() }); return; }
@@ -2726,6 +2908,46 @@ QZ.installation = (() => {
   return { online, installiert, art, anbieten, ausloesen, dialogBereit: () => !!aufschub };
 })();
 
+/* ===== ZURUECK =====
+   Zurück-Taste des Geräts (BL-45). Das Quiz legt beim Tippen Schritte im Verlauf des Browsers an und wertet jeden
+   Zurück-Druck als genau einen Schritt in der App (QZ.ui.zurueck). Die Tiefe im Verlauf ist nur ein Vorrat und muss
+   nicht genau zum Bildschirm passen. Browser überspringen Schritte, die ohne Eingabe des Nutzers entstanden sind,
+   deshalb entsteht je Eingabe höchstens einer. In der installierten App bleibt auch am Startbildschirm ein Vorrat,
+   im normalen Browser verlässt Zurück dort die Seite. Adresse und Inhalt der Schritte verraten nichts über das Spiel. */
+QZ.zurueck = (() => {
+  const VORRAT_APP = 5, HOECHSTENS = 20;
+  let bereit = false, stand = 0, darf = false, stumm = false;
+  const ziel = () => QZ.ui.tiefe() + (QZ.installation.installiert() ? VORRAT_APP : 0);
+  const gelesen = () => { const s = history.state; return s && Number.isInteger(s.hb) && s.hb >= 0 && s.hb <= HOECHSTENS ? s.hb : 0; };
+  function abgleichen(){
+    if(!bereit || stumm) return;
+    const soll = ziel();
+    try{
+      if(stand > soll){ stumm = true; history.go(soll - stand); }
+      else if(stand < soll && (darf || stand === 0)){ darf = false; history.pushState({ hb: stand + 1 }, ""); stand++; }
+    }catch(e){ bereit = false; }
+  }
+  function zurueckGedrueckt(){
+    const vorher = stand;
+    stand = gelesen();
+    if(stumm){ stumm = false; return abgleichen(); }
+    if(stand < vorher) QZ.ui.zurueck();
+    abgleichen();
+  }
+  function starten(){
+    try{
+      if(!history.state || !Number.isInteger(history.state.hb)) history.replaceState({ hb: 0 }, "");
+      stand = gelesen();
+    }catch(e){ return; }
+    bereit = true;
+    window.addEventListener("popstate", zurueckGedrueckt);
+    for(const art of ["pointerdown", "keydown"]) document.addEventListener(art, () => { darf = true; }, { capture: true, passive: true });
+    document.addEventListener("click", () => setTimeout(abgleichen, 0), { capture: true });
+    abgleichen();
+  }
+  return { starten, abgleichen, _stand: () => ({ stand, bereit, stumm }) };
+})();
+
 /* ===== UI =====
    Bildschirme: Start, Menü, Modi, Spiel, Namenseingabe, Bestenliste, Statistik, Einstellungen, Info, Standby,
    dazu Dialoge und Hinweise. Jeder Bildschirm ist eine Funktion, die Elemente baut. Die Anzeige zeichnet nur das
@@ -2735,7 +2957,9 @@ QZ.ui = (() => {
   const app = document.getElementById("app");
   const zustand = { scr: "start", modal: null, toast: null, ansicht: "handy", bild: null, animieren: false, nochDa: null,
     filterKat: null, filterModus: "endlos", folie: 0, folienFragen: [], folienRunde: 0, modusWahl: null, nochDaArt: "automatik",
-    einstEntsperrt: false };
+    einstEntsperrt: false, tastatur: false };
+  /* Nach einer Aktion beim Berühren (Buzzer): der dazugehörige Klick darf das neu gezeichnete Element darunter nicht auslösen. */
+  let klickSchlucken = false, gezeichnet = null;
   /* Letzte Eingabe für die automatische Sperre der Einstellungen (SI-09). */
   let letzteEingabe = performance.now(), pinUhr = null;
   const SPERRE_EINST_MS = 2 * 60000;
@@ -2843,35 +3067,46 @@ QZ.ui = (() => {
         knopf("haupt", "Start", () => starteModus(m.id), { "data-k": "start" })))];
     },
     gegen: () => kacheln("Gegeneinander", QZ.modi.gruppe("gegen")),
-    /* Einrichtung Versus: Teams, Namen, Eingabeart, Fragen je Team, Joker. Namen bleiben bis zum Start im Entwurf. */
+    /* Einrichtung Versus: Teams, Namen, Eingabeart, Fragenzahl, Joker. Namen bleiben bis zum Start im Entwurf. */
     teams(){
-      const e = QZ.einstellungen, m = QZ.modi.hole("versus"), ent = teamEntwurf();
-      const chips = (schluessel, werte, format, aktuell, fn) => el("div", { klasse: "wahlreihe", role: "radiogroup", "aria-label": schluessel },
+      const e = QZ.einstellungen, m = QZ.modi.hole("versus"), ent = teamEntwurf(), stand = versusStand();
+      const gemeinsam = stand.art !== "abwechseln", fragenTitel = gemeinsam ? "Fragen insgesamt" : "Fragen je Team";
+      const chips = (schluessel, titel, werte, format, aktuell, fn, zuViel = () => false) => el("div", { klasse: "wahlreihe", role: "radiogroup", "aria-label": titel },
         werte.map(w => el("button", { klasse: "chip gross-chip", type: "button", role: "radio", "aria-checked": String(w === aktuell), "aria-pressed": String(w === aktuell),
-          text: format(w), "data-k": schluessel + ":" + w, bei: { click: () => { QZ.audio.klick(); fn(w); zeichne(); } } })));
-      const felder = ent.namen.slice(0, ent.anzahl).map((n, i) => el("div", { klasse: "teamfeld" },
+          disabled: zuViel(w), text: format(w), "data-k": schluessel + ":" + w, bei: { click: () => { QZ.audio.klick(); fn(w); zeichne(); } } })));
+      const felder = ent.namen.slice(0, stand.anzahl).map((n, i) => el("div", { klasse: "teamfeld" },
         el("label", { for: "team" + i, text: `Team ${i + 1}` }),
         el("input", { id: "team" + i, maxlength: "20", autocomplete: "off", placeholder: `Team ${i + 1}`, wert: n, enterkeyhint: "next", "data-k": "team" + i,
           bei: { input: ev => { ent.namen[i] = ev.target.value; ent.fehler = ""; } } })));
-      const eingabeArt = (id, titel, text, aktiv) => el("div", { klasse: "feld" }, el(aktiv ? "button" : "div", aktiv
-        ? { klasse: "waehlbar", type: "button", role: "radio", "aria-checked": "true", "data-k": "eingabe:" + id }
-        : { klasse: "waehlbar bald", "aria-disabled": "true" },
-        el("span", { klasse: "radio" + (aktiv ? " an" : "") }),
-        el("span", { klasse: "lab" }, titel, " ", aktiv ? null : el("span", { klasse: "etikett", text: "bald" }), el("small", { text }))));
+      const eingabeArt = (id, titel, text, aktiv = true) => el("div", { klasse: "feld" }, el("button", { klasse: "waehlbar" + (aktiv ? "" : " bald"), type: "button", role: "radio",
+          disabled: !aktiv, "aria-checked": String(stand.art === id), "data-k": "eingabe:" + id,
+          bei: { click: () => { QZ.audio.klick(); e.setze("versusEingabe", id); ent.fragenFehler = ""; zeichne(); } } },
+        el("span", { klasse: "radio" + (stand.art === id ? " an" : "") }),
+        el("span", { klasse: "lab" }, titel, el("small", { text }))));
+      const REGEL = {
+        abwechseln: "Die Teams sind reihum dran, jedes bekommt seine eigene Frage. Richtig bringt 100 Punkte plus Tempobonus, falsch kostet Punkte. Gewertet wird der Durchschnitt je Frage.",
+        buzzerteam: "Alle Teams sehen dieselbe Frage. Wer zuerst auf seine Taste drückt, hat 10 Sekunden für die Antwort. Richtig bringt 100 Punkte plus Tempobonus, falsch kostet Punkte, dann dürfen die anderen.",
+        buzzeralle: "Alle Teams sehen dieselbe Frage. Wer zuerst auf den Buzzer drückt, wählt sein Team und hat 10 Sekunden für die Antwort. Richtig bringt 100 Punkte plus Tempobonus, falsch kostet Punkte, dann dürfen die anderen."
+      };
       return [kopf(m.name, "gegen"), el("div", { klasse: "rumpf" }, el("div", { klasse: "eng vorbereitung" },
-        el("p", { klasse: "regel", text: "Die Teams sind reihum dran, jedes bekommt seine eigene Frage. Richtig bringt 100 Punkte plus Tempobonus, falsch kostet Punkte. Gewertet wird der Durchschnitt je Frage." }),
+        el("p", { klasse: "regel", text: REGEL[stand.art] }),
+        el("h3", { text: "Eingabe" }),
+        el("div", { klasse: "liste", role: "radiogroup", "aria-label": "Eingabe" },
+          eingabeArt("abwechseln", "Abwechseln", "Das Team am Zug antwortet per Tippen, Maus oder Taste"),
+          eingabeArt("buzzerteam", "Buzzer je Team", tastaturDa() ? `Bis 4 Teams, jedes mit eigener Taste: ${QZ.tasten.lesen().teams.map(t => t.text).join(", ")}` : "Braucht eine Tastatur. Am Laptop spielen oder eine Tastatur anschließen und eine Taste drücken.", tastaturDa()),
+          eingabeArt("buzzeralle", "Ein Buzzer für alle", "Wer zuerst drückt, wählt sein Team. Geht auch am Handy.")),
         el("h3", { text: "Anzahl Teams" }),
-        chips("anzahl", QZ.modi.WAHL.versusTeams, w => String(w), ent.anzahl, w => { ent.anzahl = w; e.setze("versusTeams", w); }),
+        chips("anzahl", "Anzahl Teams", stand.teamWahl, w => String(w), stand.anzahl, w => { ent.anzahl = w; e.setze("versusTeams", w); }),
         el("h3", { text: "Teamnamen" }),
         el("div", { klasse: "teamfelder" }, felder),
         ent.fehler ? el("p", { klasse: "no-text", role: "alert", text: ent.fehler }) : null,
-        el("h3", { text: "Eingabe" }),
-        el("div", { klasse: "liste", role: "radiogroup", "aria-label": "Eingabe" },
-          eingabeArt("abwechseln", "Abwechseln", "Das Team am Zug antwortet per Tippen, Maus oder Taste", true),
-          eingabeArt("buzzerteam", "Buzzer je Team", "Bis 4 Teams, jedes mit eigener Taste", false),
-          eingabeArt("buzzeralle", "Ein Buzzer für alle", "Wer zuerst drückt, wählt sein Team", false)),
-        el("h3", { text: "Fragen je Team" }),
-        chips("fragen", QZ.modi.WAHL.versusFragen, w => w ? String(w) : "endlos", e.wert("versusFragen"), w => e.setze("versusFragen", w)),
+        el("h3", { text: fragenTitel }),
+        chips("fragen", fragenTitel, QZ.modi.WAHL.versusFragen, w => w ? String(w) : "endlos", stand.feld === "" ? stand.fragen : null, w => { ent.eigen = null; ent.fragenFehler = ""; e.setze("versusFragen", w); }, w => w > stand.max),
+        el("div", { klasse: "teamfeld eigenzahl" }, el("label", { for: "fragenzahl", text: "Eigene Anzahl" }),
+          el("input", { id: "fragenzahl", inputmode: "numeric", maxlength: "4", autocomplete: "off", placeholder: `1 bis ${stand.max}`, wert: stand.feld, enterkeyhint: "done", "data-k": "fragenzahl",
+            bei: { input: ev => { ent.eigen = ev.target.value.trim(); ent.fragenFehler = ""; fragenAnzeigen(); } } })),
+        el("p", { klasse: "hinweis", id: "fragenhinweis", text: fragenHinweis(stand) }),
+        el("p", { klasse: "no-text", role: "alert", id: "fragenfehler", hidden: !ent.fragenFehler, text: ent.fragenFehler }),
         el("p", { klasse: "hinweis", text: `Joker 50:50: ${e.wert(m.jokerSchluessel) ? "an, je Team, lädt nach 5 richtigen in Folge" : "aus"} (Einstellungen)` }),
         knopf("haupt", "Start", versusStarten, { "data-k": "start" })))];
     },
@@ -2882,7 +3117,7 @@ QZ.ui = (() => {
       const auto = b.phase === "automatik";
       const frage = auto ? b.teaser.frage : b.frage;
       const optionen = auto ? b.teaser.optionen : b.optionen;
-      const auf = b.phase === "aufloesung";
+      const auf = b.phase === "aufloesung", bz = b.buzz, warten = !auf && !auto && b.phase !== "frage";
       const richtig = auf && b.optionen[b.wahl] && b.optionen[b.wahl].ok;
       const opts = optionen.map((o, i) => {
         let k = "", mk = "";
@@ -2892,7 +3127,7 @@ QZ.ui = (() => {
           else k = "matt";
           if(i === b.wahl && zustand.animieren) k += " neu";
         } else if(!auto && b.weg.includes(i)) k = "weg";
-        const gesperrt = auf || k === "weg";
+        const gesperrt = auf || warten || k === "weg";
         const beschr = auto ? "teaser" : "";
         return el("button", { klasse: `opt ${k} ${beschr}`, type: "button", disabled: gesperrt, "data-i": i, "data-k": "opt" + i,
           "aria-label": `${"ABCD"[i]}: ${o.t}${mk === "✓" ? ", richtige Antwort" : mk === "✗" ? ", falsch gewählt" : ""}`,
@@ -2901,8 +3136,9 @@ QZ.ui = (() => {
       });
       const erlText = frage.e ? [el("h3", { text: "Gut zu wissen" }), frage.e] : ["Zu dieser Frage gibt es keine Erläuterung."];
       let fuss;
-      if(auf){
-        fuss = el("div", { klasse: "fuss" },
+      if(warten) fuss = buzzerFuss(b);
+      else if(auf){
+        fuss = el("div", { klasse: "fuss" + (bz ? " buzzfuss" : "") },
           el("div", { klasse: "erl nur-beamer" }, erlText),
           knopf("neben nur-handy", [ikon("hilfe"), "Erläuterung"], () => oeffneDialog({ art: "erl" }), { "data-k": "erl" }),
           knopf("haupt", weiterText(b), () => QZ.kern.befehl("weiter"), { "data-k": "weiter" }));
@@ -2915,30 +3151,33 @@ QZ.ui = (() => {
             "aria-label": bereit ? "Joker 50:50, bereit" : (laedt && !b.mitJoker ? `Joker 50:50, lädt ${b.team.lade} von 5` : "Joker 50:50, genutzt"),
             bei: { click: () => { QZ.audio.klick(); QZ.kern.befehl("joker"); } } }, "50:50 ", el("small", { text: zustandText }));
         }
-        fuss = el("div", { klasse: "fuss" }, joker, el("span", { klasse: "leer" }), el("span", { klasse: "tasten nur-beamer", text: "Tasten A–D oder 1–4" }));
+        fuss = el("div", { klasse: "fuss" + (bz ? " buzzfuss" : "") }, joker, el("span", { klasse: "leer" }), el("span", { klasse: "tasten nur-beamer", text: "Tasten A–D oder 1–4" }));
       }
-      const urteil = auf ? el("div", { klasse: "urteil " + (richtig ? "ok" : "no"), text: (modusVon(b).team ? b.team.name + ": " : "") + urteilText(b, richtig) }) : null;
+      const urteil = bz && (warten || !auf || bz.niemand) ? el("div", { klasse: "urteil info" + (warten && bz.stufe === "lesen" ? " ruhig" : ""), role: "status", text: buzzerStatus(b) }) : auf ? el("div", { klasse: "urteil " + (richtig ? "ok" : "no"), text: (modusVon(b).team ? b.team.name + ": " : "") + urteilText(b, richtig) }) : null;
       const serie = b.team ? b.team.serie : 0, m = modusVon(b), punkteModus = !auto && m.wertung !== "serie";
       const rechts = punkteModus
-        ? knopf("serie", [el("span", { text: "Punkte" }), el("b", { text: H.zahlDe(b.team.punkte) })], () => oeffneDialog({ art: "punkte" }),
+        ? bz && b.amZug < 0 ? knopf("serie", [el("span", { text: "Punkte" }), ikon("hilfe")], () => oeffneDialog({ art: "punkte" }), { "aria-label": "Punkte: Erklärung öffnen", "data-k": "punkte" })
+        : knopf("serie", [el("span", { text: "Punkte" }), el("b", { text: H.zahlDe(b.team.punkte) })], () => oeffneDialog({ art: "punkte" }),
             { title: "Punkte dieses Spiels", "aria-label": `Punkte: ${b.team.punkte}. Erklärung öffnen`, "data-k": "punkte" })
         : knopf("serie", [ikon("blitz"), el("span", { text: "Serie" }), el("b", { text: String(serie) })], () => oeffneDialog({ art: "serie" }),
             { title: "Richtige Antworten in Folge", "aria-label": `Serie: ${serie} richtige in Folge. Erklärung öffnen`, "data-k": "serie" });
-      const z = b.zeiten || {}, zeitAnzeige = !auto && (z.frageMs || z.gesamtMs);
-      const mitte = el("div", { klasse: "pos" }, m.team ? `Runde ${b.runde}` + (b.fragenJeTeam ? ` von ${b.fragenJeTeam}` : "") : `Frage ${b.pos}` + (m.id === "timeattack" ? "" : ` von ${b.von}`),
+      /* In der Lesezeit vor dem Buzzern läuft sichtbar keine Uhr, der Platz bleibt frei, damit nichts springt. */
+      const z = b.zeiten || {}, zeitAnzeige = !auto && (z.frageMs || z.gesamtMs), ruhig = warten && bz.stufe === "lesen";
+      const mitte = el("div", { klasse: "pos" }, m.team ? `${bz ? "Frage" : "Runde"} ${b.runde}` + (b.fragenJeTeam ? ` von ${b.fragenJeTeam}` : "") : `Frage ${b.pos}` + (m.id === "timeattack" ? "" : ` von ${b.von}`),
         !auto && m.id === "survival" ? el("span", { klasse: "leben", "aria-label": `${b.leben} von ${QZ.kern.LEBEN} Leben` },
           Array.from({ length: QZ.kern.LEBEN }, (_, i) => el("span", { klasse: i < b.leben ? "an" : "" }, ikon("herz")))) : null,
-        zeitAnzeige ? el("span", { klasse: "uhr-text", id: "uhr-text", role: "timer", text: uhrText(z) }) : null);
+        zeitAnzeige ? el("span", { klasse: "uhr-text" + (ruhig ? " ruhig" : ""), id: "uhr-text", role: "timer", text: uhrText(z) }) : null);
       return [
         el("header", { klasse: "top" + (zeitAnzeige ? " mit-zeit" : "") },
           knopf("ico", ikon("menu"), () => verlassenFragen(), { "aria-label": "Menü", "data-k": "menue" }),
           mitte, rechts,
-          zeitAnzeige ? el("div", { klasse: "zeitbalken", "aria-hidden": "true" }, el("i", { id: "zeitbalken", stil: `width:${balkenProzent(z)}%` })) : null),
+          zeitAnzeige ? el("div", { klasse: "zeitbalken", "aria-hidden": "true" }, el("i", { id: "zeitbalken", stil: `width:${ruhig ? 0 : balkenProzent(z)}%` })) : null),
         m.team && !auto ? teamLeiste(b) : null,
         el("div", { klasse: "spiel" },
           el("div", { klasse: "frage-box" }, urteil, el("div", { klasse: "frage", role: "heading", "aria-level": "2" }, frage.f)),
           el("div", { klasse: "opts", role: "group", "aria-label": "Antworten" }, opts),
           fuss),
+        b.phase === "teamwahl" ? teamWahlFeld(b) : null,
         auto ? el("div", { klasse: "autoband", role: "status" }, ikon("blitz"), "Automatik · Weißt du es? Tippen zum Antworten") : null
       ];
     },
@@ -3060,8 +3299,16 @@ QZ.ui = (() => {
             if(an && !QZ.pin.gesetzt()) zeigeHinweis("Achtung Kiosk: Ohne PIN kann jeder die Einstellungen ändern. Eine PIN setzt du unter „Schutz und Daten“.", null, 7000); }))),
         el("div", { klasse: "gruppe" }, el("h3", { text: "Joker 50:50" }), el("div", { klasse: "liste" },
           el("p", { klasse: "gruppen-info", text: "Entfernt zwei falsche Antworten. In Endlos, Countdown und Versus lädt er nach 5 richtigen in Folge, in Time Attack und Survival gibt es einen je Spiel. Im Versus hat jedes Team einen eigenen Joker." }),
-          QZ.modi.spielbar().map(m => schalter(m.jokerSchluessel, m.name, m.joker === "nachladen" ? "Lädt nach 5 richtigen in Folge" : "Einer je Spiel, halbiert die Punkte der Frage",
+          QZ.modi.spielbar().filter(m => !m.buzzer).map(m => schalter(m.jokerSchluessel, m.name, m.joker === "nachladen" ? "Lädt nach 5 richtigen in Folge" : "Einer je Spiel, halbiert die Punkte der Frage",
             e.wert(m.jokerSchluessel), an => { e.setze(m.jokerSchluessel, an); })))),
+        el("div", { klasse: "gruppe" }, el("h3", { text: "Buzzer-Tasten" }), el("div", { klasse: "liste" },
+          el("p", { klasse: "gruppen-info", text: tastaturDa() ? "Für Versus mit Buzzer. Gesperrt sind Tasten, mit denen geantwortet oder weitergeschaltet wird."
+            : "Zum Ändern braucht es eine Tastatur. Tastatur anschließen und eine Taste drücken." }),
+          [0, 1, 2, 3, "alle"].map(wer => el("div", { klasse: "feld" },
+            el("span", { klasse: "lab" }, buzzerName(wer), wer === "alle" ? el("small", { text: "Die große Fläche auf dem Bildschirm geht immer" }) : null),
+            el("kbd", { klasse: "taste", text: (wer === "alle" ? QZ.tasten.lesen().alle : QZ.tasten.lesen().teams[wer]).text }),
+            knopf("textknopf", "Ändern", () => oeffneDialog({ art: "taste", wer }), { "data-k": "taste:" + wer, "aria-label": `Taste ändern: ${buzzerName(wer)}`, disabled: !tastaturDa() }))),
+          el("div", { klasse: "feld" }, knopf("textknopf", "Standard wiederherstellen", () => { QZ.tasten.zuruecksetzen(); zeigeHinweis("Buzzer-Tasten auf Standard gesetzt"); }, { "data-k": "tastenStandard" })))),
         el("div", { klasse: "gruppe" }, el("h3", { text: "Automatik und Standby" }), el("div", { klasse: "liste" },
           zeitWahl("bisAutomatikS", "Bis zum Automatikbetrieb", "Zeit ohne Eingabe während des Spiels", [30, 60, 90, 120, 180, 300], sekundenText),
           zeitWahl("teaserS", "Frage zum Mitraten", "Anzeigedauer je Frage im Automatikbetrieb", [10, 15, 20, 30], sekundenText),
@@ -3143,41 +3390,77 @@ QZ.ui = (() => {
   };
 
   const KENNZAHL_TEXT = { endlos: "Endlos: längste Serie richtiger Antworten", countdown: "Countdown: längste Serie richtiger Antworten",
+    versusbuzzer: "Versus Buzzer: Durchschnittspunkte über alle gestellten Fragen × 10, ab 5 Fragen",
     timeattack: "Time Attack: Punkte je Minute mit Ausdauerbonus", survival: "Survival: Punkte richtiger Antworten plus Bonus für übrige Leben",
     versus: "Versus: Durchschnittspunkte je Frage × 10, Teams ab 5 Fragen" };
-  /* Teamleiste im Versus: alle Teams mit Punkten, das Team am Zug hervorgehoben. */
+  /* Teamleiste im Versus: alle Teams mit Punkten, das Team am Zug hervorgehoben. Mit Buzzer dazu Taste, Fehlstart und Fehlversuch. */
   function teamLeiste(b){
-    return el("div", { klasse: "teamleiste", role: "list", "aria-label": "Teams" }, b.teams.map((t, i) => el("div", {
-      klasse: "teamchip" + (i === b.amZug ? " amzug" : ""), role: "listitem", "aria-current": i === b.amZug ? "true" : null,
-      "aria-label": `${t.name}: ${t.punkte} Punkte${i === b.amZug ? ", ist dran" : ""}` },
-      el("span", { klasse: "tn", text: t.name }), el("b", { text: H.zahlDe(t.punkte) }))));
+    const bz = b.buzz, tasten = bz && b.einstellung.eingabe === "buzzerteam" ? QZ.tasten.lesen().teams : null;
+    return el("div", { klasse: "teamleiste", role: "list", "aria-label": "Teams" }, b.teams.map((t, i) => {
+      const raus = bz && bz.raus.includes(i), gesperrt = bz && bz.gesperrt.includes(String(i));
+      return el("div", {
+        klasse: "teamchip" + (i === b.amZug ? " amzug" : "") + (raus ? " raus" : gesperrt ? " zufrueh" : ""), role: "listitem", "aria-current": i === b.amZug ? "true" : null,
+        "aria-label": `${t.name}: ${t.punkte} Punkte` + (tasten ? `, Taste ${tasten[i].text}` : "") + (i === b.amZug ? ", ist dran" : raus ? ", bei dieser Frage raus" : gesperrt ? ", zu früh, kurz gesperrt" : "") },
+        el("span", { klasse: "tn", text: t.name }),
+        el("span", { klasse: "tz" }, tasten ? el("kbd", { text: tasten[i].text }) : null, el("b", { text: gesperrt ? "zu früh" : H.zahlDe(t.punkte) })));
+    }));
   }
   function weiterText(b){
     if(!b.teams || !b.teams.length) return "Weiter";
+    if(b.buzz) return b.fragenJeTeam && b.runde >= b.fragenJeTeam ? "Zur Siegerehrung" : "Weiter";
     const naechster = (b.amZug + 1) % b.teams.length;
     if(naechster === 0 && b.fragenJeTeam && b.runde >= b.fragenJeTeam) return "Zur Siegerehrung";
     return "Weiter: " + b.teams[naechster].name;
   }
+  function buzzerStatus(b){
+    const bz = b.buzz, x = bz.meldung;
+    if(bz.niemand) return bz.raus.length ? "Kein weiteres Team hat gebuzzert" : "Niemand hat gebuzzert";
+    if(bz.stufe === "lesen") return "Frage lesen";
+    if(bz.stufe === "teamwahl") return "Wer war’s?";
+    if(bz.stufe === "antwort") return `${b.team.name} antwortet`;
+    if(x && x.keineWahl) return "Kein Team gewählt · Jetzt buzzern!";
+    return x ? `${x.zeit ? "⏱" : "✗"} ${x.team} ${H.zahlDe(x.punkte)} · Jetzt buzzern!` : "Jetzt buzzern!";
+  }
+  /* Fußzeile, solange der Buzzer zählt: gemeinsamer Buzzer als große Fläche, sonst der Hinweis auf die Tasten. */
+  function buzzerFuss(b){
+    const bz = b.buzz;
+    if(b.einstellung.eingabe === "buzzerteam") return el("div", { klasse: "fuss buzzfuss" }, el("p", { klasse: "buzzhinweis", text: bz.stufe === "lesen" ? "Frage lesen, Buzzer gleich frei" : "Jedes Team buzzert mit seiner Taste" }));
+    const gesperrt = bz.gesperrt.includes("alle");
+    /* Der Buzzer reagiert schon beim Berühren, nicht erst beim Loslassen. */
+    return el("div", { klasse: "fuss buzzfuss" }, el("button", { klasse: "buzzer" + (bz.stufe === "frei" && !gesperrt ? " frei" : ""), type: "button", "data-k": "buzzer",
+      bei: { pointerdown: ev => { if(ev.button) return; ev.preventDefault(); klickSchlucken = true; buzzern(); }, click: ev => { if(!ev.detail) buzzern(); } } },
+      gesperrt ? "Zu früh!" : bz.stufe === "lesen" ? "Frage lesen" : "Buzzer",
+      bz.stufe === "lesen" || gesperrt ? el("small", { text: "Buzzer gleich frei" }) : el("small", { klasse: "nur-beamer", text: `oder ${tastenName(QZ.tasten.lesen().alle)}` })));
+  }
+  /* Teamwahl nach dem gemeinsamen Buzzer: liegt über den Antworten, damit sich nichts verschiebt. */
+  function teamWahlFeld(b){
+    return el("div", { klasse: "teamwahl", role: "dialog", "aria-label": "Welches Team hat gebuzzert?" },
+      el("h3", { text: "Welches Team hat gebuzzert?" }),
+      el("div", { klasse: "teamwahl-knoepfe" }, b.teams.map((t, i) => knopf("haupt", t.name, () => QZ.kern.befehl("teamWaehlen", { index: i }), { "data-k": "wer:" + i, disabled: b.buzz.raus.includes(i) }))));
+  }
+  const buzzerName = wer => wer === "alle" ? "Ein Buzzer für alle" : `Team ${wer + 1}`;
+  const tastenName = t => t.code === "Space" ? "Leertaste" : `Taste ${t.text}`;
+  function buzzern(team){ QZ.audio.freischalten(); QZ.kern.befehl("buzzern", { team }); }
   /* Siegerehrung im Versus: Rang, Name, Wertung; Eintrag in die Bestenliste ab 5 Fragen je Team. */
   function siegerehrung(b, e){
     const f = QZ.punkte.aktuelle(), sieger = e.teams.filter(t => t.rang === 1);
     const titel = e.abgebrochen ? "Spiel abgebrochen" : (sieger.length === 1 ? `${sieger[0].name} gewinnt!` : "Unentschieden!");
     const zeilen = e.teams.map(t => el("div", { klasse: "zeile" }, el("span", { klasse: "rang", text: String(t.rang) }),
-      el("div", {}, el("b", { text: t.name }), el("small", { text: `${t.richtig} von ${t.gestellt} richtig · ${H.zahlDe(t.punkte)} Punkte` +
+      el("div", {}, el("b", { text: t.name }), el("small", { text: `${t.richtig} von ${t.gestellt} ${b.buzz ? (t.gestellt === 1 ? "Antwort " : "Antworten ") : ""}richtig · ${H.zahlDe(t.punkte)} Punkte` +
         (t.eingetragen ? ` · Bestenliste Platz ${t.platz}` : ` · ab ${f.versusMindestFragen} Fragen in der Bestenliste`) })),
       el("span", { klasse: "wert", text: t.wert === null ? "–" : H.zahlDe(t.wert) })));
     return [el("div", { klasse: "ergebnis" },
-      el("p", { klasse: "untertitel", text: "Versus · Siegerehrung" }),
+      el("p", { klasse: "untertitel", text: QZ.modi.hole(e.modus).name + " · Siegerehrung" }),
       el("h2", { stil: "font-size:1.6em", text: titel }),
       el("div", { klasse: "liste", stil: "text-align:left" }, zeilen),
-      el("p", { klasse: "hinweis", text: "Wertung: Durchschnittspunkte je Frage × 10" + (e.abgebrochen ? ` · Abbruch × ${H.zahlDe(f.abbruch, 2)}` : "") }),
+      el("p", { klasse: "hinweis", text: (b.buzz ? "Wertung: Punkte geteilt durch alle gestellten Fragen × 10" : "Wertung: Durchschnittspunkte je Frage × 10") + (e.abgebrochen ? ` · Abbruch × ${H.zahlDe(f.abbruch, 2)}` : "") }),
       el("div", { klasse: "reihe" },
         knopf("neben", "Zum Menü", () => QZ.kern.befehl("verlassen"), { "data-k": "menue" }),
         knopf("haupt", "Nochmal", () => { QZ.waechter.eingabe(); QZ.kern.befehl("nochmal"); }, { "data-k": "nochmal" })))];
   }
   const modusVon = b => QZ.modi.hole(b && b.modus) || QZ.modi.hole("endlos");
   function urteilText(b, richtig){
-    if(b.zeitAbgelaufen) return "⏱ Zeit abgelaufen" + (b.modus === "survival" ? " · −1 Leben" : (b.letztePunkte !== null && b.modus === "timeattack" ? ` · ${H.zahlDe(b.letztePunkte)}` : ""));
+    if(b.zeitAbgelaufen) return "⏱ Zeit abgelaufen" + (b.modus === "survival" ? " · −1 Leben" : (b.letztePunkte !== null && (b.modus === "timeattack" || b.buzz) ? ` · ${H.zahlDe(b.letztePunkte)}` : ""));
     const basis = richtig ? "✓ Richtig" : "✗ Leider falsch";
     if(b.letztePunkte === null || b.letztePunkte === undefined) return basis;
     if(b.modus === "survival") return richtig ? `${basis} · +${H.zahlDe(b.letztePunkte)}` : `${basis} · −1 Leben`;
@@ -3194,6 +3477,7 @@ QZ.ui = (() => {
     const t = app.querySelector("#uhr-text"), b = app.querySelector("#zeitbalken");
     if(!t && !b) return;
     const z = QZ.kern.zeiten();
+    if(z.stufe === "lesen") return;
     if(t) t.textContent = uhrText(z);
     if(b){ b.style.width = balkenProzent(z) + "%"; b.classList.toggle("knapp", (z.gesamtMs ? z.gesamtRestMs : z.frageRestMs) <= 10000); }
   }
@@ -3292,6 +3576,7 @@ QZ.ui = (() => {
         el("p", { text: `Richtig: ${f.richtig} Punkte plus Tempobonus bis ${f.bonusMax}. Der Bonus bleibt voll, solange du schnell antwortest (2 Sekunden plus 1 Sekunde je 25 Zeichen), und sinkt danach in ${f.bonusFensterS} Sekunden auf 0.` }),
         m.id === "survival"
           ? el("p", { text: `Falsch kostet ein Leben, aber keine Punkte. Nach drei Fehlern ist Schluss. Schaffst du den ganzen Katalog, gibt es ${f.survivalLeben} Punkte je übrigem Leben.` })
+          : m.buzzer ? el("p", { text: `Beim Bonus zählt die Zeit bis zum Buzzern. Falsch oder nach dem Buzzern keine Antwort: ${H.zahlDe(f.falsch)}. Am Ende werden die Punkte durch alle gestellten Fragen geteilt und mal 10 genommen. In die Bestenliste kommen die Teams ab ${f.versusMindestFragen} Fragen.` })
           : m.team ? el("p", { text: `Falsch: ${H.zahlDe(f.falsch)}. Am Ende zählt für jedes Team der Durchschnitt je Frage × 10. In die Bestenliste kommt ein Team ab ${f.versusMindestFragen} Fragen.` })
           : el("p", { text: `Falsch oder Zeit abgelaufen: ${H.zahlDe(f.falsch)}. Die Wertung teilt die Punkte durch die Minuten und belohnt längere Spiele mit ${H.zahlDe(f.ausdauer * 100)} % je Minute über 3.` }),
         el("p", { text: "Mit Joker zählt der Grundwert nur halb." }),
@@ -3338,6 +3623,13 @@ QZ.ui = (() => {
         el("div", { klasse: "pin-feld" }, el("label", { for: "pin", text: "Neue PIN" }), a), el("div", { klasse: "pin-feld" }, el("label", { for: "pin2", text: "Wiederholen" }), b2),
         m.fehler ? el("p", { klasse: "no-text", role: "alert", text: m.fehler }) : null,
         el("div", { klasse: "reihe" }, knopf("neben", "Abbrechen", schliesseDialog), knopf("haupt", "Speichern", speichern, { "data-k": "pinSpeichern" }))];
+    },
+    taste(m){
+      return [el("h2", { text: buzzerName(m.wer) }),
+        el("p", { text: "Drücke jetzt die neue Taste." }),
+        el("p", { klasse: "hinweis dunkel", text: "Nicht möglich: A bis D, 1 bis 6, Eingabetaste, Umschalt, Strg, Alt, Tab und F-Tasten." }),
+        m.fehler ? el("p", { klasse: "no-text", role: "alert", text: m.fehler }) : null,
+        knopf("neben", "Abbrechen", schliesseDialog, { "data-k": "tasteAbbrechen" })];
     },
     pinWeg(){
       return [el("h2", { text: "PIN entfernen?" }),
@@ -3558,24 +3850,61 @@ QZ.ui = (() => {
     zustand.scr = "spiel"; zustand.modal = null;
     zeichne();
   }
-  /* Entwurf der Versus-Einrichtung: Anzahl und Namen, vorbelegt mit den Namen der letzten Runde. */
+  /* Entwurf der Versus-Einrichtung: Anzahl und Namen, vorbelegt mit den Namen der letzten Runde. eigen: getippte Fragenzahl. */
   function teamEntwurf(){
     if(!zustand.teamEntwurf){
       const e = QZ.einstellungen, alt = Array.isArray(e.wert("teamNamen")) ? e.wert("teamNamen") : [];
       const anzahl = QZ.modi.WAHL.versusTeams.includes(e.wert("versusTeams")) ? e.wert("versusTeams") : 2;
-      zustand.teamEntwurf = { anzahl, namen: Array.from({ length: 6 }, (_, i) => String(alt[i] || "").slice(0, 20)), fehler: "" };
+      zustand.teamEntwurf = { anzahl, namen: Array.from({ length: 6 }, (_, i) => String(alt[i] || "").slice(0, 20)), fehler: "", eigen: null, fragenFehler: "" };
     }
     return zustand.teamEntwurf;
   }
+  /* Buzzer je Team braucht eine Tastatur: Geräte mit Maus oder Touchpad haben in aller Regel eine, sonst zählt ein echter Tastendruck. */
+  const tastaturDa = () => zustand.tastatur || !window.matchMedia || window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  /* Wirksame Wahl aus Entwurf und Einstellungen. Das Maximum richtet sich nach dem Katalog, damit sich keine Frage wiederholt. */
+  function versusStand(){
+    const e = QZ.einstellungen, ent = teamEntwurf(), W = QZ.modi.WAHL;
+    let art = W.versusEingabe.includes(e.wert("versusEingabe")) ? e.wert("versusEingabe") : "abwechseln";
+    if(art === "buzzerteam" && !tastaturDa()) art = "abwechseln";
+    const teamWahl = art === "buzzerteam" ? W.versusTeams.filter(n => n <= QZ.tasten.STANDARD.teams.length) : W.versusTeams;
+    const anzahl = Math.min(ent.anzahl, teamWahl[teamWahl.length - 1]);
+    const n = QZ.katalog.aktiv().fragen.length, max = Math.max(1, art === "abwechseln" ? Math.floor(n / anzahl) : n);
+    const alt = e.wert("versusFragen"), gemerkt = Number.isInteger(alt) && alt >= 0 ? Math.min(alt, max) : Math.min(10, max);
+    let fragen = gemerkt, feld = W.versusFragen.includes(gemerkt) ? "" : String(gemerkt);
+    if(ent.eigen !== null){
+      feld = ent.eigen;
+      if(feld === "") fragen = W.versusFragen.includes(gemerkt) ? gemerkt : null;
+      else fragen = /^\d{1,4}$/.test(feld) && Number(feld) >= 1 && Number(feld) <= max ? Number(feld) : null;
+    }
+    return { art, teamWahl, anzahl, n, max, fragen, feld };
+  }
+  function fragenHinweis(s){
+    return `Höchstens ${H.zahlDe(s.max)}, der Katalog hat ${H.zahlDe(s.n)} Fragen.` + (s.fragen && s.fragen < QZ.punkte.FAKTOREN.versusMindestFragen
+      ? ` Für die Bestenliste braucht es mindestens ${QZ.punkte.FAKTOREN.versusMindestFragen} Fragen.` : "");
+  }
+  /* Während des Tippens nur Knöpfe und Hinweis nachführen, damit das Feld nicht neu entsteht. */
+  function fragenAnzeigen(){
+    const s = versusStand();
+    for(const k of app.querySelectorAll('[data-k^="fragen:"]')){ const an = String(s.feld === "" && s.fragen === Number(k.dataset.k.slice(7))); k.setAttribute("aria-pressed", an); k.setAttribute("aria-checked", an); }
+    app.querySelector("#fragenhinweis").textContent = fragenHinweis(s);
+    app.querySelector("#fragenfehler").hidden = true;
+  }
   function versusStarten(){
-    const ent = teamEntwurf(), e = QZ.einstellungen;
-    const namen = ent.namen.slice(0, ent.anzahl).map((n, i) => String(n).replace(/\s+/g, " ").trim().slice(0, 20) || `Team ${i + 1}`);
+    const ent = teamEntwurf(), e = QZ.einstellungen, s = versusStand();
+    const namen = ent.namen.slice(0, s.anzahl).map((n, i) => String(n).replace(/\s+/g, " ").trim().slice(0, 20) || `Team ${i + 1}`);
     const klein = namen.map(n => n.toLowerCase());
-    if(new Set(klein).size !== klein.length){ ent.fehler = "Jeder Teamname darf nur einmal vorkommen."; return zeichne(); }
-    e.setze("teamNamen", ent.namen.slice(0, ent.anzahl).map(n => String(n).trim().slice(0, 20)));
+    ent.fehler = new Set(klein).size !== klein.length ? "Jeder Teamname darf nur einmal vorkommen." : "";
+    ent.fragenFehler = s.fragen === null ? `Bitte eine ganze Zahl von 1 bis ${H.zahlDe(s.max)} eingeben.` : "";
+    if(ent.fehler || ent.fragenFehler){
+      zeichne();
+      const f = app.querySelector('.no-text[role="alert"]:not([hidden])'); if(f) f.scrollIntoView({ block: "center" });
+      return;
+    }
+    e.setze("teamNamen", ent.namen.slice(0, s.anzahl).map(n => String(n).trim().slice(0, 20)));
+    e.setze("versusFragen", s.fragen);
     QZ.waechter.eingabe();
-    QZ.kern.befehl("starten", { modusId: "versus", katalog: QZ.katalog.aktiv(), jokerAn: e.wert("jokerVersus"),
-      einstellung: { teams: namen, fragenJeTeam: e.wert("versusFragen") } });
+    QZ.kern.befehl("starten", { modusId: s.art === "abwechseln" ? "versus" : "versusbuzzer", katalog: QZ.katalog.aktiv(), jokerAn: e.wert("jokerVersus"),
+      einstellung: { teams: namen, fragenJeTeam: s.fragen, eingabe: s.art } });
     zustand.teamEntwurf = null; zustand.scr = "spiel"; zustand.modal = null;
     zeichne();
   }
@@ -3767,12 +4096,22 @@ QZ.ui = (() => {
       teile.push(el("div", { klasse: "toast" + (zustand.modal ? " oben" : ""), role: "status" }, ikon("info"), el("span", { text: t.text }),
         t.aktion ? el("button", { klasse: "textknopf", type: "button", text: t.aktion.text, bei: { click: () => { zustand.toast = null; t.aktion.fn(); zeichne(); } } }) : null));
     }
+    /* Rollposition behalten, solange derselbe Bildschirm neu gezeichnet wird, sonst springt eine lange Seite nach oben. */
+    const rolle = app.querySelector(".rumpf"), stelle = rolle && gezeichnet === zustand.scr ? rolle.scrollTop : 0;
     app.replaceChildren(...teile.flat(Infinity).filter(Boolean));
+    /* Chrome lässt nach einem Bildschirmwechsel direkt beim Rollen sonst Reste der alten Seite stehen: einmal ganz neu malen. */
+    if(gezeichnet !== zustand.scr) requestAnimationFrame(() => requestAnimationFrame(() => { app.style.backgroundColor = app.style.backgroundColor ? "" : "#142153"; }));
+    gezeichnet = zustand.scr;
+    if(stelle){ const neu = app.querySelector(".rumpf"); if(neu) neu.scrollTop = stelle; }
     zustand.animieren = false;
+    /* Bei vielen Teams rollt die Leiste am Handy: das Team am Zug bleibt sichtbar. */
+    const dran = app.querySelector(".teamchip.amzug");
+    if(dran) dran.parentElement.scrollLeft = dran.offsetLeft - (dran.parentElement.clientWidth - dran.offsetWidth) / 2;
     const name = app.querySelector("#name") || app.querySelector("#pin");
     if(name) name.focus();
     else if(zustand.modal){ const d = app.querySelector(".dialog button"); if(d) d.focus({ preventScroll: true }); }
     else if(fokus){ const z = Array.from(app.querySelectorAll("[data-k]")).find(e => e.dataset.k === fokus); if(z) z.focus({ preventScroll: true }); }
+    QZ.zurueck.abgleichen();
   }
 
   /* Blitz bei 5, 10 und jeder vollen Zehn: eigene Ebene über der App, damit ein Neuzeichnen ihn nicht neu startet. */
@@ -3793,6 +4132,10 @@ QZ.ui = (() => {
       else if(e.art === "falsch"){ QZ.audio.falsch(); zustand.animieren = true; }
       else if(e.art === "zeitAblauf"){ QZ.audio.zeitablauf(); zustand.animieren = true; }
       else if(e.art === "wecker") QZ.audio.wecker();
+      else if(e.art === "buzz") QZ.audio.buzzer(e.wer);
+      else if(e.art === "buzzerFrei") QZ.audio.buzzerFrei(e.nachFehler ? 0.4 : 0);
+      else if(e.art === "fehlstart") QZ.audio.fehlstart();
+      else if(e.art === "keinBuzz") QZ.audio.zeitablauf();
       else if(e.art === "ende"){ zustand.scr = "ergebnis"; zustand.modal = null; zustand.nochDa = null; }
       else if(e.art === "blitz") blitzEffekt(e.wert);
       else if(e.art === "stillEingetragen") zeigeHinweis(QZ.modi.hole(bild.modus) && QZ.modi.hole(bild.modus).wertung === "punkte"
@@ -3806,15 +4149,28 @@ QZ.ui = (() => {
     if(abzeichenNeu.length) zeigeHinweis(`Abzeichen: ${abzeichenNeu.join(", ")}`, null, 5000);
     if(bild.phase === "name") zustand.scr = "name";
     else if(bild.phase === "ende") zustand.scr = "ergebnis";
-    else if(["frage", "aufloesung", "automatik"].includes(bild.phase)) zustand.scr = "spiel";
-    if(bild.phase !== "frage" && bild.phase !== "aufloesung") zustand.nochDa = null;
+    else if(["frage", "buzzern", "teamwahl", "aufloesung", "automatik"].includes(bild.phase)) zustand.scr = "spiel";
+    if(!["frage", "buzzern", "teamwahl", "aufloesung"].includes(bild.phase)) zustand.nochDa = null;
     zeichne();
   }
 
   /* ---------- Tastatur (A-07) ---------- */
+  /* Firefox löst einen Knopf mit der Leertaste erst beim Loslassen aus, deshalb wird auch das Loslassen geschluckt. */
+  let geschluckt = null;
+  function tasteSchlucken(ev){ geschluckt = ev.code; ev.preventDefault(); }
   function taste(ev){
     if(document.querySelector(".testseite")) return;
-    const k = ev.key, kl = k.toLowerCase();
+    const k = ev.key || "", kl = k.toLowerCase();
+    /* Neue Buzzer-Taste festlegen: Der nächste Tastendruck gilt, Esc bricht ab. */
+    if(zustand.modal && zustand.modal.art === "taste" && k !== "Escape"){
+      tasteSchlucken(ev);
+      if(ev.repeat) return;
+      const m = zustand.modal, fehler = ev.ctrlKey || ev.metaKey || ev.altKey ? "Bitte eine einzelne Taste ohne Strg, Alt oder Windows-Taste drücken." : QZ.tasten.setzen(m.wer, ev);
+      if(fehler){ zustand.modal = { ...m, fehler }; return zeichne(); }
+      const T = QZ.tasten.lesen(), t = m.wer === "alle" ? T.alle : T.teams[m.wer];
+      schliesseDialog();
+      return zeigeHinweis(`${buzzerName(m.wer)}: ${tastenName(t)}`);
+    }
     if(ev.ctrlKey || ev.metaKey || ev.altKey) return;
     if(ev.target.closest && ev.target.closest("input,select,textarea")){
       if(k === "Enter" && ev.target.id === "name"){ ev.preventDefault(); QZ.kern.befehl("eintragen", { name: ev.target.value }); }
@@ -3823,10 +4179,13 @@ QZ.ui = (() => {
         const nf = app.querySelector("#team" + (Number(ev.target.id.slice(4)) + 1));
         if(nf) nf.focus(); else versusStarten();
       }
+      else if(k === "Enter" && ev.target.id === "fragenzahl"){ ev.preventDefault(); versusStarten(); }
       else if(k === "Enter" && (ev.target.id === "pin" || ev.target.id === "pin2")){ ev.preventDefault(); const ok = app.querySelector('[data-k="pinOk"],[data-k="pinSpeichern"]'); if(ok) ok.click(); }
       else if(k === "Escape" && zustand.modal){ ev.preventDefault(); schliesseDialog(); }
       return;
     }
+    /* Echte Taste außerhalb eines Eingabefelds: Es gibt eine Tastatur, „Buzzer je Team“ wird wählbar. */
+    if(!zustand.tastatur && /^(Key[A-Z]|Digit\d|Space)$/.test(ev.code || "")){ zustand.tastatur = true; if(["teams", "einst"].includes(zustand.scr) && !zustand.modal) zeichne(); }
     const b = zustand.bild, phase = QZ.kern.phase();
     const antwortIndex = "1234".includes(kl) && kl.length === 1 ? "1234".indexOf(kl) : ("abcd".includes(kl) && kl.length === 1 ? "abcd".indexOf(kl) : -1);
     if(zustand.nochDa !== null && zustand.scr === "spiel"){ ev.preventDefault(); zustand.nochDa = null; return zeichne(); }
@@ -3842,6 +4201,16 @@ QZ.ui = (() => {
     if(zustand.scr === "standby"){ ev.preventDefault(); return standbyAntippen(); }
     if(zustand.scr === "start" && (k === "Enter" || k === " ")){ ev.preventDefault(); return losGehts(); }
     if(zustand.scr === "spiel"){
+      if(b && b.buzz){
+        /* Buzzer-Tasten und Leertaste lösen sonst nichts aus, auch keinen fokussierten Knopf: Wer zu spät drückt, ändert nichts. */
+        const jeTeam = b.einstellung.eingabe === "buzzerteam", T = QZ.tasten.lesen();
+        const i = jeTeam ? T.teams.findIndex(t => t.code === ev.code) : (T.alle.code === ev.code ? 0 : -1);
+        if(i >= 0 || k === " ") tasteSchlucken(ev);
+        if(ev.repeat) return;
+        if(i >= 0){ if(phase === "buzzern" && (!jeTeam || i < b.teams.length)) buzzern(jeTeam ? i : undefined); return; }
+        if(phase === "teamwahl" && /^[1-6]$/.test(k)){ ev.preventDefault(); return QZ.kern.befehl("teamWaehlen", { index: Number(k) - 1 }); }
+        if(k === " ") return;
+      }
       if(phase === "frage" && antwortIndex >= 0){ ev.preventDefault(); return QZ.kern.befehl("antworten", { index: antwortIndex }); }
       if(phase === "aufloesung" && (k === "Enter" || k === " ")){ ev.preventDefault(); return QZ.kern.befehl("weiter"); }
       if(phase === "aufloesung" && kl === "h" && zustand.ansicht === "handy"){ ev.preventDefault(); return oeffneDialog({ art: "erl" }); }
@@ -3867,6 +4236,33 @@ QZ.ui = (() => {
     else QZ.kern.befehl("teaserUebernehmen");
   }
 
+  /* ---------- Zurück-Taste (BL-45) ---------- */
+  /* Ein Schritt je Druck: schließt, was oben liegt, sonst eine Ebene höher. */
+  function zurueck(){
+    QZ.waechter.eingabe();
+    const m = zustand.modal, scr = zustand.scr;
+    if(m){
+      if(m.art === "laden") return;
+      if(m.zurueck){ zustand.modal = m.zurueck; return zeichne(); }
+      return schliesseDialog();
+    }
+    if(scr === "spiel"){
+      if(zustand.nochDa !== null){ zustand.nochDa = null; return zeichne(); }
+      if(QZ.kern.phase() === "automatik"){ QZ.kern.befehl("verlassen"); return geh("start"); }
+      return verlassenFragen();
+    }
+    /* Offene Namenseingabe bleibt stehen, damit der Eintrag nicht verloren geht. */
+    if(scr === "name" || (scr === "ergebnis" && QZ.kern.offenerName())) return;
+    if(scr === "ergebnis") return QZ.kern.befehl("verlassen");
+    if(scr === "start") return;
+    geh({ menu: "start", standby: "start", vorbereitung: "allein", teams: "gegen" }[scr] || "menu");
+  }
+  /* Gewünschte Zahl der Verlaufsschritte. Spiel mit Vorrat, weil dort die Rückfrage aufgeht und wieder schließt. */
+  function tiefe(){
+    const t = { start: 0, menu: 1, standby: 1, vorbereitung: 3, teams: 3, spiel: 5, name: 5, ergebnis: 5 }[zustand.scr];
+    return (t === undefined ? 2 : t) + (zustand.modal ? 1 : 0);
+  }
+
   let neueVersionBereit = false;
   function neueVersion(){
     if(neueVersionBereit) return;
@@ -3877,8 +4273,11 @@ QZ.ui = (() => {
 
   function starten(){
     gestartet = true;
+    document.addEventListener("pointerdown", () => { klickSchlucken = false; }, { capture: true, passive: true });
+    app.addEventListener("click", ev => { if(klickSchlucken && ev.detail){ klickSchlucken = false; ev.preventDefault(); ev.stopImmediatePropagation(); } }, { capture: true });
     app.addEventListener("click", klickAutomatik, { capture: true });
     document.addEventListener("keydown", taste);
+    document.addEventListener("keyup", ev => { if(ev.code === geschluckt){ geschluckt = null; ev.preventDefault(); } });
     let breite = window.innerWidth;
     window.addEventListener("resize", () => { if((window.innerWidth >= 900) !== (breite >= 900)){ breite = window.innerWidth; zeichne(); } breite = window.innerWidth; });
     QZ.kanal.abonnieren(empfange);
@@ -3893,7 +4292,7 @@ QZ.ui = (() => {
     if(zustand.scr === "einst"){ geh("menu"); zeigeHinweis("Einstellungen nach 2 Minuten ohne Eingabe gesperrt"); }
     else if(zustand.modal && zustand.modal.art === "katwahl"){ schliesseDialog(); zeigeHinweis("Katalogauswahl nach 2 Minuten ohne Eingabe geschlossen"); }
   }
-  return { zustand, starten, einstSperren, zeichne, zeigeHinweis, oeffneDialog, schliesseDialog, nochDa, naechsteFolie, neueVersion, markdownZuElementen,
+  return { zurueck, tiefe, zustand, starten, einstSperren, zeichne, zeigeHinweis, oeffneDialog, schliesseDialog, nochDa, naechsteFolie, neueVersion, markdownZuElementen,
     uhrenZeichnen, zumStandby, bereitgestellteSuchen, katalogAngebot };
 })();
 
@@ -3918,12 +4317,20 @@ QZ.anleitung = {
 - **Endlos:** Fragen ohne Ende. Der Blitz zählt deine richtigen Antworten in Folge.
 - **Countdown:** wie Endlos, aber mit Zeitlimit je Frage. Zeitablauf zählt als falsch.
 - **Time Attack:** so viele Punkte wie möglich in 2 bis 15 Minuten. Schnelle richtige Antworten bringen Bonus, Fehler kosten Punkte.
-- **Versus:** der Mehrspielermodus für 2 bis 6 Teams an einem Gerät. Ein Team kann auch eine einzelne Person sein. Reihum bekommt jedes Team eine eigene Frage, es gewinnt der beste Durchschnitt je Frage.
+- **Versus:** der Mehrspielermodus für 2 bis 6 Teams an einem Gerät. Ein Team kann auch eine einzelne Person sein. Ihr spielt abwechselnd oder mit Buzzer. Richtige und schnelle Antworten bringen Punkte, Fehler kosten Punkte. Es gewinnt das Team mit den meisten Punkten pro Frage.
 - **Survival:** drei Leben, jeder Fehler kostet eins.
+
+## Versus mit Buzzer
+
+- **Buzzer je Team:** 2 bis 4 Teams an einer Tastatur, voreingestellt sind die Tasten Q, P, Y und M.
+- **Ein Buzzer für alle:** 2 bis 6 Teams, auch am Handy. Drückt die große Fläche oder die Leertaste und wählt dann innerhalb von 5 Sekunden euer Team.
+- Der Buzzer ist 2 Sekunden nach Erscheinen der Frage frei. Wer zu früh drückt, löst 3 Sekunden Sperre aus.
+- Nach dem Buzzern habt ihr 10 Sekunden für die Antwort. Falsch oder zu langsam kostet Punkte, dann dürfen die anderen Teams buzzern.
+- Andere Tasten legst du unter Einstellungen → Buzzer-Tasten fest, für jedes Team und für den gemeinsamen Buzzer.
 
 ## Joker und Bestenliste
 
-- Den Joker 50:50 schaltest du je Modus in den Einstellungen ein. Er streicht zwei falsche Antworten.
+- Den Joker 50:50 schaltest du je Modus in den Einstellungen ein. Er streicht zwei falsche Antworten und lädt sich durch 5 richtige Antworten in Folge wieder auf. In Time Attack und Survival gibt es nur einen je Spiel.
 - Bestenliste und Statistik filterst du oben nach Modus. Ergebnisse bleiben nur auf diesem Gerät.
 
 ## Gut zu wissen
@@ -4011,6 +4418,10 @@ QZ.aenderungslog = {
   get datei(){ return `Hirnblitz_Aenderungslog_v${QZ.VERSION}.md`; },
   fertig: false,
   eintraege: [
+    { version: "0.10", monat: "Dezember 2026",
+      neu: ["Versus mit Buzzer: eine eigene Taste je Team oder ein gemeinsamer Buzzer für alle, mit eigener Bestenliste."],
+      verbessert: [],
+      behoben: [] },
     { version: "0.9", monat: "Dezember 2026",
       neu: ["Neuer Spielmodus Versus: mehrere Teams spielen abwechselnd an einem Gerät, mit Siegerehrung und eigener Bestenliste.", "Online-Fassung als App auf dem Homebildschirm installierbar."],
       verbessert: ["Fragenkatalog direkt im Startmenü wechselbar."],
@@ -4289,6 +4700,56 @@ QZ.selbsttest = (() => {
       for(let n = 0; n < 10; n++){ uhrzeit += 1000; kern.befehl("antworten", { index: ri() }); if(n < 9) kern.befehl("weiter"); }
       kern.befehl("verlassen");
       gleich("Versus: Abbruch halbiert die Wertung", kern.bild().ergebnis.teams.map(t => t.wert), [750, 750]);
+
+      // Versus mit Buzzer (BL-15, BL-16)
+      const spielB = (eingabe, teams, n, jokerAn = false) => { kern._zuruecksetzen(); kern.befehl("starten", { modusId: "versusbuzzer", katalog: testKat, jokerAn, einstellung: { teams, fragenJeTeam: n, eingabe } }); };
+      const vor = ms => { uhrzeit += ms; kern.uhrenPruefen(); };
+      const druck = (team, nach = 0) => { vor(nach); return kern.befehl("buzzern", { team }).ok; };
+      const falsche = () => kern.bild().optionen.map((o, i) => o.ok ? -1 : i).filter(i => i >= 0 && !kern.bild().weg.includes(i));
+      spielB("buzzerteam", ["A", "B", "C", "D", "E"], 5);
+      gleich("Buzzer je Team: höchstens 4 Teams", kern.bild().teams.length, 4);
+      gleich("Buzzer: Antworten ohne Buzzern nicht erlaubt", kern.befehl("antworten", { index: ri() }).ok, false);
+      druck(0, 1000);
+      gleich("Buzzer: Fehlstart sperrt nur das eigene Team", [kern.bild().phase, kern.bild().buzz.gesperrt], ["buzzern", ["0"]]);
+      vor(1000);
+      gleich("Buzzer: nach 2 Sekunden frei, Fehlstart bleibt 3 Sekunden gesperrt", [kern.bild().buzz.stufe, druck(0), druck(0, 1900)], ["frei", false, false]);
+      gleich("Buzzer: danach wieder offen, zweites Team kommt zu spät", [druck(0, 100), kern.bild().amZug, druck(1)], [true, 0, false]);
+      kern.befehl("antworten", { index: falsche()[0] });
+      gleich("Buzzer: falsch kostet Punkte, Team raus, Antwort grau, wieder frei", [kern.bild().teams[0].punkte, kern.bild().buzz.raus, kern.bild().weg.length, kern.bild().phase, druck(0)], [-60, [0], 1, "buzzern", false]);
+      druck(1, 100); vor(10000);
+      gleich("Buzzer: 10 Sekunden ohne Antwort kosten Punkte, nichts wird grau", [kern.bild().teams[1].punkte, kern.bild().weg.length, kern.bild().buzz.raus], [-60, 1, [0, 1]]);
+      druck(2, 100); kern.befehl("antworten", { index: falsche()[0] }); druck(3, 100); 
+      gleich("Buzzer: viertes Team mit zwei übrigen Antworten dran", [kern.bild().amZug, falsche().length], [3, 1]);
+      kern.befehl("antworten", { index: falsche()[0] });
+      gleich("Buzzer: Auflösung, wenn alle raus sind", [kern.bild().phase, kern.bild().teams.map(t => t.punkte)], ["aufloesung", [-60, -60, -60, -60]]);
+      gleich("Buzzer: Frage zählt nur einmal als gespielt", QZ.ziehung.anzahlGespielt(testKat.id, kern.bild().frage.id) >= 1, true);
+      kern.befehl("weiter"); vor(2000); vor(20000);
+      gleich("Buzzer: 20 Sekunden ohne Druck lösen ohne Punkte auf", [kern.bild().phase, kern.bild().buzz.niemand, kern.bild().teams[0].punkte, kern.bild().teams[0].gestellt], ["aufloesung", true, -60, 1]);
+      kern._zuruecksetzen();
+      spielB("buzzeralle", ["A", "B", "C"], 5);
+      druck(undefined, 500);
+      gleich("Ein Buzzer: Fehlstart sperrt für alle", [kern.bild().buzz.gesperrt, druck(undefined, 1600)], [["alle"], false]);
+      druck(undefined, 1500);
+      gleich("Ein Buzzer: danach Teamwahl", kern.bild().phase, "teamwahl");
+      vor(5000);
+      gleich("Ein Buzzer: ohne Teamwahl wieder frei, ohne Abzug, Restzeit bleibt", [kern.bild().phase, kern.bild().teams.map(t => t.punkte), Math.round(kern.zeiten().frageRestMs / 100)], ["buzzern", [0, 0, 0], 185]);
+      druck(); kern.pause(true); vor(60000); kern.pause(false);
+      gleich("Buzzer: Dialog hält die Stufe an", [kern.bild().phase, kern.zeiten().frageRestMs], ["teamwahl", 5000]);
+      kern.befehl("teamWaehlen", { index: 2 }); vor(9000); kern.befehl("antworten", { index: ri() });
+      gleich("Buzzer: Tempobonus nach der Zeit bis zum Buzzern", [kern.bild().teams[2].punkte, kern.bild().phase, kern.bild().team.name], [QZ.punkte.jeFrage({ richtig: true, sekunden: 3.6, zeichen: [kern.bild().frage.f, ...kern.bild().optionen.map(o => o.t)].join("").length }), "aufloesung", "C"]);
+      spielB("buzzerteam", ["A", "B"], 5);
+      for(let n = 0; n < 5; n++){ druck(n % 2, 2000); kern.befehl("antworten", { index: ri() }); kern.befehl("weiter"); }
+      gleich("Buzzer: Wertung durch alle gestellten Fragen", [kern.bild().phase, kern.bild().ergebnis.teams.map(t => [t.name, t.wert])], ["ende", [["A", 900], ["B", 600]]]);
+      gleich("Buzzer: eigene Bestenliste", [QZ.bestenliste.liste("versusbuzzer", "selbsttest").map(e => e.w), QZ.bestenliste.liste("versus", "selbsttest").some(e => e.w === 900)], [[900, 600], false]);
+      spielB("buzzerteam", ["A", "B"], 0);
+      druck(0, 2000); kern.befehl("antworten", { index: ri() }); kern.befehl("weiter"); druck(1, 2000); kern.befehl("antworten", { index: falsche()[0] });
+      kern.befehl("verlassen");
+      gleich("Buzzer: laufende Frage zählt beim Beenden nicht", kern.bild().ergebnis.teams.map(t => [t.punkte, t.fragen, t.wert]), [[150, 1, null], [0, 1, null]]);
+      spielB("buzzerteam", ["A", "B"], 5, true);
+      druck(0, 2000); kern.befehl("joker"); kern.befehl("antworten", { index: falsche()[0] });
+      gleich("Buzzer: Auflösung, wenn nur noch eine Antwort übrig ist", [kern.bild().phase, kern.bild().buzz.raus], ["aufloesung", [0]]);
+      kern.befehl("weiter"); druck(1, 2000); kern.befehl("antworten", { index: falsche()[0] }); druck(0, 100);
+      gleich("Buzzer: Joker nur, solange nichts grau ist", kern.befehl("joker").ok, false);
       kern._zuruecksetzen();
       kern._zeitquelle(() => performance.now());
     }
@@ -4393,6 +4854,17 @@ QZ.selbsttest = (() => {
     gleich("Punkte: Time Attack", Math.round(P.timeAttack({ roh: 1000, minuten: 5 }) * 100) / 100, 208);
     gleich("Punkte: Time Attack Abbruch", Math.round(P.timeAttack({ roh: 1000, minuten: 5, abgebrochen: true }) * 100) / 100, 104);
     gleich("Punkte: Survival", P.survival({ rohOhneMinus: 900, uebrigeLeben: 2, katalogEnde: true }), 1300);
+    {
+      const T = QZ.tasten, vorher = QZ.einstellungen.wert("buzzerTasten");
+      T.zuruecksetzen();
+      gleich("Buzzer-Tasten: Standard", [T.lesen().teams.map(t => t.text).join(""), T.lesen().alle.code], ["QPYM", "Space"]);
+      gleich("Buzzer-Tasten: Gesperrte abgewiesen", [["KeyA", "a"], ["Digit6", "6"], ["Numpad3", "3"], ["KeyQ", "a"], ["Enter", "Enter"], ["Escape", "Escape"], ["ShiftLeft", "Shift"], ["Tab", "Tab"], ["F5", "F5"], ["", "x"], ["toString", "x"]]
+        .filter(([code, key]) => T.ausDruck({ code, key }) !== null), []);
+      gleich("Buzzer-Tasten: gesetzt, doppelte abgewiesen", [T.setzen(0, { code: "KeyL", key: "l" }), /Team 1/.test(T.setzen(1, { code: "KeyL", key: "l" })), T.setzen("alle", { code: "KeyL", key: "l" }), T.lesen().teams[0].text, T.lesen().alle.text], ["", true, "", "L", "L"]);
+      QZ.einstellungen.setze("buzzerTasten", { teams: [{ code: "KeyA", text: "A" }, 1, null, {}], alle: { code: "<b>", text: "x" } });
+      gleich("Buzzer-Tasten: beschädigte Werte fallen auf den Standard zurück", [T.lesen().teams.map(t => t.text).join(""), T.lesen().alle.code], ["QPYM", "Space"]);
+      QZ.einstellungen.setze("buzzerTasten", vorher);
+    }
     gleich("Punkte: Versus unter 5 Fragen ohne Eintrag", P.versus({ punkte: 400, fragen: 4 }), null);
     gleich("Punkte: Versus", P.versus({ punkte: 500, fragen: 5 }), 1000);
 
@@ -4518,6 +4990,7 @@ QZ.selbsttest = (() => {
 
   QZ.waechter.starten();
   QZ.ui.starten();
+  QZ.zurueck.starten();
   /* Gehostet: nach bereitgestellten Katalogen sehen (BL-19). */
   const vorher = QZ.einstellungen.wert("letzteVersion");
   /* Beim allerersten Start zusätzlich den Standardkatalog wählen lassen (BL-38). */
