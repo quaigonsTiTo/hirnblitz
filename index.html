@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8vv9l+r5vXpR7ETTXYJQ5dttLrMrmN3lTtMDzUhjNuM=' 'sha256-3xt03wJe8Ve9/1sqVSfTPlkzoTiOza5XrQnMlaSdtfM='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hirnblitz.goatcounter.com/count; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LLjueaiwQUWB3JDQ9ReXZvWnJhZpuNKy9cm14yBcbBo=' 'sha256-3xt03wJe8Ve9/1sqVSfTPlkzoTiOza5XrQnMlaSdtfM='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hirnblitz.goatcounter.com/count; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="author" content="Junghans, Marek">
 <meta name="description" content="Hirnblitz: Quiz für Handy und Beamer">
 <meta name="theme-color" content="#142152">
@@ -20,7 +20,7 @@
   Gliederung: Jeder Abschnitt beginnt mit einer Kopfzeile der Form  ===== NAME =====
   Stilblock:   THEME, BASIS, LAYOUT
   Skriptblock: VERSION, HILFEN, SPEICHER, ZIP, XLSX, CSV, KATALOG, STANDARDKATALOG, ZIEHUNG,
-               UHR, PUNKTE, MODI, KERN, KANAL, AUDIO, STATISTIK, BESTENLISTE, WAECHTER, UI,
+               UHR, PUNKTE, MODI, KERN, KANAL, SICHT, ZWEITFENSTER, AUDIO, STATISTIK, BESTENLISTE, WAECHTER, UI,
                ANLEITUNG, AENDERUNGSLOG, SELBSTTEST, START
   Selbsttest:  Datei mit dem Zusatz #selbsttest in der Adresse öffnen.
 -->
@@ -260,6 +260,8 @@ button.serie:hover{background:var(--flaeche-hover)}
 
 /* Namenseingabe und Standby */
 .ergebnis{flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:1em;padding:1.5em;text-align:center;overflow:auto;min-height:0}
+/* Ohne diese Regel drückt der Browser lange Listen zusammen und schneidet die letzten Teams ab. */
+.ergebnis>*{flex-shrink:0}
 .ergebnis>:first-child{margin-top:auto}.ergebnis>:last-child{margin-bottom:auto}
 .app.beamer .ergebnis{max-width:24em;margin:0 auto;width:100%;gap:.6em;padding:1em 1.5em}
 .app.beamer .ergebnis .zahl{font-size:3.4em}
@@ -333,6 +335,22 @@ button.serie:hover{background:var(--flaeche-hover)}
 @keyframes pop{50%{transform:scale(1.03)}}
 @keyframes wackel{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
 @media (prefers-reduced-motion:reduce){.opt.ok.neu,.opt.no.neu,.blitzfx,.puls{animation:none!important}.blitzfx{display:none}.schalter::after{transition:none}}
+
+/* Zweite Anzeige (BL-21): Bedienfenster mit kleiner Frage und großen Antworten, Anzeigefenster ohne Knöpfe. */
+.app.beamer .neben-reihe.sechs{grid-template-columns:repeat(6,1fr)}
+.app.bedienung .frage{font-size:1.05em;padding:1.05em 1.2em .6em}
+.app.bedienung .spiel .opts{align-content:stretch;grid-template-rows:repeat(4,minmax(3.6em,1fr))}
+.app.beamer.bedienung .spiel .opts{grid-template-rows:repeat(2,minmax(2.9em,1fr))}
+.app.anzeige .standby{cursor:inherit}
+.app.anzeige .top{padding:.55em .75em .6em}
+.app.anzeige .frage{font-size:1.75em}
+.app.anzeige .spiel .opts{align-content:stretch;grid-template-rows:repeat(2,minmax(2.9em,1fr))}
+.app.anzeige .spiel .opt,.app.anzeige .teamleiste ~ .spiel .opt{font-size:1.35em}
+/* Ranglisten am Beamer breiter, damit auch 6 Teams ohne Rollen passen. */
+.app.beamer .ergebnis:has(.liste){max-width:40em}
+.app.beamer .ergebnis .liste{max-width:none}
+.app.beamer .ergebnis .zeile{padding:.4em 1em}
+.app.anzeige.ganz{cursor:none}
 
 /* Selbsttest */
 .testseite{position:fixed;inset:0;overflow:auto;background:#fff;color:#121a3a;font:15px/1.45 var(--schrift);padding:1.5em;z-index:20}
@@ -426,7 +444,7 @@ const QZ = {};
 /* ===== VERSION =====
    Versionsnummer der herunterladbaren App (V-01 bis V-04). Vor der Freigabe 0.x, erste Freigabe 1.0.
    Sichtbar auf dem Startbildschirm und im Bildschirm Info. */
-QZ.VERSION = "0.11";
+QZ.VERSION = "0.12";
 QZ.STAND = "Dezember 2026";
 
 /* ===== HILFEN =====
@@ -1809,7 +1827,7 @@ QZ.einstellungen = (() => {
     jokerCountdown: false, jokerTimeattack: false, jokerSurvival: false, countdownS: 15, timeattackMin: 5, survivalS: 0,
     jokerVersus: false, versusFragen: 10, versusTeams: 2, versusEingabe: "abwechseln", teamNamen: [], buzzerTasten: null,
     versusCountdownS: 15, versusTimeattackMin: 5, klauen: false, jokerVersusCountdown: false, jokerVersusTimeattack: false, jokerLastteam: false,
-    faktoren: {}, pinHash: "" };
+    faktoren: {}, pinHash: "", zweitanzeige: false };
   let werte = Object.assign({}, STANDARD, QZ.speicher.lies("einstellungen", {}));
   return {
     wert: k => werte[k],
@@ -2925,14 +2943,91 @@ QZ.kern = (() => {
 })();
 
 /* ===== KANAL =====
-   Verbindung zwischen Kern und Anzeige. In Version 1 ein direkter Funktionsaufruf im selben Fenster;
-   später kann hier ein zweites Fenster (P-03 a) oder eine Netzverbindung angeschlossen werden. */
+   Verbindung zwischen Kern und Bedienfenster, ein direkter Funktionsaufruf im selben Fenster. Alles, was dieses Fenster
+   verlässt, geht nur über QZ.sicht (ohne Lösung) und QZ.zweitfenster. */
 QZ.kanal = (() => {
   const empfaenger = new Set();
   return {
     senden(bild){ for(const fn of empfaenger) fn(bild); },
     abonnieren(fn){ empfaenger.add(fn); return () => empfaenger.delete(fn); }
   };
+})();
+
+/* ===== SICHT =====
+   Spielstand für eine reine Anzeige (BL-21), später auch für eigene Geräte (BL-22). Übernommen wird nur, was hier
+   steht. Richtige Antwort und Erläuterung kommen erst mit der Auflösung dazu, vorher verlassen sie das Bedienfenster nicht. */
+QZ.sicht = (() => {
+  const MIT_FRAGE = ["frage", "buzzern", "teamwahl", "klauen", "klauwahl", "aufloesung"];
+  const FELDER = ["phase", "modus", "wahl", "weg", "pos", "von", "team", "teams", "amZug", "runde", "fragenJeTeam", "buzz", "klau", "ausgleich", "zwischen",
+    "leben", "letztePunkte", "zeitAbgelaufen", "einstellung", "ergebnis", "zeiten"];
+  function filtern(b, tasten = null){
+    const aus = {}, geloest = b.phase === "aufloesung", mitFrage = MIT_FRAGE.includes(b.phase) && !!b.frage;
+    for(const k of FELDER) aus[k] = b[k];
+    aus.frage = mitFrage ? (geloest ? { f: b.frage.f, e: b.frage.e } : { f: b.frage.f }) : null;
+    aus.optionen = mitFrage ? b.optionen.map(o => geloest ? { t: o.t, ok: !!o.ok } : { t: o.t }) : [];
+    aus.teaser = b.phase === "automatik" && b.teaser ? { frage: { f: b.teaser.frage.f }, optionen: b.teaser.optionen.map(o => ({ t: o.t })) } : null;
+    aus.platz = b.nameOffen ? b.nameOffen.platz : 0;
+    aus.tasten = tasten;
+    return JSON.parse(JSON.stringify(aus));
+  }
+  return { filtern };
+})();
+
+/* ===== ZWEITFENSTER =====
+   Zweites Fenster als Anzeige für TV oder Beamer am selben Rechner (BL-21), ohne Netz. Das Spiel läuft nur im
+   Bedienfenster. Es schickt der Anzeige fertige Bilder und Uhrzeiten, zurück kommen nur „bereit“ und Tastendrücke.
+   Angenommen werden Nachrichten nur vom eigenen Gegenüber, online zusätzlich nur von derselben Adresse. */
+QZ.zweitfenster = (() => {
+  const ONLINE = /^https?:$/.test(location.protocol), ZIEL = ONLINE ? location.origin : "*";
+  const NAME = "hirnblitz-anzeige", ZUSATZ = "#anzeige";
+  let fenster = null, warOffen = false, rueckruf = {};
+  const offen = () => !!fenster && !fenster.closed;
+  /* Nur an Rechnern mit Maus oder Touchpad: Handy und Tablet zeigen immer nur ein Fenster zur Zeit. */
+  const moeglich = () => !window.matchMedia || window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const istAnzeige = () => location.hash === ZUSATZ;
+  const lesbar = ev => (!ONLINE || ev.origin === location.origin) && !!ev.data && typeof ev.data === "object";
+  function oeffnen(){
+    try{ fenster = window.open(location.href.split("#")[0] + ZUSATZ, NAME, "popup,width=1280,height=720"); }catch(e){ fenster = null; }
+    pruefen();
+    return offen();
+  }
+  function schliessen(){ if(offen()) fenster.close(); fenster = null; pruefen(); }
+  function senden(nachricht){ if(offen()) try{ fenster.postMessage(nachricht, ZIEL); }catch(e){} }
+  function pruefen(){ const o = offen(); if(o !== warOffen){ warOffen = o; if(rueckruf.wechsel) rueckruf.wechsel(o); } }
+  /* Bedienfenster. Nach dem Neuladen kennt es die Anzeige nicht mehr; online meldet sie sich und wird wieder übernommen. */
+  function starten(r){
+    rueckruf = r;
+    window.addEventListener("message", ev => {
+      if(!lesbar(ev) || !ev.source) return;
+      if(ONLINE && !offen() && ev.data.art === "bereit" && ev.source !== window && QZ.einstellungen.wert("zweitanzeige")){ fenster = ev.source; pruefen(); }
+      if(ev.source !== fenster) return;
+      if(ev.data.art === "bereit") rueckruf.bereit();
+      else if(ev.data.art === "taste" && typeof ev.data.code === "string" && typeof ev.data.key === "string") rueckruf.taste({ code: ev.data.code.slice(0, 20), key: ev.data.key.slice(0, 20) });
+    });
+    setInterval(pruefen, 1000);
+  }
+  /* Anzeigefenster: meldet sich, solange nichts kommt, und schließt sich mit dem Bedienfenster. */
+  function anzeigeStarten(empfangen, stille){
+    const quiz = window.opener;
+    if(!quiz) return false;
+    let zuletzt = performance.now();
+    const an = nachricht => { try{ quiz.postMessage(nachricht, ZIEL); }catch(e){} };
+    window.addEventListener("message", ev => { if(ev.source !== quiz || !lesbar(ev)) return; zuletzt = performance.now(); stille(false); empfangen(ev.data); });
+    setInterval(() => {
+      if(quiz.closed) return window.close();
+      const seit = performance.now() - zuletzt;
+      if(seit > 2500) an({ art: "bereit" });
+      if(seit > 9000) stille(true);
+    }, 1000);
+    an({ art: "bereit" });
+    document.addEventListener("keydown", ev => {
+      if(ev.ctrlKey || ev.metaKey || ev.altKey || /^(F\d+|Escape|Tab)$/.test(ev.key)) return;
+      ev.preventDefault();
+      if(!ev.repeat) an({ art: "taste", code: ev.code, key: ev.key });
+    });
+    return true;
+  }
+  return { offen, moeglich, istAnzeige, oeffnen, schliessen, senden, starten, anzeigeStarten };
 })();
 
 /* ===== AUDIO =====
@@ -3133,13 +3228,15 @@ QZ.ui = (() => {
   const app = document.getElementById("app");
   const zustand = { scr: "start", modal: null, toast: null, ansicht: "handy", bild: null, animieren: false, nochDa: null,
     filterKat: null, filterModus: "endlos", folie: 0, folienFragen: [], folienRunde: 0, modusWahl: null, nochDaArt: "automatik",
-    einstEntsperrt: false, tastatur: false };
+    einstEntsperrt: false, tastatur: false, rolle: "allein", modell: null };
   /* Nach einer Aktion beim Berühren (Buzzer): der dazugehörige Klick darf das neu gezeichnete Element darunter nicht auslösen. */
   let klickSchlucken = false, gezeichnet = null;
   /* Letzte Eingabe für die automatische Sperre der Einstellungen (SI-09). */
   let letzteEingabe = performance.now(), pinUhr = null;
   const SPERRE_EINST_MS = 2 * 60000;
   let toastTimer = 0, gestartet = false;
+  /* Rolle dieses Fensters (BL-21): „allein“, „bedienung“ (zweite Anzeige ist offen) oder „anzeige“ (nur zeigen, keine Knöpfe). */
+  const nurZeigen = () => zustand.rolle === "anzeige";
 
   /* Symbole: feste SVG-Zeichnungen, Strich in Textfarbe. Enthalten keine Daten aus Katalogen. */
   const sv = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -3164,6 +3261,7 @@ QZ.ui = (() => {
     x: sv('<path d="M6 6l12 12M18 6L6 18"/>'),
     schloss: sv('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'),
     stift: sv('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'),
+    schirm: sv('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/>'),
     handy: sv('<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2M12 7v6M9.5 10.5 12 13l2.5-2.5"/>')
   };
   function ikon(name){
@@ -3182,6 +3280,12 @@ QZ.ui = (() => {
     const e = QZ.einstellungen.wert("ansicht");
     return e === "auto" ? (window.innerWidth >= 900 ? "beamer" : "handy") : e;
   }
+
+  const REGELN_ALLEIN = {
+    countdown: "Jede Frage hat ein Zeitlimit. Läuft die Zeit ab, zählt die Frage als falsch. Gewertet wird die längste Serie.",
+    timeattack: "So viele Punkte wie möglich, bis die Uhr abläuft. Schnelle richtige Antworten bringen Bonus, falsche kosten Punkte. Die Uhr steht während der Auflösung.",
+    survival: "Du hast drei Leben, jede falsche Antwort kostet eins. Gespielt wird bis zum dritten Fehler oder bis zum Ende des Katalogs."
+  };
 
   /* ---------- Bildschirme ---------- */
   const SCHIRME = {
@@ -3213,12 +3317,13 @@ QZ.ui = (() => {
             knopf("gross", [ikon("person"), el("b", { text: "Allein" }), el("span", { text: "Endlos, Countdown, Time Attack, Survival" })], () => geh("allein"), { "data-k": "allein" }),
             knopf("gross", [ikon("leute"), el("b", { text: "Gegeneinander" }), el("span", { text: "Teams am selben Gerät: Versus und Last Team Standing" })], () => geh("gegen"), { "data-k": "gegen" })),
           el("div", { klasse: "leer" }),
-          el("div", { klasse: "neben-reihe" },
+          el("div", { klasse: "neben-reihe" + (zweitAn() ? " sechs" : "") },
             knopf("neben", [ikon("pokal"), "Bestenliste"], () => geh("beste"), { "data-k": "beste" }),
             knopf("neben", [ikon("stat"), "Statistik"], () => geh("stat"), { "data-k": "stat" }),
             knopf("neben", [ikon("zahnrad"), "Einstellungen"], () => geh("einst"), { "data-k": "einst" }),
             knopf("neben", [ikon("info"), "Info"], () => geh("info"), { "data-k": "info" }),
-            knopf("neben nur-beamer", [ikon("voll"), "Vollbild"], vollbild, { "data-k": "voll" })))
+            knopf("neben nur-beamer", [ikon("voll"), "Vollbild"], vollbild, { "data-k": "voll" }),
+            zweitAn() ? knopf("neben", [ikon("schirm"), zweitText()], zweitUmschalten, { "data-k": "zweit" }) : null))
       ];
     },
     allein: () => kacheln("Allein", QZ.modi.gruppe("allein")),
@@ -3228,13 +3333,8 @@ QZ.ui = (() => {
       const schluessel = m.zeitJeFrage || m.gesamtzeit, aktuell = e.wert(schluessel);
       const format = w => m.gesamtzeit ? `${w} Min.` : (w ? `${w} Sek.` : "Aus");
       const titel = m.gesamtzeit ? "Spielzeit" : (m.id === "survival" ? "Zeitlimit je Frage" : "Zeit je Frage");
-      const REGELN = {
-        countdown: "Jede Frage hat ein Zeitlimit. Läuft die Zeit ab, zählt die Frage als falsch. Gewertet wird die längste Serie.",
-        timeattack: "So viele Punkte wie möglich, bis die Uhr abläuft. Schnelle richtige Antworten bringen Bonus, falsche kosten Punkte. Die Uhr steht während der Auflösung.",
-        survival: "Du hast drei Leben, jede falsche Antwort kostet eins. Gespielt wird bis zum dritten Fehler oder bis zum Ende des Katalogs."
-      };
       return [kopf(m.name, "allein"), el("div", { klasse: "rumpf" }, el("div", { klasse: "eng vorbereitung" },
-        el("p", { klasse: "regel", text: REGELN[m.id] }),
+        el("p", { klasse: "regel", text: REGELN_ALLEIN[m.id] }),
         el("h3", { text: titel }),
         el("div", { klasse: "wahlreihe", role: "radiogroup", "aria-label": titel },
           QZ.modi.WAHL[schluessel].map(w => el("button", { klasse: "chip gross-chip", type: "button", role: "radio", "aria-checked": String(w === aktuell), "aria-pressed": String(w === aktuell),
@@ -3308,6 +3408,7 @@ QZ.ui = (() => {
         else if(!auto && b.weg.includes(i)) k = "weg";
         const gesperrt = auf || warten || k === "weg" || (klaut && (b.phase === "klauen" || i === b.wahl));
         const beschr = auto ? "teaser" : "";
+        if(nurZeigen()) return el("div", { klasse: `opt ${k}`, role: "listitem" }, el("span", { klasse: "bu", text: "ABCD"[i], "aria-hidden": "true" }), el("span", { klasse: "tx", text: o.t }), el("span", { klasse: "mk", text: mk }));
         return el("button", { klasse: `opt ${k} ${beschr}`, type: "button", disabled: gesperrt, "data-i": i, "data-k": "opt" + i,
           "aria-label": `${"ABCD"[i]}: ${o.t}${mk === "✓" ? ", richtige Antwort" : mk === "✗" ? ", falsch gewählt" : ""}`,
           bei: auto ? null : { click: () => { QZ.audio.klick(); QZ.kern.befehl(b.phase === "klauwahl" ? "klauAntworten" : "antworten", { index: i }); } } },
@@ -3316,7 +3417,8 @@ QZ.ui = (() => {
       const erlText = frage.e ? [el("h3", { text: "Gut zu wissen" }), " " + frage.e] : ["Zu dieser Frage gibt es keine Erläuterung."];
       let fuss;
       const fussKlasse = "fuss" + (bz ? " buzzfuss" : "") + (!auto && b.einstellung.klauen ? " klaufuss" + (b.teams.length > 3 ? " hoch" : "") : "");
-      if(warten) fuss = buzzerFuss(b);
+      if(nurZeigen()) fuss = el("div", { klasse: fussKlasse }, auf ? el("div", { klasse: "erl" }, erlText) : el("p", { klasse: "buzzhinweis", text: anzeigeHinweis(b) }));
+      else if(warten) fuss = buzzerFuss(b);
       else if(klaut) fuss = klauFuss(b, fussKlasse);
       else if(auf){
         fuss = el("div", { klasse: fussKlasse },
@@ -3332,7 +3434,8 @@ QZ.ui = (() => {
             "aria-label": bereit ? "Joker 50:50, bereit" : (!b.mitJoker ? `Joker 50:50, lädt ${b.team.lade} von 5` : "Joker 50:50, genutzt"),
             bei: { click: () => { QZ.audio.klick(); QZ.kern.befehl("joker"); } } }, "50:50 ", el("small", { text: zustandText }));
         }
-        fuss = el("div", { klasse: fussKlasse }, joker, el("span", { klasse: "leer" }), el("span", { klasse: "tasten nur-beamer", text: "Tasten A–D oder 1–4" }));
+        fuss = el("div", { klasse: fussKlasse }, joker, el("span", { klasse: "leer" }), el("span", { klasse: "tasten nur-beamer", text: "Tasten A–D oder 1–4" }),
+          zustand.rolle === "bedienung" && !auto ? knopf("neben", "Beenden", () => verlassenFragen(), { "data-k": "beendenFuss" }) : null);
       }
       const info = klaut || kl ? klauStatus(b) : bz && (warten || !auf || bz.niemand) ? buzzerStatus(b) : null;
       const limit = el("span", { id: "limit", text: auto ? "" : limitText(b.zeiten || {}) });
@@ -3341,7 +3444,8 @@ QZ.ui = (() => {
         : auf ? el("div", { klasse: "urteil " + (richtig ? "ok" : "no"), text: (modusVon(b).team ? b.team.name + ": " : "") + urteilText(b, richtig) })
         : !auto && b.zeiten && b.zeiten.gesamtMs && b.zeiten.frageMs ? el("div", { klasse: "urteil info limit" }, limit) : null;
       const serie = b.team ? b.team.serie : 0, m = modusVon(b), punkteModus = !auto && m.wertung !== "serie";
-      const rechts = m.team ? knopf("ico", ikon("hilfe"), () => oeffneDialog({ art: "punkte" }), { title: "Regeln", "aria-label": "Regeln öffnen", "data-k": "punkte" })
+      const rechts = nurZeigen() ? (m.team || auto ? null : el("div", { klasse: "serie" }, punkteModus ? el("span", { text: "Punkte" }) : [ikon("blitz"), el("span", { text: "Serie" })], el("b", { text: punkteModus ? H.zahlDe(b.team.punkte) : String(serie) })))
+        : m.team ? knopf("ico", ikon("hilfe"), () => oeffneDialog({ art: "punkte" }), { title: "Regeln", "aria-label": "Regeln öffnen", "data-k": "punkte" })
         : punkteModus ? knopf("serie", [el("span", { text: "Punkte" }), el("b", { text: H.zahlDe(b.team.punkte) })], () => oeffneDialog({ art: "punkte" }),
             { title: "Punkte dieses Spiels", "aria-label": `Punkte: ${b.team.punkte}. Erklärung öffnen`, "data-k": "punkte" })
         : knopf("serie", [ikon("blitz"), el("span", { text: "Serie" }), el("b", { text: String(serie) })], () => oeffneDialog({ art: "serie" }),
@@ -3355,16 +3459,16 @@ QZ.ui = (() => {
         zeitAnzeige ? el("span", { klasse: "uhr-text" + (ruhig ? " ruhig" : ""), id: "uhr-text", role: "timer", text: uhrText(z) }) : null);
       return [
         el("header", { klasse: "top" + (zeitAnzeige ? " mit-zeit" : "") },
-          knopf("ico", ikon("menu"), () => verlassenFragen(), { "aria-label": "Menü", "data-k": "menue" }),
+          nurZeigen() ? null : knopf("ico", ikon("menu"), () => verlassenFragen(), { "aria-label": "Menü", "data-k": "menue" }),
           mitte, rechts,
           zeitAnzeige ? el("div", { klasse: "zeitbalken", "aria-hidden": "true" }, el("i", { id: "zeitbalken", stil: `width:${ruhig ? 0 : balkenProzent(z)}%` })) : null),
         m.team && !auto ? teamLeiste(b) : null,
         el("div", { klasse: "spiel" },
           el("div", { klasse: "frage-box" }, urteil, el("div", { klasse: "frage", role: "heading", "aria-level": "2" }, frage.f)),
-          el("div", { klasse: "opts", role: "group", "aria-label": "Antworten" }, opts),
+          el("div", { klasse: "opts", role: nurZeigen() ? "list" : "group", "aria-label": "Antworten" }, opts),
           fuss),
-        b.phase === "teamwahl" ? teamWahlFeld(b) : null,
-        auto ? el("div", { klasse: "autoband", role: "status" }, ikon("blitz"), "Automatik · Weißt du es? Tippen zum Antworten") : null
+        b.phase === "teamwahl" && !nurZeigen() ? teamWahlFeld(b) : null,
+        auto ? el("div", { klasse: "autoband", role: "status" }, ikon("blitz"), nurZeigen() ? "Automatik · Weißt du es? Am Bediengerät antworten" : "Automatik · Weißt du es? Tippen zum Antworten") : null
       ];
     },
 
@@ -3380,10 +3484,13 @@ QZ.ui = (() => {
       details.push(`${e.richtig} von ${e.gestellt} richtig`);
       if(e.modus === "timeattack"){
         details.push(`${H.zahlDe(e.roh)} Punkte in ${e.katalogEnde && !e.abgebrochen ? H.zahlDe(e.minuten, 1) : e.gewaehlt} Minuten`);
-      } else if(e.katalogEnde) details.push(`${H.zahlDe(e.rohPlus)} Punkte plus ${e.leben} × ${QZ.punkte.aktuelle().survivalLeben} für übrige Leben`);
-      if(e.abgebrochen) details.push(`Abbruch: Wertung × ${H.zahlDe(QZ.punkte.aktuelle().abbruch, 2)}`);
+      } else if(e.katalogEnde) details.push(`${H.zahlDe(e.rohPlus)} Punkte plus ${e.leben} × ${faktoren().survivalLeben} für übrige Leben`);
+      if(e.abgebrochen) details.push(`Abbruch: Wertung × ${H.zahlDe(faktoren().abbruch, 2)}`);
       let eintrag;
-      if(n){
+      if(nurZeigen()){
+        const platz = e.platz || b.platz;
+        eintrag = platz ? el("p", {}, e.eingetragen ? `${e.eingetragen}: ` : "", el("b", { text: `Platz ${platz}` }), " in der Bestenliste") : null;
+      } else if(n){
         const gast = QZ.einstellungen.vorschauGast();
         const eingabe = el("input", { id: "name", maxlength: "20", autocomplete: "off", placeholder: gast, enterkeyhint: "done" });
         eintrag = [el("p", {}, "Das ist ", el("b", { text: `Platz ${n.platz}` }), " in der Bestenliste."),
@@ -3507,7 +3614,12 @@ QZ.ui = (() => {
           faktorWahl("abbruch", "Abbruchfaktor", "Wertung eines abgebrochenen Spiels", [0, 0.25, 0.5, 0.75, 1], w => "× " + H.zahlDe(w, 2)))),
         el("div", { klasse: "gruppe" }, el("h3", { text: "Anzeige und Ton" }), el("div", { klasse: "liste" },
           el("div", { klasse: "feld" }, el("span", { klasse: "lab" }, el("label", { for: "ans", text: "Ansicht" }), el("small", { text: "Automatisch: ab 900 Pixel Breite Beamer" })), ansicht),
-          el("div", { klasse: "feld" }, el("span", { klasse: "lab" }, el("label", { for: "laut", text: "Lautstärke" }), el("small", { text: e.wert("laut") === 0 ? "stumm" : e.wert("laut") + " %" })), laut))),
+          el("div", { klasse: "feld" }, el("span", { klasse: "lab" }, el("label", { for: "laut", text: "Lautstärke" }), el("small", { text: e.wert("laut") === 0 ? "stumm" : e.wert("laut") + " %" })), laut),
+          QZ.zweitfenster.moeglich()
+            ? schalter("zweitanzeige", "Zweite Anzeige", "Für TV oder Beamer an diesem Rechner: Das zweite Fenster zeigt nur das Spiel, bedient wird hier", e.wert("zweitanzeige"), an => { e.setze("zweitanzeige", an); if(!an) QZ.zweitfenster.schliessen(); })
+            : el("div", { klasse: "feld" }, el("span", { klasse: "lab" }, "Zweite Anzeige", el("small", { text: "Braucht einen Rechner mit zwei Bildschirmen" }))),
+          zweitAn() ? el("div", { klasse: "feld" }, el("span", { klasse: "lab" }, el("small", { text: "Auf den TV oder Beamer ziehen und einmal hineinklicken. Der Bildschirm muss auf „Erweitern“ stehen, nicht auf „Duplizieren“." })),
+            knopf("textknopf", [ikon("schirm"), zweitText()], zweitUmschalten, { "data-k": "zweit" })) : null)),
         el("div", { klasse: "gruppe" }, el("h3", { text: "Schutz und Daten" }), el("div", { klasse: "liste" },
           QZ.pin.gesetzt()
             ? el("div", { klasse: "feld" }, el("span", { klasse: "lab" }, "PIN", el("small", { text: "Schützt alle Einstellungen. Vergessen? Nur das Löschen der Browserdaten setzt sie zurück." })),
@@ -3540,40 +3652,48 @@ QZ.ui = (() => {
         QZ.speicher.verfuegbar() ? null : el("div", { klasse: "feld" }, el("span", { klasse: "lab" }, "Speicher", el("small", { text: "Ergebnisse werden auf diesem Gerät nicht gespeichert (Speicher gesperrt oder voll)." }))))))];
     },
 
+    /* Ist die zweite Anzeige offen, laufen die Bilder dort und hier steht nur, wie es losgeht. */
     standby(){
-      const i = zustand.folie, kat = QZ.katalog.aktiv();
-      let inhalt;
-      if(i % 2 === 1){
-        const q = zustand.folienFragen[(i - 1) / 2] || kat.fragen[0];
-        const opts = QZ.hilfen.mischen([q.r, ...q.w.slice(0, 3)]);
-        inhalt = el("div", { klasse: "teaser-box" },
-          el("p", { klasse: "untertitel", text: "Weißt du es?" }),
-          el("div", { klasse: "frage", text: q.f }),
-          el("div", { klasse: "opts" }, opts.map((t, n) => el("div", { klasse: "opt" }, el("span", { klasse: "bu", text: "ABCD"[n] }), el("span", { klasse: "tx", text: t }), el("span", { klasse: "mk" })))),
-          el("p", { klasse: "puls", text: "Tippen zum Antworten" }));
-      } else if(i === 0){
-        inhalt = [el("div", { klasse: "logo mittig" }, ikon("blitz"), "Hirnblitz"), el("p", { klasse: "untertitel", text: kat.name }), el("p", { klasse: "puls", text: "Tippen zum Spielen" })];
-      } else if(i === 2){
-        const kandidaten = standbyListen(id => QZ.bestenliste.liste(id, kat.id).length > 0);
-        const mid = kandidaten[zustand.folienRunde % kandidaten.length];
-        const l = QZ.bestenliste.liste(mid, kat.id).slice(0, 5);
-        inhalt = [el("h2", { stil: "font-size:1.4em", text: "Bestenliste " + QZ.modi.hole(mid).name }),
-          l.length ? el("div", { klasse: "liste", stil: "width:100%;max-width:22em;text-align:left" },
-            l.map((e, n) => el("div", { klasse: "zeile" }, el("span", { klasse: "rang", text: String(n + 1) }), el("b", { text: e.n }), el("span", { klasse: "wert", text: H.zahlDe(e.w) }))))
-            : el("p", { text: "Noch frei. Ab 3 richtigen in Folge stehst du hier." })];
-      } else {
-        const heute = QZ.modi.alle().map(m => QZ.statistik.tageswerte(m.id, kat.id)[29]).reduce((a, t) => ({ n: a.n + t.n, r: a.r + t.r }), { n: 0, r: 0 });
-        inhalt = heute.n
-          ? [el("p", { klasse: "untertitel", text: "Heute beantwortet" }), el("div", { klasse: "kennzahl", text: H.zahlDe(heute.n) }),
-             el("p", { text: `Fragen, davon ${Math.round(heute.r / heute.n * 100)} % richtig` })]
-          : [el("p", { klasse: "untertitel", text: "Heute beantwortet" }), el("div", { klasse: "kennzahl", text: "0" }), el("p", { text: "Fragen. Wer macht den Anfang?" })];
-      }
+      const i = zustand.folie, d = standbyDaten(i), bedienung = zustand.rolle === "bedienung";
       return [el("div", { klasse: "standby", bei: { click: standbyAntippen } },
-        el("div", { klasse: "folie" }, inhalt),
-        el("div", { klasse: "punkte" }, [0, 1, 2, 3, 4, 5].map(n => el("button", { type: "button", "aria-label": `Bild ${n + 1}`, "aria-current": String(n === i),
+        el("div", { klasse: "folie" }, bedienung ? [el("div", { klasse: "logo mittig" }, ikon("blitz"), "Hirnblitz"), el("p", { klasse: "untertitel", text: d.kat }), el("p", { klasse: "puls", text: "Tippen zum Starten" })] : standbyFolie(d)),
+        bedienung ? null : el("div", { klasse: "punkte" }, [0, 1, 2, 3, 4, 5].map(n => el("button", { type: "button", "aria-label": `Bild ${n + 1}`, "aria-current": String(n === i),
           bei: { click: ev => { ev.stopPropagation(); zustand.folie = n; QZ.waechter.taktNeu(); zeichne(); } } }))))];
     }
   };
+
+  /* Inhalt eines Standby-Bilds als Daten, damit ihn auch die zweite Anzeige zeigen kann. Die Reihenfolge der Antworten bleibt je Frage gleich. */
+  const gemischt = new WeakMap();
+  function bestenlisteKurz(mid, kat){ return { name: QZ.modi.hole(mid).name, zeilen: QZ.bestenliste.liste(mid, kat.id).slice(0, 5).map(e => ({ n: e.n, w: e.w })) }; }
+  function standbyDaten(i){
+    const kat = QZ.katalog.aktiv(), d = { i, kat: kat.name };
+    if(i % 2 === 1){
+      const q = zustand.folienFragen[(i - 1) / 2] || kat.fragen[0];
+      if(!gemischt.has(q)) gemischt.set(q, QZ.hilfen.mischen([q.r, ...q.w.slice(0, 3)]));
+      d.f = q.f; d.opts = gemischt.get(q);
+    } else if(i === 2){
+      const kandidaten = standbyListen(id => QZ.bestenliste.liste(id, kat.id).length > 0);
+      d.liste = bestenlisteKurz(kandidaten[zustand.folienRunde % kandidaten.length], kat);
+    } else if(i !== 0) d.heute = QZ.modi.alle().map(m => QZ.statistik.tageswerte(m.id, kat.id)[29]).reduce((a, t) => ({ n: a.n + t.n, r: a.r + t.r }), { n: 0, r: 0 });
+    return d;
+  }
+  const listeKurz = l => [el("h2", { stil: "font-size:1.4em", text: "Bestenliste " + l.name }),
+    l.zeilen.length ? el("div", { klasse: "liste", stil: "width:100%;max-width:22em;text-align:left" },
+      l.zeilen.map((e, n) => el("div", { klasse: "zeile" }, el("span", { klasse: "rang", text: String(n + 1) }), el("b", { text: e.n }), el("span", { klasse: "wert", text: H.zahlDe(e.w) }))))
+      : el("p", { text: "Noch frei. Ab 3 richtigen in Folge stehst du hier." })];
+  function standbyFolie(d){
+    if(d.opts) return el("div", { klasse: "teaser-box" },
+      el("p", { klasse: "untertitel", text: "Weißt du es?" }),
+      el("div", { klasse: "frage", text: d.f }),
+      el("div", { klasse: "opts" }, d.opts.map((t, n) => el("div", { klasse: "opt" }, el("span", { klasse: "bu", text: "ABCD"[n] }), el("span", { klasse: "tx", text: t }), el("span", { klasse: "mk" })))),
+      el("p", { klasse: "puls", text: nurZeigen() ? "Am Bediengerät antworten" : "Tippen zum Antworten" }));
+    if(d.liste) return listeKurz(d.liste);
+    if(d.heute) return d.heute.n
+      ? [el("p", { klasse: "untertitel", text: "Heute beantwortet" }), el("div", { klasse: "kennzahl", text: H.zahlDe(d.heute.n) }),
+         el("p", { text: `Fragen, davon ${Math.round(d.heute.r / d.heute.n * 100)} % richtig` })]
+      : [el("p", { klasse: "untertitel", text: "Heute beantwortet" }), el("div", { klasse: "kennzahl", text: "0" }), el("p", { text: "Fragen. Wer macht den Anfang?" })];
+    return [el("div", { klasse: "logo mittig" }, ikon("blitz"), "Hirnblitz"), el("p", { klasse: "untertitel", text: d.kat }), el("p", { klasse: "puls", text: nurZeigen() ? "Am Bediengerät geht es los" : "Tippen zum Spielen" })];
+  }
 
   /* Bestenlisten im Standby (BL-18, BL-47): abwechselnd Einzelspiel und Teams. Listen ohne Einträge entfallen, Endlos bleibt immer. */
   function standbyListen(gefuellt){
@@ -3593,7 +3713,7 @@ QZ.ui = (() => {
   /* Teamleiste: alle Teams mit Punkten, das Team am Zug hervorgehoben. Mit Buzzer dazu Taste, Fehlstart und Fehlversuch.
      Last Team Standing zeigt statt Punkten den Stand: dabei, wackelt, sicher oder raus. */
   function teamLeiste(b){
-    const bz = b.buzz, tasten = bz && b.einstellung.eingabe === "buzzerteam" ? QZ.tasten.lesen().teams : null, letztes = modusVon(b).letztes;
+    const bz = b.buzz, tasten = bz && b.einstellung.eingabe === "buzzerteam" ? b.tasten || QZ.tasten.lesen().teams : null, letztes = modusVon(b).letztes;
     const dran = b.klau && b.klau.wer >= 0 ? b.klau.wer : b.phase === "klauen" ? -1 : b.amZug;
     return el("div", { klasse: "teamleiste" + (b.teams.length > 4 ? " zweireihig" : ""), role: "list", "aria-label": "Teams" }, b.teams.map((t, i) => {
       const weg = !!t.raus, falsch = !weg && !t.sicher && !!bz && bz.raus.includes(i), gesperrt = !!bz && !weg && !t.sicher && (bz.gesperrt.includes(String(i)));
@@ -3663,12 +3783,12 @@ QZ.ui = (() => {
       liste = el("div", { klasse: "liste", stil: "text-align:left" }, reihe.map(t => el("div", { klasse: "zeile paar " + STAND[stufe(t)] }, el("b", { text: t.name }),
         el("span", { klasse: "wert", text: ["✓ dabei", "✗ scheidet aus", `raus in Runde ${t.raus}`][stufe(t)] }))));
     }
-    return [el("header", { klasse: "top" }, knopf("ico", ikon("menu"), () => verlassenFragen(), { "aria-label": "Menü", "data-k": "menue" }), el("h2", { text: m.name })),
+    return [el("header", { klasse: "top" }, nurZeigen() ? null : knopf("ico", ikon("menu"), () => verlassenFragen(), { "aria-label": "Menü", "data-k": "menue" }), el("h2", { text: m.name })),
       el("div", { klasse: "ergebnis" },
         el("p", { klasse: "untertitel", text: x.art === "ausgleich" ? "Ausgleichsrunde" : rundenText({ ...b, runde: x.runde }, m) }),
         el("h2", { stil: "font-size:1.6em", role: "status", text: titel }),
         el("p", { text }), liste,
-        el("div", { klasse: "reihe" }, knopf("haupt", "Weiter: " + naechster, () => QZ.kern.befehl("weiter"), { "data-k": "weiter" })))];
+        nurZeigen() ? null : el("div", { klasse: "reihe" }, knopf("haupt", "Weiter: " + naechster, () => QZ.kern.befehl("weiter"), { "data-k": "weiter" })))];
   }
   /* Siegerehrung in Last Team Standing: Rang nach der Runde des Ausscheidens, ohne Wertung und Bestenliste. */
   function siegerehrungLetztes(e){
@@ -3682,7 +3802,7 @@ QZ.ui = (() => {
         el("span", { klasse: "wert", text: t.raus ? `Runde ${t.raus}` : e.abgebrochen ? "dabei" : "Sieg" })))),
       el("p", { klasse: "hinweis", text: e.abgebrochen ? "Bei einem Abbruch gibt es keinen Sieger." : e.katalogEnde && sieger.length > 1 ? "Der Katalog ist durchgespielt. Alle Teams, die noch im Spiel waren, teilen sich den Sieg."
         : `Entschieden in Runde ${e.runden}. Dieser Modus hat keine Bestenliste.` }),
-      el("div", { klasse: "reihe" },
+      nurZeigen() ? null : el("div", { klasse: "reihe" },
         knopf("neben", "Zum Menü", () => QZ.kern.befehl("verlassen"), { "data-k": "menue" }),
         knopf("haupt", "Nochmal", () => { QZ.waechter.eingabe(); QZ.kern.befehl("nochmal"); }, { "data-k": "nochmal" })))];
   }
@@ -3717,7 +3837,7 @@ QZ.ui = (() => {
   function buzzern(team){ QZ.audio.freischalten(); QZ.kern.befehl("buzzern", { team }); }
   /* Siegerehrung im Versus: Rang, Name, Wertung; Eintrag in die Bestenliste ab 5 Fragen je Team. */
   function siegerehrung(b, e){
-    const f = QZ.punkte.aktuelle(), sieger = e.teams.filter(t => t.rang === 1);
+    const f = faktoren(), sieger = e.teams.filter(t => t.rang === 1);
     const titel = e.abgebrochen ? "Spiel abgebrochen" : (sieger.length === 1 ? `${sieger[0].name} gewinnt!` : "Unentschieden!");
     const zeilen = e.teams.map(t => el("div", { klasse: "zeile" }, el("span", { klasse: "rang", text: String(t.rang) }),
       el("div", {}, el("b", { text: t.name }), el("small", { text: `${t.richtig} von ${t.gestellt} ${b.buzz ? (t.gestellt === 1 ? "Antwort " : "Antworten ") : ""}richtig · ${H.zahlDe(t.punkte)} Punkte` + (t.klau ? `, davon geklaut: ${t.klau > 0 ? "+" : ""}${H.zahlDe(t.klau)}` : "") +
@@ -3728,10 +3848,12 @@ QZ.ui = (() => {
       el("h2", { stil: "font-size:1.6em", text: titel }),
       el("div", { klasse: "liste", stil: "text-align:left" }, zeilen),
       el("p", { klasse: "hinweis", text: (b.buzz ? "Wertung: Punkte geteilt durch alle gestellten Fragen × 10" : "Wertung: Durchschnittspunkte je Frage × 10") + (e.abgebrochen ? ` · Abbruch × ${H.zahlDe(f.abbruch, 2)}` : "") }),
-      el("div", { klasse: "reihe" },
+      nurZeigen() ? null : el("div", { klasse: "reihe" },
         knopf("neben", "Zum Menü", () => QZ.kern.befehl("verlassen"), { "data-k": "menue" }),
         knopf("haupt", "Nochmal", () => { QZ.waechter.eingabe(); QZ.kern.befehl("nochmal"); }, { "data-k": "nochmal" })))];
   }
+  /* Die Anzeige rechnet mit den Punkteregeln, die das Bedienfenster mitschickt. */
+  const faktoren = () => (nurZeigen() && zustand.modell && zustand.modell.faktoren) || QZ.punkte.aktuelle();
   const modusVon = b => QZ.modi.hole(b && b.modus) || QZ.modi.hole("endlos");
   function urteilText(b, richtig){
     if(b.zeitAbgelaufen) return "⏱ Zeit abgelaufen" + (b.modus === "survival" ? " · −1 Leben" : (b.letztePunkte !== null ? ` · ${H.zahlDe(b.letztePunkte)}` : ""));
@@ -3752,11 +3874,12 @@ QZ.ui = (() => {
     return z.stufe ? ` · ${sek} s` : `noch ${sek} s für diese Frage`;
   }
   /* Läuft alle 250 ms: Restzeit und Balken direkt im Bild nachführen, ohne neu zu zeichnen. */
-  function uhrenZeichnen(){
+  function uhrenZeichnen(zeiten = null){
     if(zustand.scr !== "spiel") return;
+    if(zustand.rolle === "bedienung") QZ.zweitfenster.senden({ art: "uhr", zeiten: QZ.kern.zeiten() });
     const t = app.querySelector("#uhr-text"), b = app.querySelector("#zeitbalken");
     if(!t && !b) return;
-    const z = QZ.kern.zeiten();
+    const z = zeiten || QZ.kern.zeiten();
     const l = app.querySelector("#limit"); if(l) l.textContent = limitText(z);
     if(!z.gesamtMs && (z.stufe === "lesen" || !z.frageMs)) return;
     if(t) t.textContent = uhrText(z);
@@ -4373,13 +4496,122 @@ QZ.ui = (() => {
       t.fuss ? el("div", { klasse: "dialog-fuss" }, t.fuss) : null);
   }
 
+  /* ---------- Zweite Anzeige (BL-21) ---------- */
+  const zweitAn = () => QZ.einstellungen.wert("zweitanzeige") === true && QZ.zweitfenster.moeglich();
+  const zweitText = () => QZ.zweitfenster.offen() ? "Zweite Anzeige schließen" : "Zweite Anzeige öffnen";
+  function zweitUmschalten(){
+    if(QZ.zweitfenster.offen()) return QZ.zweitfenster.schliessen();
+    if(!QZ.zweitfenster.oeffnen()) zeigeHinweis("Der Browser hat das Fenster blockiert. Bitte Pop-ups für Hirnblitz erlauben.", null, 7000);
+  }
+  const OFFENE_PHASEN = ["frage", "buzzern", "teamwahl", "klauen", "klauwahl"];
+  /* Was die Anzeige gerade zeigen soll. null: letztes Bild stehen lassen (Einstellungen, Bestenliste, Statistik, Info). */
+  function anzeigeModell(){
+    const b = zustand.bild, kat = QZ.katalog.aktiv();
+    switch(zustand.scr){
+      case "einst": case "beste": case "stat": case "info": return null;
+      case "vorbereitung": { const m = QZ.modi.hole(zustand.modusWahl); return { scr: "regel", titel: m.name, text: REGELN_ALLEIN[m.id] }; }
+      case "teams": { const m = teamModus(); return { scr: "regel", titel: m.name, text: teamRegel(m, versusStand().art) }; }
+      case "standby": return { scr: "standby", folie: standbyDaten(zustand.folie) };
+      case "name": return b && b.nameOffen ? { scr: "name", wert: b.nameOffen.wert, platz: b.nameOffen.platz } : null;
+      case "ergebnis": return b && b.ergebnis ? { scr: "ergebnis", bild: QZ.sicht.filtern(b), faktoren: QZ.punkte.aktuelle() } : null;
+      /* Ein Dialog hält die Uhr an. Die Frage wird dann auch hier verdeckt, sonst gäbe es Bedenkzeit geschenkt (F-07). */
+      case "spiel": return !b ? null : zustand.modal && OFFENE_PHASEN.includes(b.phase) ? { scr: "pause" }
+        : { scr: "spiel", animieren: !!zustand.animieren, bild: QZ.sicht.filtern(b, b.buzz && b.einstellung.eingabe === "buzzerteam" ? QZ.tasten.lesen().teams : null) };
+      default: return anzeigeRuhe(kat);
+    }
+  }
+  function anzeigeRuhe(kat){
+    return { scr: "ruhe", kat: kat.name, listen: Array.from(new Set(standbyListen(id => QZ.bestenliste.liste(id, kat.id).length > 0))).map(id => bestenlisteKurz(id, kat)).filter(l => l.zeilen.length) };
+  }
+  function anzeigeSenden(immer = false){
+    if(!QZ.zweitfenster.offen()) return;
+    const neu = anzeigeModell();
+    if(neu) zustand.modell = neu;
+    else if(!zustand.modell) zustand.modell = anzeigeRuhe(QZ.katalog.aktiv());
+    else if(!immer) return;
+    QZ.zweitfenster.senden({ art: "bild", modell: zustand.modell });
+  }
+  function anzeigeWechsel(offen){
+    zustand.modell = null;
+    if(!offen) zeigeHinweis("Zweite Anzeige geschlossen");
+    zeichne();
+  }
+  /* Tastendruck aus dem Anzeigefenster: gilt nur für Spiel und Standby, wie eine Taste hier. */
+  function fremdeTaste({ code, key }){
+    if(zustand.modal || !["spiel", "standby"].includes(zustand.scr)) return;
+    const T = QZ.tasten.lesen();
+    if(!/^([a-d0-6]| |Enter)$/i.test(key) && ![T.alle, ...T.teams].some(t => t.code === code)) return;
+    QZ.waechter.eingabe();
+    taste({ code, key, repeat: false, ctrlKey: false, metaKey: false, altKey: false, target: document.body, preventDefault(){} });
+  }
+  function anzeigeHinweis(b){
+    const bz = b.buzz;
+    if(b.phase === "klauen") return "Klauen dürfen: " + aufzaehlung(b.teams.filter((t, i) => i !== b.klau.von).map(t => t.name));
+    if(b.phase === "klauwahl") return `${b.teams[b.klau.wer].name} wählt eine der übrigen Antworten`;
+    if(b.phase === "buzzern") return bz.stufe === "lesen" ? "Frage lesen, Buzzer gleich frei" : b.einstellung.eingabe === "buzzerteam" ? "Jedes Team buzzert mit seiner Taste" : "Buzzer frei";
+    return "";
+  }
+  /* Bildschirme des Anzeigefensters, ohne Knöpfe und ohne eigene Spielregeln. */
+  const ANZEIGEN = {
+    ruhe(m){
+      const n = zustand.folie % (m.listen.length + 1);
+      return el("div", { klasse: "standby" }, el("div", { klasse: "folie" }, n ? listeKurz(m.listen[n - 1])
+        : [el("div", { klasse: "logo mittig" }, ikon("blitz"), "Hirnblitz"), el("p", { klasse: "untertitel", text: m.kat }), el("p", { klasse: "puls", text: "Gleich geht es los" })]));
+    },
+    regel: m => el("div", { klasse: "standby" }, el("div", { klasse: "folie" }, el("h2", { stil: "font-size:2em", text: m.titel }), el("p", { stil: "max-width:28em;font-size:1.15em", text: m.text }))),
+    pause: () => el("div", { klasse: "standby" }, el("div", { klasse: "folie" }, el("h2", { stil: "font-size:2em", text: "Pause" }), el("p", { klasse: "untertitel", text: "Gleich geht es weiter" }))),
+    standby: m => el("div", { klasse: "standby" }, el("div", { klasse: "folie" }, standbyFolie(m.folie))),
+    name: m => el("div", { klasse: "ergebnis" }, el("h2", { stil: "font-size:1.6em", text: "Serie beendet" }), el("div", { klasse: "zahl", text: String(m.wert) }),
+      el("p", {}, "richtige Antworten in Folge. Das ist ", el("b", { text: `Platz ${m.platz}` }), " in der Bestenliste.")),
+    spiel: () => SCHIRME.spiel(),
+    ergebnis: () => SCHIRME.ergebnis()
+  };
+  function anzeigeZeichnen(){
+    const m = zustand.modell || { scr: "ruhe", kat: "", listen: [] };
+    zustand.scr = m.scr; zustand.bild = m.bild || null; zustand.animieren = !!m.animieren;
+    app.className = "app beamer anzeige" + (m.scr === "spiel" && m.bild.phase === "automatik" ? " auto-an" : "") + (document.fullscreenElement ? " ganz" : "");
+    app.replaceChildren(...[ANZEIGEN[m.scr](m), zustand.still ? el("div", { klasse: "toast", role: "status" }, ikon("info"), el("span", { text: "Keine Verbindung zum Quiz. Bitte die zweite Anzeige dort neu öffnen." }))
+      : !document.fullscreenElement && ["ruhe", "regel"].includes(m.scr) ? el("p", { klasse: "version", text: "Fenster auf den TV oder Beamer ziehen, dann hineinklicken: Vollbild" }) : null].flat(Infinity).filter(Boolean));
+    einpassen();
+  }
+  /* Am TV kann niemand rollen: Was nicht passt, wird schrittweise kleiner, bis alles zu sehen ist. */
+  function einpassen(was = ".frage,.erl,.opt,.folie,.ergebnis"){
+    for(const e of app.querySelectorAll(was)){
+      const voll = parseFloat(getComputedStyle(e).fontSize);
+      for(let f = 0.94; f >= 0.5 && (e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1); f -= 0.06) e.style.fontSize = voll * f + "px";
+    }
+  }
+  function anzeigeStarten(){
+    let zuletzt = "";
+    zustand.rolle = "anzeige"; document.title = "Hirnblitz Anzeige";
+    const ok = QZ.zweitfenster.anzeigeStarten(n => {
+      if(n.art === "uhr" && zustand.scr === "spiel" && n.zeiten) return uhrenZeichnen(n.zeiten);
+      if(n.art === "blitz") return blitzEffekt(Number(n.wert) || 0);
+      if(n.art !== "bild" || !n.modell || !Object.prototype.hasOwnProperty.call(ANZEIGEN, n.modell.scr)) return;
+      /* Gleiches Bild nicht neu aufbauen, sonst flackert es. */
+      const neu = JSON.stringify(n.modell);
+      if(neu === zuletzt) return;
+      zuletzt = neu; zustand.modell = n.modell; anzeigeZeichnen();
+    }, still => { if(still !== !!zustand.still){ zustand.still = still; anzeigeZeichnen(); } });
+    if(!ok) return false;
+    document.addEventListener("click", () => { if(!document.fullscreenElement) vollbild(); });
+    document.addEventListener("fullscreenchange", anzeigeZeichnen);
+    window.addEventListener("resize", anzeigeZeichnen);
+    setInterval(() => { zustand.folie++; if(zustand.scr === "ruhe" && zustand.modell && zustand.modell.listen.length) anzeigeZeichnen(); }, 10000);
+    QZ.waechter.wachHalten();
+    anzeigeZeichnen();
+    return true;
+  }
+
   /* ---------- Zeichnen ---------- */
   function zeichne(){
     if(!gestartet) return;
+    zustand.rolle = QZ.zweitfenster.offen() ? "bedienung" : "allein";
+    anzeigeSenden();
     zustand.ansicht = berechneAnsicht();
     const fokus = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : null;
     const auto = zustand.scr === "spiel" && zustand.bild && zustand.bild.phase === "automatik";
-    app.className = "app " + zustand.ansicht + (auto ? " auto-an" : "");
+    app.className = "app " + zustand.ansicht + (zustand.rolle === "bedienung" ? " bedienung" : "") + (auto ? " auto-an" : "");
     const teile = [SCHIRME[zustand.scr]()];
     if(zustand.nochDa !== null && zustand.scr === "spiel") teile.push(nochDaElement());
     if(zustand.modal){
@@ -4398,6 +4630,8 @@ QZ.ui = (() => {
     /* Chrome lässt nach einem Bildschirmwechsel direkt beim Rollen sonst Reste der alten Seite stehen: einmal ganz neu malen. */
     if(gezeichnet !== zustand.scr) requestAnimationFrame(() => requestAnimationFrame(() => { app.style.backgroundColor = app.style.backgroundColor ? "" : "#142153"; }));
     gezeichnet = zustand.scr;
+    /* Siegerehrung mit vielen Teams am Beamer: alle Ränge ohne Rollen zeigen. */
+    if(zustand.ansicht === "beamer" && zustand.bild && zustand.bild.teams.length > 1 && ["spiel", "ergebnis"].includes(zustand.scr)) einpassen(".ergebnis");
     if(stelle){ const neu = app.querySelector(".rumpf"); if(neu) neu.scrollTop = stelle; }
     if(zustand.sprung && zustand.scr === "einst"){
       const rumpf = app.querySelector(".rumpf"), ziel = app.querySelector("#" + zustand.sprung);
@@ -4418,7 +4652,8 @@ QZ.ui = (() => {
   /* Blitz bei 5, 10 und jeder vollen Zehn: eigene Ebene über der App, damit ein Neuzeichnen ihn nicht neu startet. */
   function blitzEffekt(wert){
     const ebene = document.getElementById("ebene");
-    ebene.className = "ebene " + berechneAnsicht();
+    if(zustand.rolle === "bedienung") QZ.zweitfenster.senden({ art: "blitz", wert });
+    ebene.className = "ebene " + (nurZeigen() ? "beamer" : berechneAnsicht());
     const fx = el("div", { klasse: "blitzfx" }, ikon("blitz"), el("b", { text: `${wert} in Folge!` }));
     ebene.replaceChildren(fx);
     setTimeout(() => fx.remove(), 950);
@@ -4588,6 +4823,7 @@ QZ.ui = (() => {
     let breite = window.innerWidth;
     window.addEventListener("resize", () => { if((window.innerWidth >= 900) !== (breite >= 900)){ breite = window.innerWidth; zeichne(); } breite = window.innerWidth; });
     QZ.kanal.abonnieren(empfange);
+    QZ.zweitfenster.starten({ wechsel: anzeigeWechsel, bereit: () => anzeigeSenden(true), taste: fremdeTaste });
     /* Entsperrte Einstellungen schließen sich nach 2 Minuten ohne Eingabe (SI-09). */
     for(const art of ["pointerdown", "keydown", "wheel", "touchstart", "input"]) document.addEventListener(art, () => { letzteEingabe = performance.now(); }, { capture: true, passive: true });
     setInterval(einstSperren, 1000);
@@ -4599,7 +4835,7 @@ QZ.ui = (() => {
     if(zustand.scr === "einst"){ geh("menu"); zeigeHinweis("Einstellungen nach 2 Minuten ohne Eingabe gesperrt"); }
     else if(zustand.modal && zustand.modal.art === "katwahl"){ schliesseDialog(); zeigeHinweis("Katalogauswahl nach 2 Minuten ohne Eingabe geschlossen"); }
   }
-  return { zurueck, tiefe, zustand, starten, einstSperren, zeichne, zeigeHinweis, oeffneDialog, schliesseDialog, nochDa, naechsteFolie, neueVersion, markdownZuElementen,
+  return { zurueck, tiefe, zustand, starten, anzeigeStarten, einstSperren, zeichne, zeigeHinweis, oeffneDialog, schliesseDialog, nochDa, naechsteFolie, neueVersion, markdownZuElementen,
     uhrenZeichnen, zumStandby, bereitgestellteSuchen, katalogAngebot };
 })();
 
@@ -4652,6 +4888,7 @@ QZ.anleitung = {
 
 - In Endlos übernimmt nach einer Pause der Automatikbetrieb. Die Zeit stellst du unter Einstellungen → Automatik und Standby ein. In den anderen Modi fragt Hirnblitz nach 2 Minuten „Noch da?“ und beendet sonst das Spiel.
 - Tippe im Menü oben rechts auf den Katalognamen, um den Katalog zu wechseln. Unter Einstellungen → Fragenkatalog suchst du mit „Bereitgestellte Kataloge → Suchen“ nach neuen Katalogen für alle. Dort importierst du auch eigene Excel- oder CSV-Dateien und lädst die Katalogvorlage herunter.
+- Am Rechner zeigt eine zweite Anzeige das Spiel auf TV oder Beamer. Schalte sie unter Einstellungen → Anzeige und Ton ein, drücke „Zweite Anzeige öffnen“, zieh das neue Fenster auf den TV und klicke einmal hinein. Der TV muss als erweiterter Bildschirm eingestellt sein, nicht gespiegelt.
 - In der Online-Fassung legst du Hirnblitz mit „App installieren“ (Startbildschirm oder Info) wie eine App auf dein Gerät.
 - Eine PIN unter Einstellungen → Schutz und Daten sperrt die Einstellungen.
 ` + (this.fertig ? "\nDie ausführliche Anleitung mit Katalogformat kannst du unten herunterladen.\n" : "");
@@ -4733,6 +4970,10 @@ QZ.aenderungslog = {
   get datei(){ return `Hirnblitz_Aenderungslog_v${QZ.VERSION}.md`; },
   fertig: false,
   eintraege: [
+    { version: "0.12", monat: "Dezember 2026",
+      neu: ["Zweite Anzeige für TV oder Beamer am selben Rechner zuschaltbar."],
+      verbessert: [],
+      behoben: [] },
     { version: "0.11", monat: "Dezember 2026",
       neu: ["Neue Teammodi Versus Countdown, Versus Time Attack und Last Team Standing, alle auch mit Buzzer.", "Klauen zuschaltbar: Ein anderes Team darf eine falsch beantwortete Frage übernehmen."],
       verbessert: [],
@@ -5374,6 +5615,18 @@ QZ.selbsttest = (() => {
     }
     gleich("Vorlage: Spalten A bis J", QZ.vorlage.KOPF.length, 10);
 
+    // Zweite Anzeige (BL-21): Vor der Auflösung verlässt keine Lösung das Bedienfenster
+    const geheim = { f: "Frage?", r: "RICHTIG", w: ["W1", "W2"], h: "HUMOR", e: "ERKLAERUNG", id: "x" };
+    const bildVon = phase => ({ phase, modus: "versus", frage: geheim, optionen: [{ t: "RICHTIG", ok: true }, { t: "W1", ok: false }], wahl: -1, weg: [], team: { name: "A" }, teams: [{ name: "A" }],
+      teaser: { frage: geheim, optionen: [{ t: "RICHTIG", ok: true }] }, nameOffen: { platz: 3 }, naechstes: { art: "frage" }, ereignisse: [{ art: "richtig" }], neuesFeld: "ERKLAERUNG" });
+    for(const phase of ["frage", "buzzern", "teamwahl", "klauen", "klauwahl", "automatik", "zwischen", "ende", "name"]){
+      const g = JSON.stringify(QZ.sicht.filtern(bildVon(phase)));
+      pruefe(`Zweite Anzeige: keine Lösung in Phase ${phase}`, !/"ok"|ERKLAERUNG|HUMOR|"r":/.test(g), g);
+    }
+    const geloest = QZ.sicht.filtern(bildVon("aufloesung"));
+    gleich("Zweite Anzeige: Auflösung mit Lösung und Erläuterung", [geloest.optionen.map(o => o.ok), geloest.frage], [[true, false], { f: "Frage?", e: "ERKLAERUNG" }]);
+    gleich("Zweite Anzeige: Standard aus", QZ.einstellungen.wert("zweitanzeige"), false);
+
     // Anleitung, Änderungslog, Darstellung
     const md = QZ.ui.markdownZuElementen("# T\n\nText **fett**\n\n- a\n- b\n\n| x | y |\n|---|---|\n| 1 | 2 |");
     gleich("Markdown: Elemente", md.map(e => e.tagName), ["H1", "P", "UL", "TABLE"]);
@@ -5417,6 +5670,9 @@ QZ.selbsttest = (() => {
   }
   QZ.katalog.setzeStandard(STANDARDKATALOG);
   if(location.hash === "#selbsttest"){ QZ.nutzung.sperren(); QZ.selbsttest.ausfuehren(); window.QZ_GESTARTET = true; return; }
+
+  /* Zweites Fenster (BL-21): nur zeigen, kein eigenes Spiel, keine Zählung. Ohne Quiz dahinter startet Hirnblitz normal. */
+  if(QZ.zweitfenster.istAnzeige() && QZ.ui.anzeigeStarten()){ QZ.nutzung.sperren(); window.QZ_GESTARTET = true; return; }
 
   let speicherGewarnt = false;
   const speicherWarnung = () => { if(speicherGewarnt) return; speicherGewarnt = true; QZ.ui.zeigeHinweis("Ergebnisse werden auf diesem Gerät nicht gespeichert.", null, 6000); };
