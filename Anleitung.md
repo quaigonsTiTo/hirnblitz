@@ -1,10 +1,10 @@
 # Anleitung Hirnblitz
 
-Stand: Version 0.13, Dezember 2026
+Stand: Version 0.14, Dezember 2026
 
 ## Was ist Hirnblitz
 
-Hirnblitz ist ein Quiz, das im Browser läuft. Zu jeder Frage gibt es vier Antworten, genau eine davon stimmt. Du spielst allein, zu mehreren an einem Gerät oder mit bis zu 40 eigenen Geräten. Auf dem Handy passt sich die Anzeige dem Hochformat an, am Laptop mit Beamer dem Querformat.
+Hirnblitz ist ein Quiz, das im Browser läuft. Zu jeder Frage gibt es vier Antworten, genau eine davon stimmt. Du spielst allein, zu mehreren an einem Gerät oder mit bis zu 40 eigenen Geräten. Auf dem Handy passt sich die Anzeige dem Hoch- und Querformat an, am Laptop mit Beamer der großen Fläche.
 
 Es gibt zwei Fassungen:
 
@@ -48,7 +48,7 @@ Das Menüsymbol oben links beendet das Spiel. Geht dabei etwas verloren, fragt H
 | --- | --- | --- |
 | Endlos | Alle Fragen in zufälliger Reihenfolge, ohne Ende | die längste Serie, ab 3 richtigen in Folge |
 | Countdown | Wie Endlos, mit 10 bis 60 Sekunden je Frage. Zeitablauf zählt als falsch | die längste Serie, ab 3 richtigen in Folge |
-| Time Attack | So viele Punkte wie möglich in 2, 3, 5, 10 oder 15 Minuten | die Wertung, ab mehr als 0 |
+| Time Attack | So viele Punkte wie möglich in 2, 3, 5, 10 oder 15 Minuten | die Wertung (Punkte je Minute), ab mehr als 0 |
 | Survival | Drei Leben, jeder Fehler kostet eins. Auf Wunsch mit Zeitlimit je Frage | die Punkte, ab mehr als 0 |
 
 Bis auf Endlos stellst du Zeit und Joker direkt vor dem Start ein. In Time Attack steht die Uhr, solange die Auflösung zu sehen ist.
@@ -77,7 +77,7 @@ Ihr könnt einzeln oder als Team antreten. Wählt zuerst den Modus und dann die 
 | Ein Buzzer für alle | 2 bis 6 | ein Gerät, auch ein gemeinsames Handy |
 | Mit eigenen Geräten spielen | 2 bis 40 | Online-Fassung, Internet und je ein Gerät |
 
-An einem Gerät braucht Last One Standing mindestens 3, mit eigenen Geräten genügen 2.
+An einem Gerät braucht Last One Standing mindestens 3, mit eigenen Geräten genügen 2. In der Online-Fassung ist „Mit eigenen Geräten spielen“ voreingestellt. Danach merkt sich Hirnblitz eure letzte Wahl.
 
 An einem Gerät tragt ihr vor dem Start eure Namen oder Teamnamen ein. Leere Felder werden zu „Gast 1“, „Gast 2“ und so weiter. In Versus und Versus Countdown wählt ihr außerdem 5, 10, 15 oder 20 Fragen, eine eigene Anzahl oder endlos. Beim Abwechseln gilt die Zahl pro Person oder Team, sonst für das ganze Spiel. Ein endloses Spiel beendet ihr über das Menü, das zählt nicht als Abbruch.
 
@@ -111,14 +111,23 @@ Bis zu 40 Geräte passen in einen Raum. Alle bekommen dieselbe Frage und antwort
 ### Raum öffnen und leiten
 
 1. Wähle unter **Gegeneinander** einen Modus und als Eingabe **Mit eigenen Geräten spielen**.
-2. Tippe auf **Raum öffnen**. Dein Gerät übernimmt damit die Spielleitung.
-3. Lade die anderen mit QR-Code, Raumcode oder **Link teilen** ein.
-4. Lege fest, ob du selbst mitspielst. In der Beamer-Ansicht ist das zunächst aus, am Handy an.
-5. Tippe auf **Spiel starten**, sobald mindestens zwei mitspielen und alle da sind. Danach kommt niemand Neues mehr dazu.
+2. Tippe auf das Feld **Katalog**, wenn ihr mit einem anderen Katalog spielen wollt. Die Wahl gilt nur für diesen Raum, der aktive Katalog im Menü bleibt.
+3. Tippe auf **Raum öffnen**. Dein Gerät übernimmt damit die Spielleitung.
+4. Lade die anderen mit QR-Code, Raumcode oder **Link teilen** ein.
+5. Lege fest, ob du selbst mitspielst. In der Beamer-Ansicht ist das zunächst aus, am Handy an.
+6. Tippe auf **Spiel starten**, sobald mindestens zwei mitspielen und alle da sind. Danach kommt niemand Neues mehr dazu.
 
-Nur die Spielleitung bestimmt Modus, Katalog, Fragenzahl, Zeit und Joker. Sie schaltet auch zur nächsten Frage weiter. Vor dem Start kann sie den Modus noch ändern und Mitspielende entfernen, indem sie deren Namen antippt. Mit **Auflösen** beendet sie eine Frage, ohne auf alle zu warten.
+Nur die Spielleitung bestimmt Modus, Katalog, Fragenzahl, Zeit und Joker. Sie schaltet auch zur nächsten Frage weiter. Vor dem Start kann sie über „Modus ändern“ Modus und Katalog noch wechseln. Der Name des Katalogs steht im Warteraum. Tippt sie einen Namen an, kann sie die Person entfernen.
+
+Mit **Auflösen** beendet sie eine Frage, ohne auf alle zu warten. Nach der Auflösung ist **Weiter** kurz gesperrt. Spielt die Spielleitung selbst mit, sind es 5 Sekunden, damit alle in Ruhe lesen können. Sonst ist es 1 Sekunde, das verhindert versehentliches Weitertippen.
+
+Spielst du als Spielleitung mit, siehst du in den Versus-Modi auch deinen Platz und deine Punkte: am Rechner oben, am Handy nach jeder Auflösung. In der zweiten Anzeige steht diese Zeile nicht. Hältst du das Handy quer, siehst du bei bis zu 8 Mitspielenden außerdem, wer schon geantwortet hat.
+
+Gibt es zur Frage eine Erläuterung, öffnet sie am Handy das Fragezeichen neben dem Ergebnis.
 
 Auf Wunsch erscheint zwischendurch ein **Zwischenstand** mit der Rangliste. Du schaltest ihn vor dem Öffnen des Raums ein und legst fest, nach jeder wievielten Frage er kommt. In Last One Standing seht ihr stattdessen nach jeder Runde, wer noch dabei ist.
+
+Am Ende seht ihr in den Versus-Modi die **erreichten Punkte** und die **Wertung für die Bestenliste** nebeneinander. Nach weniger als 5 Fragen gibt es nur die Punkte. Wie die Wertung entsteht, steht unter „Punkte und Wertung“.
 
 Nach der Siegerehrung startet **Neues Spiel** die nächste Runde im selben Raum. Wer noch da ist, spielt automatisch wieder mit.
 
@@ -159,7 +168,17 @@ Diese Regeln gelten in Time Attack, Survival und den Versus-Modi. Die Zahlen sin
 
 Der Tempobonus bleibt eine Weile voll, damit du die Frage lesen kannst: 2 Sekunden plus 1 Sekunde je 25 Zeichen von Frage und Antworten. Danach sinkt er innerhalb von 15 Sekunden auf 0. Bei 150 Zeichen gibt es also 8 Sekunden lang den vollen Bonus und nach 23 Sekunden keinen mehr. Mit Buzzer zählt die Zeit bis zum Drücken.
 
-**Wertung in Versus:** Punkte geteilt durch Fragen, mal 10. Wer mit 8 Fragen 760 Punkte holt, bekommt 950. Beim Abwechseln zählen nur die eigenen Fragen, mit Buzzer und eigenen Geräten alle gestellten. So bleiben kurze und lange Spiele vergleichbar.
+Für die Bestenliste rechnet Hirnblitz die Punkte in Time Attack und allen Versus-Modi in eine **Wertung** um. So bleiben kurze und lange Spiele vergleichbar. Am Ende siehst du beides: die erreichten Punkte und die Wertung.
+
+| Modus | Das zählt für die Bestenliste |
+| --- | --- |
+| Versus, Versus Countdown, Versus Time Attack | Wertung: Punkte je Frage, mal 10. Ab 5 Fragen, an einem Gerät wie mit eigenen Geräten |
+| Time Attack | Wertung: Punkte je Minute, mit Bonus für lange Spiele |
+| Survival | Punkte ohne Umrechnung |
+| Endlos, Countdown | Längste Serie, Punkte gibt es hier nicht |
+| Last One Standing | Keine Bestenliste |
+
+**Wertung in Versus:** Punkte geteilt durch Fragen, mal 10. Wer mit 8 Fragen 760 Punkte holt, bekommt 950. Beim Abwechseln zählen nur die eigenen Fragen, mit Buzzer und eigenen Geräten alle gestellten.
 
 **Wertung in Time Attack:** Punkte geteilt durch Minuten, dazu 2 % je Minute über 3. Mit 1.500 Punkten in 5 Minuten kommst du auf 312. Bei 2 Minuten Spielzeit sind es 2 % weniger.
 
@@ -192,7 +211,7 @@ Die **Bestenliste** zeigt die 10 besten Einträge. Oben wählst du erst „Allei
 
 Allein fragt Hirnblitz bei einem Platz unter den besten 10 nach deinem Namen. Ohne Eingabe oder nach 60 Sekunden steht dort „Gast“ mit laufender Nummer. In den Versus-Modi trägt Hirnblitz alle automatisch unter ihrem Namen ein, sobald sie auf 5 Fragen kommen. Last One Standing hat keine Bestenliste.
 
-Hast du mit eigenen Geräten einen Katalog gespielt, der nur bei der Spielleitung liegt, steht er danach unter „Eigene Geräte“ ebenfalls zur Wahl. Auf deinem Gerät steht nur dein Ergebnis, auf dem Gerät der Spielleitung stehen alle.
+Hast du mit eigenen Geräten einen Katalog gespielt, der nur bei der Spielleitung liegt, steht er danach unter „Eigene Geräte“ ebenfalls zur Wahl. Dein Gerät merkt sich bis zu 20 solcher Kataloge. Spiele mit weiteren zählen dort weder in der Statistik noch in der Bestenliste. Auf deinem Gerät steht nur dein Ergebnis, auf dem Gerät der Spielleitung stehen alle.
 
 Die **Statistik** zeigt beantwortete Fragen, Anteil richtiger Antworten, durchschnittliche Antwortzeit, längste Serie und die Fragen je Tag der letzten 30 Tage. Ausgewählt wird wie in der Bestenliste. Bei Spielen an einem Gerät zählen die Antworten aller, bei Spielen mit eigenen Geräten nur deine.
 
@@ -238,11 +257,11 @@ Beim Spiel mit eigenen Geräten hängt die Anzeige von deiner Rolle ab. Leitest 
 | Anzeige und Ton | Ansicht (Automatisch, Handy oder Beamer), Lautstärke, zweite Anzeige |
 | Schutz und Daten | PIN, Sicherung, Zurücksetzen |
 
-„Automatisch“ wählt ab 900 Pixel Breite die Beamer-Ansicht. Änderst du eine Punkteregel, setzt Hirnblitz nach einer Rückfrage die Bestenlisten von Time Attack, Survival und allen Versus-Modi zurück. Sonst wären alte und neue Ergebnisse nicht vergleichbar.
+„Automatisch“ wählt ab 900 Pixel Breite die Beamer-Ansicht, am Handy auch quer die Handy-Ansicht. Änderst du eine Punkteregel, setzt Hirnblitz nach einer Rückfrage die Bestenlisten von Time Attack, Survival und allen Versus-Modi zurück. Sonst wären alte und neue Ergebnisse nicht vergleichbar.
 
 ### PIN
 
-Eine PIN aus 4 bis 8 Ziffern sperrt die Einstellungen, den Katalogwechsel und das Übernehmen neuer Kataloge. Nach 5 falschen Eingaben ist die Eingabe 30 Sekunden gesperrt, danach jeweils doppelt so lang, höchstens 15 Minuten. Geöffnete Einstellungen sperren sich nach 2 Minuten ohne Eingabe wieder. Den Joker vor dem Start kann jeder auch ohne PIN umschalten.
+Eine PIN aus 4 bis 8 Ziffern sperrt die Einstellungen, den Katalogwechsel (auch für einen Raum) und das Übernehmen neuer Kataloge. Nach 5 falschen Eingaben ist die Eingabe 30 Sekunden gesperrt, danach jeweils doppelt so lang, höchstens 15 Minuten. Geöffnete Einstellungen sperren sich nach 2 Minuten ohne Eingabe wieder. Den Joker vor dem Start kann jeder auch ohne PIN umschalten.
 
 Vergisst du die PIN, hilft nur das Löschen der Browserdaten. Dabei gehen auch deine Ergebnisse, Einstellungen und Kataloge verloren.
 

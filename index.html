@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WmWuw93EQVnPDdA01dRZ6TRm2D82psRhvnJ4rIi7HZk=' 'sha256-3xt03wJe8Ve9/1sqVSfTPlkzoTiOza5XrQnMlaSdtfM='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hirnblitz.goatcounter.com/count; manifest-src 'self'; worker-src 'self'; connect-src 'self' wss://vermittler.quaigonstito.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dMiQW5qpjcu719euEwQFRI6+gPxXpCWxQJBxaAHAekI=' 'sha256-3xt03wJe8Ve9/1sqVSfTPlkzoTiOza5XrQnMlaSdtfM='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hirnblitz.goatcounter.com/count; manifest-src 'self'; worker-src 'self'; connect-src 'self' wss://vermittler.quaigonstito.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="author" content="Junghans, Marek">
 <meta name="description" content="Hirnblitz: Quiz für Handy und Beamer">
 <meta name="theme-color" content="#142152">
@@ -515,8 +515,44 @@ button.rz-name:hover{background:var(--flaeche-hover)}
 .rz-platzzahl{font-size:5.6em;font-weight:800;color:var(--blitz);line-height:1.05}
 .rz-ich{flex:1;display:flex;justify-content:space-between;gap:.6em;background:var(--flaeche);border-radius:.8em;padding:.75em 1em}
 .rz-spiel .fuss .haupt,.rz-spiel .fuss .neben{flex:none;white-space:nowrap;padding-left:1em;padding-right:1em}
-.app.handy .fuss.rz-doppelt .rz-ich{flex-direction:column;gap:0;padding:.3em .8em;font-size:.88em}
+.app.handy .rz-spiel .fuss{min-height:3.3em}
+.app.handy .fuss.rz-doppelt .rz-ich{flex-direction:column;gap:0;justify-content:center;padding:.1em .8em;font-size:.82em;line-height:1.18}
 .urteil.limit:has(#rz-limit:empty){visibility:hidden}
+.nur-quer{display:none}
+/* „Weiter“ kurz gesperrt: blass, füllt sich gleichmäßig. */
+.haupt.rz-warten:disabled{opacity:1;cursor:default;color:var(--tinte);background:linear-gradient(var(--blitz),var(--blitz)) no-repeat 0 0/0 100%,#b5a669;animation:rz-fuellen var(--dauer) linear var(--seit) both}
+@keyframes rz-fuellen{to{background-size:100% 100%,auto}}
+.rz-kat{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rz-handy>.rz-kat{text-align:center}
+.rz-katalog .ikon{flex:none;margin-left:auto}
+.rz-zwei{display:grid;grid-template-columns:1fr 1fr}.rz-zwei>div{padding:.6em 1em;display:flex;flex-direction:column}.rz-zwei>div+div{border-left:1px solid #dfe4f2}.rz-zwei small{color:var(--tinte-2);font-size:.85em}.rz-zwei b{font-size:1.15em}
+.rz-spaltenkopf{display:flex;justify-content:flex-end;gap:.75em;padding:.35em 1.25em .15em;font-size:.8em;color:var(--tinte-2)}.rz-spaltenkopf span{min-width:4.75em;text-align:right}.rz-liste.zwei .wert>span{min-width:3.8em;text-align:right}.rz-liste.zwei .wert{gap:.6em}
+.rz-wertung{font-size:.95em}
+.liste.zwei .wert{display:flex;gap:.6em;font-size:1em}.liste.zwei .wert>span{min-width:3.8em;text-align:right}.ergebnis .zwei .zeile:nth-child(4) .rang{background:var(--blitz)}
+@media (max-width:600px){.ergebnis .liste.zwei .wert>span{min-width:3em}.ergebnis .liste.zwei .zeile{padding:.35em .7em;gap:.4em}.ergebnis .liste.zwei .zeile b{font-size:.95em;hyphens:auto}.ergebnis .liste.zwei .wert{gap:.4em}.ergebnis .rz-spaltenkopf{padding-right:.9em;gap:.75em}.ergebnis .rz-spaltenkopf span{min-width:3.75em}}
+.ergebnis.knapp .zahl+div{margin-top:-.4em}.ergebnis.knapp .wertzeile{margin-top:.8em}@media (max-height:500px){.ergebnis.knapp .zahl+div{margin-top:-.2em}.ergebnis.knapp .wertzeile{margin-top:.45em}}.ergebnis.spalten>div{display:flex;flex-direction:column;gap:inherit}
+.wertzeile>span{display:inline-block}.wertzeile .ico{width:2.4em;height:2.4em;margin:-.8em -.3em -.8em 0;vertical-align:middle;color:var(--hell-2)}.rechenweg .zeile{display:flex;justify-content:space-between;gap:1em;padding:.5em .2em}.rechenweg .wert{white-space:nowrap}@media (max-height:500px){.rechenweg .zeile{padding:.1em .2em}}.rechenweg .wert{font-size:1em}.rechenweg .zeile:not(:last-child) .wert{font-weight:500}.rechenweg .zeile:last-child{font-weight:700}
+.ergebnis.knapp .reihe,.ergebnis.knapp>div:has(input){max-width:24em;width:100%;margin-left:auto;margin-right:auto}
+.app.beamer .ergebnis.knapp{max-width:46em;gap:.45em;padding:.8em 1.5em}.app.beamer .ergebnis.knapp .zahl{font-size:3em}
+@media (max-height:500px) and (min-aspect-ratio:1/1){.app .ergebnis.knapp{max-width:52em;margin:0 auto;width:100%;gap:.42em;padding:.4em 1.5em}.app .ergebnis.knapp .zahl{font-size:2em}.app .ergebnis.knapp h2{font-size:1.1em!important}.app .ergebnis.knapp input{padding:.35em 1em}.app .ergebnis.knapp p,.app .ergebnis.knapp label{line-height:1.3}}
+@media (min-width:640px) and (min-aspect-ratio:1/1){.app .ergebnis.spalten.spalten{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:3em;row-gap:1em;align-content:safe center;max-width:58em;width:100%;margin:0 auto;padding:1em 1.5em}.app .ergebnis.spalten.spalten>div{margin:0;gap:.6em}.app .ergebnis.spalten.spalten>div:first-child{grid-column:1/-1;gap:.3em}.app .ergebnis.spalten.spalten>div:nth-child(2){justify-content:center}.app .ergebnis.spalten.spalten>div:last-child{justify-content:center;border-left:1px solid var(--strich);padding-left:3em}.app .ergebnis.spalten.spalten .reihe,.app .ergebnis.spalten.spalten div:has(>input){max-width:none}.app .ergebnis.spalten.spalten .zahl{font-size:4.2em}}
+@media (min-width:640px) and (max-height:500px) and (min-aspect-ratio:1/1){.app .ergebnis.spalten.spalten{column-gap:1.2em;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.app .ergebnis.spalten.spalten>div:last-child{padding-left:1.2em}.app .ergebnis.spalten.spalten .reihe button{padding-left:.5em;padding-right:.5em;white-space:nowrap}.app .ergebnis.spalten.spalten .zahl{font-size:3.4em}}
+.zwei .wert>span+span{font-weight:500;font-size:.88em;color:var(--tinte-2);align-self:center}.rz-zwei>div+div b{font-weight:500;font-size:1.05em;opacity:.8}
+@media (max-width:600px) and (max-height:700px){.rz-ende-h{gap:.4em}.rz-ende-h .rz-mitte{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 .5em}.rz-ende-h .rz-mitte>p{width:100%}.rz-ende-h .rz-platzzahl{font-size:2.6em}.rz-ende-h .zeile{padding:.3em 1em}.rz-zwei>div{padding:.35em 1em}.rz-zwei small{font-size:.78em}}
+/* Handy quer: Antworten in zwei Spalten, damit alles auf den Schirm passt. */
+@media (max-height:500px) and (min-aspect-ratio:1/1){
+.app.handy .spiel{gap:.45em;padding:.95em 1em .55em}
+.app.handy .nur-quer{display:block}
+.app.handy .teamleiste{padding:.3em 1em 0;gap:.35em}
+.app.handy .teamleiste{overflow:hidden}
+.app.handy .teamchip{flex-direction:row;justify-content:center;gap:.5em;min-width:0;padding:.05em .5em}
+.app.handy .spiel .frage{font-size:1.1em;padding:1.35em 1em .75em}
+.app.handy .spiel .opts{grid-template-columns:1fr 1fr;gap:.45em .6em;align-content:stretch;grid-template-rows:repeat(2,minmax(2.9em,1fr))!important}
+.app.handy .spiel .opt{min-height:2.9em;font-size:1em;line-height:1.25;padding-top:.25em;padding-bottom:.25em}
+.app.handy .fuss.rz-doppelt .rz-ich{flex-direction:row;gap:1em;padding:.7em 1em;font-size:.95em;line-height:inherit}
+.app.handy .teamleiste ~ .spiel .buzzfuss{min-height:3.1em}
+@media (max-width:740px){.app.handy .nur-quer ~ .spiel .opt,.app.handy .teamleiste ~ .spiel .opt{font-size:.84em;line-height:1.15}
+.app.handy .teamleiste ~ .spiel{gap:.35em;padding-top:.85em}.app.handy .teamleiste ~ .spiel .frage{font-size:1em;padding:1.1em 1em .6em}.app.handy .teamleiste ~ .spiel .opts{gap:.35em .5em}}
+}
 .folie .rz-liste{text-align:left;width:min(28em,90%);margin:1em auto 0;font-size:1.15em}
 /* Lange Wörter getrennt statt mitten im Wort umbrochen. */
 .rz-spiel .opt{hyphens:auto;hyphenate-limit-chars:14 6 6}
@@ -546,7 +582,7 @@ const QZ = {};
 /* ===== VERSION =====
    Versionsnummer der herunterladbaren App (V-01 bis V-04). Vor der Freigabe 0.x, erste Freigabe 1.0.
    Sichtbar auf dem Startbildschirm und im Bildschirm Info. */
-QZ.VERSION = "0.13";
+QZ.VERSION = "0.14";
 QZ.STAND = "Dezember 2026";
 
 /* ===== HILFEN =====
@@ -606,7 +642,13 @@ QZ.hilfen = (() => {
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
   }
-  return { el, zufallInt, mischen, fnv1a, vergleichsform, tagSchluessel, datumDe, zahlDe, herunterladen };
+  /* Kurze Texte von anderen Geräten (Namen): ohne Steuerzeichen, unsichtbare Zeichen und Umkehr der Schreibrichtung, wie beim Vermittler. */
+  function einzeilig(roh, max){
+    if(typeof roh !== "string") return "";
+    const n = roh.slice(0, max * 4).normalize("NFC").replace(/[\p{C}\p{Zl}\p{Zp}]/gu, "").replace(/\s+/gu, " ").replace(/\p{M}{3,}/gu, "").trim();
+    return [...n].slice(0, max).join("").trim();
+  }
+  return { el, zufallInt, mischen, fnv1a, einzeilig, vergleichsform, tagSchluessel, datumDe, zahlDe, herunterladen };
 })();
 const { el } = QZ.hilfen;
 
@@ -1921,7 +1963,7 @@ QZ.modi = (() => {
     { ...letztes, id: "lastteamgeraete", name: "Last One Standing, eigene Geräte", geraete: true, zaehltAls: "lastteam" }
   ];
   const WAHL = { countdownS: [10, 15, 20, 30, 45, 60], timeattackMin: [2, 3, 5, 10, 15], survivalS: [0, 10, 15, 20, 30, 45, 60],
-    versusFragen: [5, 10, 15, 20, 0], versusCountdownS: [10, 15, 20, 30, 45, 60], versusTimeattackMin: [2, 3, 5, 10, 15], versusTeams: [2, 3, 4, 5, 6], versusEingabe: ["abwechseln", "buzzerteam", "buzzeralle", "geraete"] };
+    versusFragen: [5, 10, 15, 20, 0], versusCountdownS: [10, 15, 20, 30, 45, 60], versusTimeattackMin: [2, 3, 5, 10, 15], versusTeams: [2, 3, 4, 5, 6], versusEingabe: ["geraete", "abwechseln", "buzzerteam", "buzzeralle"] };
   return { liste, WAHL, hole: id => liste.find(m => m.id === id), gruppe: g => liste.filter(m => m.gruppe === g), alle: () => liste.slice() };
 })();
 
@@ -1932,10 +1974,12 @@ QZ.einstellungen = (() => {
   const STANDARD = { laut: 60, lautVorher: 60, ansicht: "auto", joker: false, direkt: false, humor: true, katalog: "standard", gastNr: 0, letzteVersion: "",
     bisAutomatikS: 60, teaserS: 15, standbyMin: 5,
     jokerCountdown: false, jokerTimeattack: false, jokerSurvival: false, countdownS: 15, timeattackMin: 5, survivalS: 0,
-    jokerVersus: false, versusFragen: 10, versusTeams: 2, versusEingabe: "abwechseln", teamNamen: [], buzzerTasten: null,
+    jokerVersus: false, versusFragen: 10, versusTeams: 2, versusEingabe: "geraete", teamNamen: [], buzzerTasten: null,
     versusCountdownS: 15, versusTimeattackMin: 5, klauen: false, jokerVersusCountdown: false, jokerVersusTimeattack: false, jokerLastteam: false,
     faktoren: {}, pinHash: "", zweitanzeige: false, zwischenAn: false, zwischenAbstand: null, raumName: "" };
   let werte = Object.assign({}, STANDARD, QZ.speicher.lies("einstellungen", {}));
+  /* „Abwechseln“ war bis 0.13 voreingestellt und wurde mitgespeichert. Es bleibt nur, wer so schon gespielt hat (dann stehen Namen da). */
+  if(werte.versusEingabe === "abwechseln" && !(Array.isArray(werte.teamNamen) && werte.teamNamen.length)) werte.versusEingabe = STANDARD.versusEingabe;
   return {
     wert: k => werte[k],
     setze(k, v){ werte[k] = v; QZ.speicher.schreib("einstellungen", werte); },
@@ -3273,7 +3317,7 @@ QZ.raumspiel = (() => {
     const m = QZ.modi.hole(MODI.includes(k.modus) ? k.modus : "versus"), fragen = m.gesamtzeit || m.letztes ? 0 : ganz(k.fragen, 0, 2000);
     return { modus: m.id, fragen, gesamtMin: m.gesamtzeit ? ganz(k.gesamtMin, 1, 60, 5) : 0, joker: k.joker === true,
       limitS: m.letztes ? LIMIT_LETZTES_S : m.gesamtzeit ? LIMIT_TIMEATTACK_S : m.zeitJeFrage ? ganz(k.limitS, 5, 300, 30) : 0,
-      zwischen: m.letztes || !k.zwischen ? 0 : zwischenGueltig(ganz(k.zwischen, 1, 2000), fragen), kat: text(k.kat, 8), ki: text(k.ki, 80), kn: text(k.kn, 80) };
+      zwischen: m.letztes || !k.zwischen ? 0 : zwischenGueltig(ganz(k.zwischen, 1, 2000), fragen), kat: text(k.kat, 8), ki: text(k.ki, 80), kn: QZ.hilfen.einzeilig(k.kn, 80) };
   }
   /* Frage für den Vorrat: Text, vier gemischte Antworten, Nummer der richtigen, Erläuterung. */
   function vorratAus(katalog, ausser = new Set()){
@@ -3498,7 +3542,7 @@ QZ.raumspiel = (() => {
       if(!istObjekt(roh) || !["raum", "frage", "aufloesung", "zwischen", "ende"].includes(roh.phase) || !istObjekt(roh.k)) return false;
       const t = jetzt(), n = regeln(roh.k), q = frageSauber(roh.q), aus = {}, w = {};
       const u = (x, max) => istObjekt(x) ? { ms: zahl(x.ms, 0, max), rest: zahl(x.rest, -GNADE_MS * 3600 * 24, max), seit: null } : null;
-      const leute = liste(roh.spieler, MAX * 3).filter(istObjekt).map(p => ({ id: ganz(p.id, 1, 100000), name: text(p.name, 24) || "Gast", punkte: ganz(p.punkte, -1e7, 1e7, 0), richtig: ganz(p.richtig, 0, 1e5), joker: p.joker ? 1 : 0, lade: ganz(p.lade, 0, 5),
+      const leute = liste(roh.spieler, MAX * 3).filter(istObjekt).map(p => ({ id: ganz(p.id, 1, 100000), name: QZ.hilfen.einzeilig(p.name, 24) || "Gast", punkte: ganz(p.punkte, -1e7, 1e7, 0), richtig: ganz(p.richtig, 0, 1e5), joker: p.joker ? 1 : 0, lade: ganz(p.lade, 0, 5),
         raus: ganz(p.raus, 0, 1e5), zustand: ["da", "weg", "aus"].includes(p.zustand) ? p.zustand : "weg", wegSeit: t - zahl(p.wegSeit, 0, 6 * 3600000), dabei: p.dabei !== false, sah: ganz(p.sah, 0, 1e5),
         letzte: istObjekt(p.letzte) ? { w: ganz(p.letzte.w, -1, 3), ok: p.letzte.ok === true, p: ganz(p.letzte.p, -1000, 1000, 0) } : null }));
       const phase = !q && ["frage", "aufloesung"].includes(roh.phase) ? "zwischen" : roh.phase;
@@ -3532,16 +3576,16 @@ QZ.raumspiel = (() => {
       const b = i.bild;
       if(!["raum", "frage", "aufloesung", "zwischen", "ende"].includes(b.ph) || !MODI.includes(b.m)) return null;
       const g = (k, max = 1e5) => ganz(b[k], 0, max), o = liste(b.o, 4).map(t => text(t, 300));
-      aus.bild = { ph: b.ph, m: b.m, kf: g("kf"), kl: g("kl", 300), kg: g("kg", 60), kj: b.kj === true, kz: g("kz"), kat: text(b.kat, 8), ki: text(b.ki, 80), kn: text(b.kn, 80), nr: g("nr", 1e6), ge: g("ge"), n: g("n", 200), im: g("im", 200), ab: g("ab", 200), so: g("so", 200),
+      aus.bild = { ph: b.ph, m: b.m, kf: g("kf"), kl: g("kl", 300), kg: g("kg", 60), kj: b.kj === true, kz: g("kz"), kat: text(b.kat, 8), ki: text(b.ki, 80), kn: QZ.hilfen.einzeilig(b.kn, 80), nr: g("nr", 1e6), ge: g("ge"), n: g("n", 200), im: g("im", 200), ab: g("ab", 200), so: g("so", 200),
         rF: Number.isFinite(b.rF) ? zahl(b.rF, 0, 300000) : null, rG: Number.isFinite(b.rG) ? zahl(b.rG, 0, 3600000) : null, an: b.an === true,
         pa: istObjekt(b.pa) && ["alle", "letzter", "netz"].includes(b.pa.g) ? { g: b.pa.g, id: ganz(b.pa.id, 0, 1e5), r: zahl(b.pa.r, 0, 600000) } : null,
         ag: b.ag === true, le: b.le === true, za: b.za === true, da: ["ende", "zwischen", "frage"].includes(b.da) ? b.da : "", f: typeof b.f === "string" ? b.f.slice(0, 600) : null, o, r: b.ph === "aufloesung" ? ganz(b.r, -1, 3) : -1, e: b.ph === "aufloesung" ? text(b.e, 2100) : "",
-        ok: g("ok", 200), ma: g("ma", 200), top: liste(b.top, 3).filter(istObjekt).map(t => ({ n: text(t.n, 24), r: ganz(t.r, 1, 200), p: ganz(t.p, -1e7, 1e7, 0), w: Number.isFinite(t.w) ? ganz(t.w, -1e7, 1e7, 0) : null, raus: ganz(t.raus, 0, 1e5) })) };
+        ok: g("ok", 200), ma: g("ma", 200), top: liste(b.top, 3).filter(istObjekt).map(t => ({ n: QZ.hilfen.einzeilig(t.n, 24), r: ganz(t.r, 1, 200), p: ganz(t.p, -1e7, 1e7, 0), w: Number.isFinite(t.w) ? ganz(t.w, -1e7, 1e7, 0) : null, raus: ganz(t.raus, 0, 1e5) })) };
     }
     if(i.ich === null) aus.ich = null;
     else if(istObjekt(i.ich)){
       const m = i.ich;
-      aus.ich = m.neu === true ? { id: ganz(m.id, 1, 1e5), n: text(m.n, 24), neu: true } : { id: ganz(m.id, 1, 1e5), n: text(m.n, 24), neu: false, p: ganz(m.p, -1e7, 1e7, 0), r: ganz(m.r, 1, 200), ri: ganz(m.ri, 0, 1e5), w: Number.isFinite(m.w) ? ganz(m.w, -1e7, 1e7, 0) : null,
+      aus.ich = m.neu === true ? { id: ganz(m.id, 1, 1e5), n: QZ.hilfen.einzeilig(m.n, 24), neu: true } : { id: ganz(m.id, 1, 1e5), n: QZ.hilfen.einzeilig(m.n, 24), neu: false, p: ganz(m.p, -1e7, 1e7, 0), r: ganz(m.r, 1, 200), ri: ganz(m.ri, 0, 1e5), w: Number.isFinite(m.w) ? ganz(m.w, -1e7, 1e7, 0) : null,
         raus: ganz(m.raus, 0, 1e5), aus: m.aus === true, wa: ganz(m.wa, -1, 3, -1), weg: liste(m.weg, 2).map(x => ganz(x, 0, 3)), j: m.j ? 1 : 0, la: ganz(m.la, 0, 5), ok: typeof m.ok === "boolean" ? m.ok : null, ms: ganz(m.ms, 0, 1e7), d: ganz(m.d, -1000, 1000, 0) };
     }
     if(Array.isArray(i.zahl) && i.zahl.length === 3) aus.zahl = i.zahl.map(x => ganz(x, 0, 1e6));
@@ -3612,7 +3656,7 @@ QZ.raum = (() => {
     hoerer({ art: "aus", grund, text: GRUND[grund] || GRUND.netz });
   }
   const istObjekt = o => typeof o === "object" && o !== null && !Array.isArray(o);
-  const id = n => Number.isInteger(n) && n > 0 && n <= 100000, name = t => typeof t === "string" ? t.slice(0, 24) : "";
+  const id = n => Number.isInteger(n) && n > 0 && n <= 100000, name = t => QZ.hilfen.einzeilig(t, 24);
   const leuteAus = l => Array.isArray(l) ? l.slice(0, 200).filter(t => istObjekt(t) && id(t.id)).map(t => ({ id: t.id, name: name(t.name), spielt: t.spielt === true, da: t.da === true })) : [];
   function empfangen(roh){
     if(typeof roh !== "string" || roh.length > 70000) return;
@@ -3880,9 +3924,11 @@ QZ.ui = (() => {
     knopf("ico", ikon("zurueck"), () => geh(ziel), { "aria-label": "Zurück", "data-k": "zurueck" }), el("h2", { text: titel }));
 
   function aktiverKatalogName(){ return QZ.katalog.aktiv().name; }
+  /* Große Handys sind quer breiter als 900 Pixel, bleiben aber Handys. */
+  const kleinesHandy = () => window.matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 500;
   function berechneAnsicht(){
     const e = QZ.einstellungen.wert("ansicht");
-    return e === "auto" ? (window.innerWidth >= 900 ? "beamer" : "handy") : e;
+    return e === "auto" ? (window.innerWidth >= 900 && !kleinesHandy() ? "beamer" : "handy") : e;
   }
 
   const REGELN_ALLEIN = {
@@ -3970,12 +4016,13 @@ QZ.ui = (() => {
         leitet() ? [el("h3", { text: "Modus" }), el("div", { klasse: "wahlreihe", role: "radiogroup", "aria-label": "Modus" }, QZ.modi.gruppe("gegen").map(x => el("button", { klasse: "chip gross-chip", type: "button", role: "radio", "aria-checked": String(x.id === m.id), "aria-pressed": String(x.id === m.id), text: x.name, "data-k": "raummodus:" + x.id, bei: { click: () => { QZ.audio.klick(); zustand.modusWahl = x.id; ent.eigen = ent.zwischen = null; zeichne(); } } })))] : [
         el("h3", { text: "Eingabe" }),
         el("div", { klasse: "liste", role: "radiogroup", "aria-label": "Eingabe" },
+          QZ.raum.moeglich() ? eingabeArt("geraete", "Mit eigenen Geräten spielen", "Bis 40 Geräte, einzeln oder im Team. Alle antworten am eigenen Handy. Braucht Internet.") : null,
           eingabeArt("abwechseln", "Abwechseln", "Wer am Zug ist, antwortet per Tippen, Maus oder Taste"),
           eingabeArt("buzzerteam", "Eigener Buzzer", tastaturDa() ? `Für ${m.minTeams ? "3 bis" : "bis zu"} 4, alle mit eigener Taste: ${QZ.tasten.lesen().teams.map(t => t.text).join(", ")}` : "Braucht eine Tastatur. Am Laptop spielen oder eine Tastatur anschließen und eine Taste drücken.", tastaturDa(),
             tastaturDa() ? knopf("textknopf", "Tasten ändern", tastenEinstellen, { "data-k": "tastenlink" }) : null),
           eingabeArt("buzzeralle", "Ein Buzzer für alle", "Wer zuerst drückt, wählt den eigenen Namen. Geht auch an einem gemeinsamen Handy."),
-          eingabeArt("geraete", "Mit eigenen Geräten spielen", QZ.raum.moeglich() ? "Bis 40 Geräte, einzeln oder im Team. Alle antworten am eigenen Handy. Braucht Internet." : "Nur in der Online-Fassung, sie braucht Internet.", QZ.raum.moeglich()))],
-        geraete ? null : [
+          QZ.raum.moeglich() ? null : eingabeArt("geraete", "Mit eigenen Geräten spielen", "Nur in der Online-Fassung, sie braucht Internet.", false))],
+        geraete ? [el("h3", { text: "Katalog" }), raumKatalogFeld()] : [
         el("h3", { text: "Wie viele spielen mit?" }),
         el("p", { klasse: "hinweis", text: "Einzeln oder im Team" }),
         chips("anzahl", "Wie viele spielen mit?", stand.teamWahl, w => String(w), stand.anzahl, w => { ent.anzahl = w; e.setze("versusTeams", w); }),
@@ -4092,12 +4139,12 @@ QZ.ui = (() => {
       if(!e) return [];
       if(e.letztes) return siegerehrungLetztes(e);
       if(e.teams) return siegerehrung(b, e);
-      const m = QZ.modi.hole(e.modus), n = b.nameOffen;
+      const m = QZ.modi.hole(e.modus), n = b.nameOffen, zwei = e.modus === "timeattack" || (e.modus === "survival" && e.abgebrochen);
       const titel = e.abgebrochen ? "Spiel abgebrochen" : (e.modus === "survival" ? (e.katalogEnde ? "Katalog geschafft!" : "Keine Leben mehr") : (e.katalogEnde ? "Katalog durchgespielt!" : "Zeit abgelaufen"));
       const details = [];
       details.push(`${e.richtig} von ${e.gestellt} richtig`);
       if(e.modus === "timeattack"){
-        details.push(`${H.zahlDe(e.roh)} Punkte in ${e.katalogEnde && !e.abgebrochen ? H.zahlDe(e.minuten, 1) : e.gewaehlt} Minuten`);
+        details[0] += ` in ${e.katalogEnde && !e.abgebrochen ? H.zahlDe(e.minuten, 1) : e.gewaehlt} Minuten`;
       } else if(e.katalogEnde) details.push(`${H.zahlDe(e.rohPlus)} Punkte plus ${e.leben} × ${faktoren().survivalLeben} für übrige Leben`);
       if(e.abgebrochen) details.push(`Abbruch: Wertung × ${H.zahlDe(faktoren().abbruch, 2)}`);
       let eintrag;
@@ -4107,24 +4154,29 @@ QZ.ui = (() => {
       } else if(n){
         const gast = QZ.einstellungen.vorschauGast();
         const eingabe = el("input", { id: "name", maxlength: "20", autocomplete: "off", placeholder: gast, enterkeyhint: "done" });
+        eingabe.value = zustand.nameEntwurf || "";
         eintrag = [el("p", {}, "Das ist ", el("b", { text: `Platz ${n.platz}` }), " in der Bestenliste."),
           el("div", {}, el("label", { for: "name", text: "Name für die Bestenliste (Spitzname geht auch)" }), eingabe),
           el("div", { klasse: "reihe" },
             knopf("neben", "Zum Menü", () => { QZ.kern.befehl("eintragen", { name: eingabe.value }); QZ.kern.befehl("verlassen"); }, { "data-k": "menue" }),
             knopf("haupt", "Nochmal", () => { QZ.waechter.eingabe(); QZ.kern.befehl("eintragen", { name: eingabe.value }); QZ.kern.befehl("nochmal"); }, { "data-k": "nochmal" })),
-          el("p", { klasse: "hinweis", text: `Beide Knöpfe tragen dich ein. Ohne Namen (oder nach 60 Sekunden) steht dort „${gast}“.` })];
+          el("p", { klasse: "hinweis", text: `Beide Knöpfe tragen dich ein. Ohne Namen (oder nach 60 Sekunden) steht dort „${gast.replace(" ", "\u00a0")}“.` })];
       } else {
         eintrag = [el("p", { text: e.eingetragen ? `Eingetragen als „${e.eingetragen}“${e.platz ? `, Platz ${e.platz}` : ""}.` : "Kein Eintrag in die Bestenliste, dafür braucht es mehr als 0." }),
           el("div", { klasse: "reihe" },
             knopf("neben", "Zum Menü", () => QZ.kern.befehl("verlassen"), { "data-k": "menue" }),
             knopf("haupt", "Nochmal", () => { QZ.waechter.eingabe(); QZ.kern.befehl("nochmal"); }, { "data-k": "nochmal" }))];
       }
-      return [el("div", { klasse: "ergebnis" },
+      return [el("div", { klasse: "ergebnis" + (zwei ? " knapp" : "") + (eintrag ? " spalten" : "") },
+        el("div", {},
         el("p", { klasse: "untertitel", text: m.name }),
-        el("h2", { stil: "font-size:1.6em", text: titel }),
-        el("div", { klasse: "zahl", text: H.zahlDe(e.wert) }),
-        el("p", { text: m.kennzahl + " · " + details.join(" · ") }),
-        eintrag)];
+        el("h2", { stil: "font-size:1.6em", text: titel })),
+        el("div", {},
+        el("div", { klasse: "zahl", text: H.zahlDe(!zwei ? e.wert : e.modus === "timeattack" ? e.roh : e.rohPlus) }),
+        !zwei ? el("p", { text: m.kennzahl + " · " + details.join(" · ") }) : el("div", {}, el("p", { text: "Erreichte Punkte" }),
+          el("p", { klasse: "wertzeile" }, el("span", { text: "Wertung: " + details[0] }), " ", el("span", {}, `ergibt ${H.zahlDe(e.wert)} Wertungspunkte für die `,
+            el("span", { stil: "white-space:nowrap" }, "Bestenliste", nurZeigen() ? null : knopf("ico", ikon("hilfe"), () => { const n = app.querySelector("#name"); zustand.nameEntwurf = n ? n.value : ""; oeffneDialog({ art: "wertung" }); }, { title: "Erklärung", "aria-label": "Erklärung zur Wertung", "data-k": "wertung" })))))),
+        eintrag ? el("div", {}, eintrag) : null)];
     },
 
     name(){
@@ -4133,17 +4185,17 @@ QZ.ui = (() => {
       const gast = QZ.einstellungen.vorschauGast();
       const eingabe = el("input", { id: "name", maxlength: "20", autocomplete: "off", placeholder: gast, enterkeyhint: "done" });
       const eintragen = () => QZ.kern.befehl("eintragen", { name: eingabe.value });
-      return [el("div", { klasse: "ergebnis" },
-        el("h2", { stil: "font-size:1.6em", text: "Serie beendet" }),
-        el("div", { klasse: "zahl", text: String(n.wert) }),
-        el("p", {}, "richtige Antworten in Folge. Das ist ", el("b", { text: `Platz ${n.platz}` }), " in der Bestenliste."),
+      return [el("div", { klasse: "ergebnis spalten" },
+        el("div", {}, el("p", { klasse: "untertitel", text: modusVon(b).name }), el("h2", { stil: "font-size:1.6em", text: "Serie beendet" })),
+        el("div", {}, el("div", { klasse: "zahl", text: String(n.wert) }), el("p", { text: "Richtige Antworten in Folge" })),
+        el("div", {}, el("p", {}, "Das ist ", el("b", { text: `Platz ${n.platz}` }), " in der Bestenliste."),
         el("div", {}, el("label", { for: "name", text: "Name für die Bestenliste (Spitzname geht auch)" }), eingabe),
         n.nachher === "menu"
           ? el("div", { klasse: "reihe" }, knopf("haupt", "Eintragen", eintragen, { "data-k": "eintragen" }))
           : el("div", { klasse: "reihe" },
               knopf("neben", "Beenden", () => QZ.kern.befehl("eintragen", { name: eingabe.value, danach: "menu" }), { "data-k": "beenden" }),
               knopf("haupt", "Weiterspielen", eintragen, { "data-k": "eintragen" })),
-        el("p", { klasse: "hinweis", text: `Beide Knöpfe tragen dich ein. Ohne Namen (oder nach 60 Sekunden) steht dort „${gast}“. Der Name bleibt auf diesem Gerät.` }))];
+        el("p", { klasse: "hinweis", text: (n.nachher === "menu" ? "" : "Beide Knöpfe tragen dich ein. ") + `Ohne Namen (oder nach 60 Sekunden) steht dort „${gast.replace(" ", "\u00a0")}“. Der Name bleibt auf diesem Gerät.` })))];
     },
 
     beste(){
@@ -4454,17 +4506,17 @@ QZ.ui = (() => {
   function buzzern(team){ QZ.audio.freischalten(); QZ.kern.befehl("buzzern", { team }); }
   /* Siegerehrung im Versus: Rang, Name, Wertung; Eintrag in die Bestenliste ab 5 Fragen je Team. */
   function siegerehrung(b, e){
-    const f = faktoren(), sieger = e.teams.filter(t => t.rang === 1);
+    const f = faktoren(), sieger = e.teams.filter(t => t.rang === 1), zwei = e.teams.some(t => t.wert !== null);
     const titel = e.abgebrochen ? "Spiel abgebrochen" : (sieger.length === 1 ? `Sieg für ${sieger[0].name}!` : "Unentschieden!");
     const zeilen = e.teams.map(t => el("div", { klasse: "zeile" }, el("span", { klasse: "rang", text: String(t.rang) }),
-      el("div", {}, el("b", { text: t.name }), el("small", { text: `${t.richtig} von ${t.gestellt} ${b.buzz ? (t.gestellt === 1 ? "Antwort " : "Antworten ") : ""}richtig · ${H.zahlDe(t.punkte)} Punkte` + (t.klau ? `, davon geklaut: ${t.klau > 0 ? "+" : ""}${H.zahlDe(t.klau)}` : "") +
+      el("div", {}, el("b", { text: t.name }), el("small", { text: `${t.richtig} von ${t.gestellt} ${b.buzz ? (t.gestellt === 1 ? "Antwort " : "Antworten ") : ""}richtig` + (t.klau ? `, davon geklaut: ${t.klau > 0 ? "+" : ""}${H.zahlDe(t.klau)}` : "") +
         (t.eingetragen ? ` · Bestenliste Platz ${t.platz}` : ` · ab ${f.versusMindestFragen} Fragen in der Bestenliste`) })),
-      el("span", { klasse: "wert", text: t.wert === null ? "–" : H.zahlDe(t.wert) })));
+      el("span", { klasse: "wert" }, el("span", { "aria-label": `${H.zahlDe(t.punkte)} Punkte`, text: H.zahlDe(t.punkte) }), zwei ? el("span", { "aria-label": t.wert === null ? "ohne Wertung" : `Wertung ${H.zahlDe(t.wert)}`, text: t.wert === null ? "–" : H.zahlDe(t.wert) }) : null)));
     return [el("div", { klasse: "ergebnis" },
       el("p", { klasse: "untertitel", text: QZ.modi.hole(e.modus).name + " · Siegerehrung" }),
       el("h2", { stil: "font-size:1.6em", text: titel }),
-      el("div", { klasse: "liste", stil: "text-align:left" }, zeilen),
-      el("p", { klasse: "hinweis", text: (b.buzz ? "Wertung: Punkte geteilt durch alle gestellten Fragen × 10" : "Wertung: Durchschnittspunkte je Frage × 10") + (e.abgebrochen ? ` · Abbruch × ${H.zahlDe(f.abbruch, 2)}` : "") }),
+      el("div", { klasse: "liste zwei", stil: "text-align:left" }, el("div", { klasse: "rz-spaltenkopf", "aria-hidden": "true" }, el("span", { text: "Punkte" }), zwei ? el("span", { text: "Wertung" }) : null), zeilen),
+      !zwei ? null : el("p", { klasse: "hinweis", text: (b.buzz ? "Wertung für Bestenliste = Punkte ÷ alle Fragen × 10" : "Wertung für Bestenliste = Punkte ÷ Fragen × 10") + (e.abgebrochen ? ` · Abbruch × ${H.zahlDe(f.abbruch, 2)}` : "") }),
       nurZeigen() ? null : el("div", { klasse: "reihe" },
         knopf("neben", "Zum Menü", () => QZ.kern.befehl("verlassen"), { "data-k": "menue" }),
         knopf("haupt", "Nochmal", () => { QZ.waechter.eingabe(); QZ.kern.befehl("nochmal"); }, { "data-k": "nochmal" })))];
@@ -4579,18 +4631,45 @@ QZ.ui = (() => {
      Die Spielleitung führt das Spiel (QZ.raumspiel) und verteilt Bilder: das gemeinsame Bild an alle, dazu je Gerät die eigenen
      Angaben. Mitspielende zeichnen nur, was ankommt, und schicken ihre Eingaben. Der große Bildschirm und die zweite Anzeige
      zeigen dieselbe Tafel; sie nennt vor der Auflösung nur, wer geantwortet hat, nie was. */
-  const mp = { spiel: null, konfig: null, b: null, ich: null, ab: 0, wahl: -1, code: "", name: "", fehler: "", warten: false, leute: [], einladung: "", schluessel: "", seite: -1, takt: 0, zahlUhr: 0, standUhr: 0, bildUhr: 0, einzelUhr: 0, einzelAb: -1000, einzelIds: new Set(), serie: 0, mitspielen: false };
+  const mp = { spiel: null, konfig: null, b: null, ich: null, ab: 0, wahl: -1, code: "", name: "", fehler: "", warten: false, leute: [], einladung: "", schluessel: "", seite: -1, takt: 0, zahlUhr: 0, standUhr: 0, bildUhr: 0, einzelUhr: 0, einzelAb: -1000, einzelIds: new Set(), serie: 0, mitspielen: false, sperre: 0, sperreMs: 0, sperrUhr: 0 };
   const GERAETE = "geraete";
   const leitet = () => QZ.raum.stand().rolle === "leitung" && !!mp.spiel;
   const raumModus = id => QZ.modi.hole(id) || QZ.modi.hole("versus");
   const minuten = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
   const eigeneId = () => QZ.raum.stand().id;
-  const nameSauber = n => String(n || "").replace(/\s+/g, " ").trim().slice(0, 20);
+  const nameSauber = n => H.einzeilig(String(n || ""), 20);
   function geraeteKonfig(){
     const e = QZ.einstellungen, s = versusStand(), m = teamModus(), fragen = m.gesamtzeit || m.letztes ? 0 : s.fragen;
     return { modus: m.id, fragen, limitS: m.zeitJeFrage ? s.zeit : 0, gesamtMin: m.gesamtzeit ? s.zeit : 0, joker: e.wert(m.jokerSchluessel) === true,
-      zwischen: e.wert("zwischenAn") === true && !m.letztes ? QZ.raumspiel.zwischenGueltig(e.wert("zwischenAbstand"), fragen) : 0, ...QZ.raumspiel.katalogRegel(QZ.katalog.aktiv()) };
+      zwischen: e.wert("zwischenAn") === true && !m.letztes ? QZ.raumspiel.zwischenGueltig(e.wert("zwischenAbstand"), fragen) : 0, ...QZ.raumspiel.katalogRegel(raumKatalog()) };
   }
+  /* Katalog für den Raum: im Entwurf gewählt, sonst der des Raums, sonst der aktive. Der aktive Katalog im Menü bleibt, wie er ist. */
+  function raumKatalog(){
+    const ent = zustand.teamEntwurf;
+    return (ent && ent.katalog && QZ.katalog.hole(ent.katalog)) || (leitet() && QZ.katalog.hole(mp.spiel.regeln().ki)) || QZ.katalog.aktiv();
+  }
+  function raumKatalogFeld(){
+    const k = raumKatalog();
+    return el("div", { klasse: "liste" }, el("div", { klasse: "feld" }, el("button", { klasse: "waehlbar rz-katalog", type: "button", "data-k": "raumkatalog", "aria-haspopup": "dialog", bei: { click: () => { QZ.audio.klick(); raumKatalogOeffnen(); } } },
+      el("span", { klasse: "lab" }, k.name, el("small", { text: `${H.zahlDe(k.fragen.length)} Fragen, gilt nur für diesen Raum` })), ikon("stift"))));
+  }
+  function raumKatalogOeffnen(){
+    if(QZ.pin.gesetzt() && !zustand.einstEntsperrt)
+      return oeffneDialog({ art: "pinAbfrage", text: "Der Katalogwechsel ist mit der PIN geschützt.", danach: () => oeffneDialog({ art: "raumKat" }) });
+    oeffneDialog({ art: "raumKat" });
+  }
+  /* Wählt den Katalog für den Raum. Hat er weniger Fragen als eingestellt, sinkt die Fragenzahl mit. */
+  function raumKatalogWaehlen(k){
+    /* Der Schutz hängt an der Freigabe selbst, nicht nur am offenen Dialog (SI-20). */
+    if(QZ.pin.gesetzt() && !zustand.einstEntsperrt) return raumKatalogOeffnen();
+    const ent = teamEntwurf(), m = teamModus(), vorher = versusStand().fragen, max = k.fragen.length;
+    ent.katalog = k.id; ent.fragenFehler = "";
+    if(ent.eigen && Number(ent.eigen) > max) ent.eigen = String(max);
+    zustand.einstEntsperrt = false; zustand.modal = null;
+    if(!m.gesamtzeit && !m.letztes && vorher > max) zeigeHinweis(`Der Katalog hat ${H.zahlDe(max)} Fragen, die Fragenzahl ist angepasst.`); else zeichne();
+  }
+  /* Nach Übernahme oder Rückkehr: Liegt der Katalog des Raums nicht auf diesem Gerät, gilt im Warteraum der aktive. */
+  function raumKatalogPruefen(S){ if(S.phase() === "raum" && !QZ.katalog.hole(S.regeln().ki)) S.setzeRegeln({ ...S.regeln(), ...QZ.raumspiel.katalogRegel(QZ.katalog.aktiv()) }); }
   function raumOeffnen(){
     const ent = teamEntwurf(), s = versusStand(), m = teamModus(), mitZahl = !m.gesamtzeit && !m.letztes, abstand = zwischenStand(s);
     ent.fragenFehler = mitZahl && s.fragen === null ? `Bitte eine ganze Zahl von 1 bis ${H.zahlDe(s.max)} eingeben.` : "";
@@ -4605,8 +4684,8 @@ QZ.ui = (() => {
     QZ.raum.oeffnen(); geh("raum");
   }
   function raumLeeren(){
-    clearInterval(mp.takt); clearTimeout(mp.zahlUhr); clearTimeout(mp.standUhr); clearTimeout(mp.bildUhr); clearTimeout(mp.einzelUhr); mp.einzelIds.clear();
-    Object.assign(mp, { spiel: null, b: null, ich: null, ab: 0, wahl: -1, warten: false, leute: [], einladung: "", seite: -1, takt: 0, zahlUhr: 0, standUhr: 0, bildUhr: 0, einzelUhr: 0, fehler: "" });
+    clearInterval(mp.takt); clearTimeout(mp.zahlUhr); clearTimeout(mp.standUhr); clearTimeout(mp.bildUhr); clearTimeout(mp.einzelUhr); clearTimeout(mp.sperrUhr); mp.einzelIds.clear();
+    Object.assign(mp, { sperre: 0, sperrUhr: 0, spiel: null, b: null, ich: null, ab: 0, wahl: -1, warten: false, leute: [], einladung: "", seite: -1, takt: 0, zahlUhr: 0, standUhr: 0, bildUhr: 0, einzelUhr: 0, fehler: "" });
   }
   function raumBetreten(){
     const code = QZ.raum.codeAus(mp.code), name = nameSauber(mp.name);
@@ -4690,8 +4769,8 @@ QZ.ui = (() => {
     const m = b.m + GERAETE;
     if(b.nr === 1) mp.serie = 0;
     if(!ich.ok) mp.serie = 0; else if(!ich.weg.length) mp.serie++;
-    /* Höchstens 100 fremde Kataloge, damit keine Spielleitung den Gerätespeicher füllt. */
-    const fremd = !QZ.katalog.hole(b.ki), voll = fremd && !QZ.statistik.fremde().some(f => f.id === b.ki) && QZ.statistik.fremde().length >= 100;
+    /* Höchstens 20 fremde Kataloge, damit keine Spielleitung den Gerätespeicher füllt. */
+    const fremd = !QZ.katalog.hole(b.ki), voll = fremd && !QZ.statistik.fremde().some(f => f.id === b.ki) && QZ.statistik.fremde().length >= 20;
     if(!voll){ QZ.statistik.antwort(m, b.ki, ich.ok, ich.wa >= 0 ? ich.ms : 0, fremd ? b.kn || "Anderer Katalog" : ""); QZ.statistik.serie(m, b.ki, mp.serie); }
     const neu = QZ.abzeichen.pruefen({ serie: mp.serie, katalog: null });
     if(neu.length) zeigeHinweis("Abzeichen: " + neu.join(", "), null, 5000);
@@ -4731,7 +4810,7 @@ QZ.ui = (() => {
   function standLaden(stand){
     const s = QZ.raumspiel.neu(mp.konfig || geraeteKonfig());
     if(stand && s.laden(stand)) s.ergaenzen(QZ.katalog.aktiv()) || QZ.katalog.alle().some(k => s.ergaenzen(k));
-    mp.spiel = s; leuteAbgleichen(); s.takt(); verteilen(); zeichne();
+    raumKatalogPruefen(s); mp.spiel = s; leuteAbgleichen(); s.takt(); verteilen(); zeichne();
   }
   /* Nach Rückkehr oder Übernahme: Wer ist laut Vermittler noch da? Neue Namen im Warteraum kommen dazu. */
   function leuteAbgleichen(){
@@ -4779,10 +4858,11 @@ QZ.ui = (() => {
   }
   function lageNeu(alt){
     const S = mp.spiel, b = S.bild(), [phAlt, nrAlt] = alt.split("|");
+    if(b.ph === "aufloesung" && phAlt === "frage") weiterSperren(S.ich(eigeneId()));
     if(b.ph === "aufloesung" && phAlt !== "aufloesung"){ zustand.animieren = true; ergebnisTon(b, S.ich(eigeneId())); if(phAlt === "frage") antwortZaehlen(b, S.ich(eigeneId())); }
     if(b.ph === "frage" && String(b.nr) !== nrAlt){
-      const id = S.letzteFrageId(), kat = QZ.katalog.aktiv();
-      if(QZ.raumspiel.kennung(kat) === b.kat && id) QZ.ziehung.alsGespieltZaehlen(kat.id, id);
+      const id = S.letzteFrageId(), kat = QZ.katalog.hole(b.ki);
+      if(kat && QZ.raumspiel.kennung(kat) === b.kat && id) QZ.ziehung.alsGespieltZaehlen(kat.id, id);
     }
     if(b.ph === "ende" && phAlt !== "ende"){
       mp.seite = -1; QZ.raum.senden({ art: "sperren", an: false }); raumVoll(); zustand.modal = null;
@@ -4825,14 +4905,14 @@ QZ.ui = (() => {
   /* Der Vermittler zählt die Spielleitung nicht mit. Spielt sie selbst, ist bei 39 anderen Schluss. */
   function raumVoll(){ if(leitet() && !mp.spiel.laeuft()){ const voll = mp.spiel.spieler().length >= QZ.raumspiel.MAX; if(voll !== mp.voll){ mp.voll = voll; QZ.raum.senden({ art: "sperren", an: voll }); } } }
   function raumStarten(){
-    const S = mp.spiel, kat = QZ.katalog.aktiv(), alt = lage();
+    const S = mp.spiel, kat = QZ.katalog.hole(S.regeln().ki) || QZ.katalog.aktiv(), alt = lage();
     S.setzeRegeln({ ...S.regeln(), ...QZ.raumspiel.katalogRegel(kat) });
     if(!S.starten(QZ.raumspiel.vorratAus(kat), QZ.punkte.aktuelle())) return zeigeHinweis("Zum Start braucht es mindestens zwei, die mitspielen.");
     mp.voll = null; QZ.raum.senden({ art: "sperren", an: true });
     QZ.nutzung.spiel(S.regeln().modus + "-geraete", kat);
     lageNeu(alt);
   }
-  function neuesSpiel(){ mp.spiel.zurueckInDenRaum(); mp.seite = -1; mp.voll = null; raumVoll(); verteilen(); zeichne(); }
+  function neuesSpiel(){ mp.spiel.zurueckInDenRaum(); raumKatalogPruefen(mp.spiel); mp.seite = -1; mp.voll = null; raumVoll(); verteilen(); zeichne(); }
   /* Eigene Eingabe: Die Spielleitung wertet direkt, alle anderen schicken sie. */
   function raumAntworten(i){
     const b = raumBild(), ich = raumIch();
@@ -4905,13 +4985,15 @@ QZ.ui = (() => {
       return fn ? el("button", { klasse, type: "button", disabled: auf || wa >= 0 || weg.includes(i) || !b.an, "data-k": "opt" + i, "aria-label": beschr, bei: { click: () => fn(i) } }, inhalt) : el("div", { klasse, role: "listitem", "aria-label": beschr }, inhalt);
     }));
   }
-  function raumListe(l, letztes, ichId = 0){
-    return el("div", { klasse: "liste rz-liste" }, l.map(t => el("div", { klasse: "zeile" + (t.z === "aus" || t.z === "weg" ? " blass" : "") + (t.id && t.id === ichId ? " ich" : "") },
+  function raumListe(l, letztes, ichId = 0, ende = false){
+    /* Am Ende stehen erreichte Punkte und Wertung nebeneinander, unter 5 Fragen gibt es keine Wertung. */
+    const zwei = ende && !letztes && l.some(t => t.w !== null);
+    return el("div", { klasse: "liste rz-liste" + (zwei ? " zwei" : "") }, zwei ? el("div", { klasse: "rz-spaltenkopf", "aria-hidden": "true" }, el("span", { text: "Punkte" }), el("span", { text: "Wertung" })) : null, l.map(t => el("div", { klasse: "zeile" + (t.z === "aus" || t.z === "weg" ? " blass" : "") + (t.id && t.id === ichId ? " ich" : "") },
       el("span", { klasse: "rang" + (t.r <= 3 ? " vorn" : ""), text: String(t.r) }),
       el("div", {}, el("b", { text: t.n }), t.z === "aus" ? el("small", { text: "ausgestiegen" }) : t.z === "weg" ? el("small", { text: "getrennt" }) : null),
-      el("span", { klasse: "wert" }, t.d > 0 && t.zeigD ? el("small", { klasse: "plus", text: `+${H.zahlDe(t.d)}` }) : null, letztes ? (t.raus ? `Runde ${t.raus}` : t.sieg ? "Sieg" : "dabei") : H.zahlDe(t.wert === undefined ? t.p : t.wert)))));
+      el("span", { klasse: "wert" }, t.d > 0 && t.zeigD ? el("small", { klasse: "plus", text: `+${H.zahlDe(t.d)}` }) : null, letztes ? (t.raus ? `Runde ${t.raus}` : t.sieg ? "Sieg" : "dabei") : zwei ? [el("span", { "aria-label": `${H.zahlDe(t.p)} Punkte`, text: H.zahlDe(t.p) }), el("span", { "aria-label": `Wertung ${H.zahlDe(t.w)}`, text: H.zahlDe(t.w) })] : H.zahlDe(t.p)))));
   }
-  const endwert = b => t => ({ ...t, wert: t.w === null ? t.p : t.w, sieg: !b.ag });
+  const endwert = b => t => ({ ...t, sieg: !b.ag });
   const raumMitte = (...k) => el("div", { klasse: "rz-mitte" }, k);
   const endTitel = (b, l) => { const s = l.filter(t => t.r === 1); return b.ag ? "Spiel abgebrochen" : s.length === 1 ? `Sieg für ${s[0].n}!` : raumModus(b.m).letztes ? "Geteilter Sieg!" : "Unentschieden!"; };
   function raumPause(b, l, ich){
@@ -4922,29 +5004,32 @@ QZ.ui = (() => {
       el("p", {}, ichBins ? "Allein weiterspielen oder beenden? " : "Weiterspielen oder beenden? Die Antwort kommt vom Gerät. ", "Ohne Antwort endet das Spiel in ", el("b", { id: "rz-pause", text: minuten(raumRest(b).P) }), " Minuten."),
       ichBins ? el("div", { klasse: "reihe" }, knopf("neben", "Beenden", () => raumAbfrage(false), { "data-k": "letzterEnde" }), knopf("haupt", "Weiterspielen", () => raumAbfrage(true), { "data-k": "letzterWeiter" })) : null);
   }
+  const katalogZeile = b => b.kn ? el("p", { klasse: "hinweis rz-kat", text: "Katalog: " + b.kn }) : null;
   const lesbarerCode = c => el("div", { klasse: "rz-code", "aria-label": "Raumcode " + c.split("").join(" "), text: c });
 
   /* ---- Tafel: großer Bildschirm der Spielleitung (bedienbar) und zweite Anzeige (nur zeigen) ---- */
   function raumTafel(t, code, bedienbar){
     const b = t.b, m = raumModus(b.m), letztes = !!m.letztes, ich = bedienbar ? raumIch() : null, link = t.link;
-    if(b.pa) return [raumKopf(b, raumPos(b), bedienbar), raumPause(b, t.leute || t.alle, ich)];
+    /* Spielt die Spielleitung mit, stehen Platz und Punkte oben auf ihrem Bildschirm, nie in der zweiten Anzeige. */
+    const pos = raumPos(b) + (ich && !ich.neu && !letztes ? ` · Platz ${ich.r} · ${H.zahlDe(ich.p)} Punkte` : "");
+    if(b.pa) return [raumKopf(b, pos, bedienbar), raumPause(b, t.leute || t.alle, ich)];
     if(b.ph === "raum"){
       const viele = t.alle.length > 12;
       return [raumKopf(b, raumTitel(b).join(" · "), bedienbar), el("div", { klasse: "rz-warte" },
         el("div", { klasse: "rz-links" }, QZ.qrcode.bild(link), el("p", { text: "QR-Code scannen oder auf der Startseite den Raumcode eingeben" }), lesbarerCode(code),
           bedienbar ? knopf("neben", "Link teilen", () => raumTeilen(link), { "data-k": "teilen" }) : null),
         el("div", { klasse: "rz-rechts" },
-          el("div", { klasse: "rz-zeile" }, el("h2", { text: t.alle.length ? `${t.alle.length} ${t.alle.length === 1 ? "ist" : "sind"} dabei` : "Noch niemand dabei" }), el("span", { klasse: "hinweis", text: t.alle.length >= QZ.raumspiel.MAX ? "Raum voll" : `Platz für ${QZ.raumspiel.MAX}` })),
+          el("div", { klasse: "rz-zeile" }, el("h2", { text: t.alle.length ? `${t.alle.length} ${t.alle.length === 1 ? "ist" : "sind"} dabei` : "Noch niemand dabei" }), el("span", { klasse: "hinweis", text: t.alle.length >= QZ.raumspiel.MAX ? "Raum voll" : `Platz für ${QZ.raumspiel.MAX}` })), katalogZeile(b),
           raumNamen(t.alle, viele, bedienbar), bedienbar ? leitFuss() : null))];
     }
-    if(b.ph === "zwischen") return [raumKopf(b, raumPos(b), bedienbar), el("div", { klasse: "rz-stand" },
+    if(b.ph === "zwischen") return [raumKopf(b, pos, bedienbar), el("div", { klasse: "rz-stand" },
       el("div", { klasse: "rz-zeile" }, el("h2", { text: letztes ? `Noch ${b.im} im Spiel` : "Zwischenstand" }), el("span", { klasse: "hinweis", text: letztes ? `nach Runde ${b.nr}` : b.n > t.alle.length ? `Die besten ${t.alle.length} von ${b.n}` : `Alle ${b.n}` })),
       letztes ? raumNamen(t.alle.map(x => ({ ...x, neuRaus: x.raus === b.nr })), t.alle.length > 12, false) : raumListe(t.alle.map(x => ({ ...x, zeigD: true })), false),
       el("div", { klasse: "leer" }), b.rG !== null ? el("p", { klasse: "hinweis", text: `Gemeinsame Uhr: noch ${minuten(raumRest(b).G)} Minuten` }) : null,
       bedienbar ? el("div", { klasse: "rz-knoepfe" }, knopf("haupt", letztes ? "Nächste Runde" : "Nächste Frage", raumWeiter, { "data-k": "weiter" })) : null)];
     if(b.ph === "ende") return raumEnde(t, bedienbar);
     const auf = b.ph === "aufloesung", spielt = ich && !ich.neu && !ich.raus && !ich.aus;
-    return [raumKopf(b, raumPos(b), bedienbar), raumLeiste(t),
+    return [raumKopf(b, pos, bedienbar), raumLeiste(t),
       el("div", { klasse: "spiel" }, el("div", { klasse: "frage-box" },
         auf && b.za ? el("div", { klasse: "urteil info", text: "⏱ Zeit abgelaufen" }) : !auf && b.rG !== null ? el("div", { klasse: "urteil info limit" }, el("span", { id: "rz-limit" })) : null,
         el("div", { klasse: "frage", role: "heading", "aria-level": "2", text: b.f })),
@@ -4953,9 +5038,17 @@ QZ.ui = (() => {
           : [spielt && b.kj ? jokerKnopf(b, ich) : null, el("span", { klasse: "leer hinweis", text: spielt ? "Antwort hier wählen, alle anderen am eigenen Gerät" : "Antwort am eigenen Gerät antippen" })],
           bedienbar ? leitKnopf(b) : null))];
   }
-  function raumWeiter(){ nachher(() => mp.spiel.weiter()); }
+  function raumWeiter(){ if(mp.spiel.phase() === "aufloesung" && sperrRest() > 0) return; nachher(() => mp.spiel.weiter()); }
+  /* Nach der Auflösung bleibt „Weiter“ kurz gesperrt: 5 Sekunden zum Lesen, wenn die Spielleitung mitspielt, sonst 1 Sekunde
+     gegen doppeltes Tippen, denn „Auflösen“ und „Weiter“ liegen an derselben Stelle. */
+  const sperrRest = () => mp.sperre - performance.now();
+  function weiterSperren(ich){
+    mp.sperreMs = ich && !ich.neu ? 5000 : 1000; mp.sperre = performance.now() + mp.sperreMs;
+    clearTimeout(mp.sperrUhr); mp.sperrUhr = setTimeout(() => { mp.sperre = 0; const k = app.querySelector('.rz-warten[data-k="weiter"]'); if(k){ k.disabled = false; k.classList.remove("rz-warten"); k.removeAttribute("style"); } }, mp.sperreMs);
+  }
   function leitKnopf(b){
-    if(b.ph === "aufloesung") return knopf("haupt", b.da === "ende" ? "Zur Siegerehrung" : b.da === "zwischen" ? (raumModus(b.m).letztes ? "Wer ist noch dabei?" : "Zwischenstand") : "Weiter", raumWeiter, { "data-k": "weiter" });
+    const rest = sperrRest(), zu = rest > 0;
+    if(b.ph === "aufloesung") return knopf("haupt" + (zu ? " rz-warten" : ""), b.da === "ende" ? "Zur Siegerehrung" : b.da === "zwischen" ? (raumModus(b.m).letztes ? "Wer ist noch dabei?" : "Zwischenstand") : "Weiter", raumWeiter, { "data-k": "weiter", ...(zu && { disabled: true, stil: `--dauer:${mp.sperreMs}ms;--seit:${Math.round(rest - mp.sperreMs)}ms` }) });
     return knopf("neben", "Auflösen", () => nachher(() => mp.spiel.aufloesen()), { "data-k": "aufloesen" });
   }
   function raumNamen(l, viele, bedienbar){
@@ -4982,14 +5075,14 @@ QZ.ui = (() => {
       const teil = l.slice(seite * je, seite * je + je), letzte = (seite + 1) * je >= l.length, halb = beamer ? 10 : je;
       return [raumKopf(b, titel, bedienbar), el("div", { klasse: "rz-stand breit" },
         el("div", { klasse: "rz-zeile" }, el("h2", { text: "Alle Ergebnisse" }), el("span", { klasse: "hinweis", text: `Platz ${seite * je + 1} bis ${seite * je + teil.length} von ${l.length}` })),
-        el("div", { klasse: "rz-spalten" }, raumListe(teil.slice(0, halb), letztes), teil.length > halb ? raumListe(teil.slice(halb), letztes) : null), el("div", { klasse: "leer" }),
+        el("div", { klasse: "rz-spalten" }, raumListe(teil.slice(0, halb), letztes, 0, true), teil.length > halb ? raumListe(teil.slice(halb), letztes, 0, true) : null), el("div", { klasse: "leer" }),
         bedienbar ? el("div", { klasse: "reihe" }, knopf("neben", seite ? "Zurück" : "Zur Siegerehrung", () => { mp.seite--; zeichne(); }, { "data-k": "seiteZurueck" }), letzte ? null : knopf("haupt", "Weitere Plätze", () => { mp.seite++; zeichne(); }, { "data-k": "seiteVor" })) : null)];
     }
-    const vorn = l.slice(0, 3), rest = l.slice(3, 8), sockel = [vorn[1], vorn[0], vorn[2]].filter(Boolean), wert = p => letztes ? (p.raus ? `Runde ${p.raus}` : b.ag ? "dabei" : "Sieg") : H.zahlDe(p.wert), richtig = p => `${p.ri} von ${b.ge} richtig`;
+    const vorn = l.slice(0, 3), rest = l.slice(3, 8), sockel = [vorn[1], vorn[0], vorn[2]].filter(Boolean), wert = p => letztes ? (p.raus ? `Runde ${p.raus}` : b.ag ? "dabei" : "Sieg") : `${H.zahlDe(p.p)} Punkte`, richtig = p => `${p.ri} von ${b.ge} richtig`;
     return [raumKopf(b, titel, bedienbar), el("div", { klasse: "rz-ende" },
-      el("div", {}, el("h2", { text: l.length ? endTitel(b, l) : "Spiel beendet" }), el("p", { klasse: "hinweis", text: (l.length > 8 ? `Die besten 8 von ${l.length} · ` : "") + (b.le ? "Alle Fragen sind gespielt" : letztes ? "Ohne Punkte und Bestenliste" : l.length && l[0].w !== null ? "Wertung: Durchschnittspunkte je Frage × 10" + (b.ag ? ` · Abbruch × ${H.zahlDe(QZ.punkte.aktuelle().abbruch, 2)}` : "") : "Punkte, für die Bestenliste braucht es mindestens 5 Fragen") })),
-      el("div", { klasse: "rz-podest" }, sockel.map(p => el("div", { klasse: "rz-platz p" + (vorn.indexOf(p) + 1) + (p.z === "aus" ? " blass" : "") }, el("span", { klasse: "rz-pn", text: p.n }), el("div", { klasse: "rz-stufe" + (p.r === 1 ? " eins" : "") }, el("b", { text: String(p.r) }), el("strong", { text: wert(p) }), el("small", { text: p.z === "aus" ? "ausgestiegen" : richtig(p) }))))),
-      rest.length ? el("div", { klasse: "rz-karten" }, rest.map(p => el("div", { klasse: "rz-karte" + (p.z === "aus" ? " blass" : "") }, el("b", { text: `${p.r}. ${p.n}` }), el("small", { text: `${wert(p)} · ${p.ri} von ${b.ge}` })))) : null,
+      el("div", {}, el("h2", { text: l.length ? endTitel(b, l) : "Spiel beendet" }), el("p", { klasse: "hinweis", text: (l.length > 8 ? `Die besten 8 von ${l.length} · ` : "") + (b.le ? "Alle Fragen sind gespielt" : letztes ? "Ohne Punkte und Bestenliste" : l.length && l[0].w !== null ? "Wertung für Bestenliste = Punkte ÷ Fragen × 10" + (b.ag ? ` · Abbruch × ${H.zahlDe(QZ.punkte.aktuelle().abbruch, 2)}` : "") : "Punkte, für die Bestenliste braucht es mindestens 5 Fragen") })),
+      el("div", { klasse: "rz-podest" }, sockel.map(p => el("div", { klasse: "rz-platz p" + (vorn.indexOf(p) + 1) + (p.z === "aus" ? " blass" : "") }, el("span", { klasse: "rz-pn", text: p.n }), el("div", { klasse: "rz-stufe" + (p.r === 1 ? " eins" : "") }, el("b", { text: String(p.r) }), el("strong", { text: wert(p) }), !letztes && p.w !== null ? el("span", { klasse: "rz-wertung", text: `Wertung ${H.zahlDe(p.w)}` }) : null, el("small", { text: p.z === "aus" ? "ausgestiegen" : richtig(p) }))))),
+      rest.length ? el("div", { klasse: "rz-karten" }, rest.map(p => el("div", { klasse: "rz-karte" + (p.z === "aus" ? " blass" : "") }, el("b", { text: `${p.r}. ${p.n}` }), el("small", { text: `${wert(p)} · ${p.ri} von ${b.ge}` }), !letztes && p.w !== null ? el("small", { text: `Wertung ${H.zahlDe(p.w)}` }) : null))) : null,
       bedienbar ? el("div", { klasse: "rz-knoepfe" }, l.length > 3 ? knopf("neben", "Alle Ergebnisse", () => { mp.seite = 0; zeichne(); }, { "data-k": "alle" }) : null, knoepfe) : null)];
   }
   function jokerKnopf(b, ich){
@@ -5004,7 +5097,7 @@ QZ.ui = (() => {
       el("div", { klasse: "rz-mit" }, el("div", { klasse: "lab" }, el("b", { id: "l-mit", text: titel }), an && !handy ? null : el("small", { text: an ? "Dein Name:" : voll ? "Der Raum ist voll" : "Aus: Du leitest nur das Spiel" })),
         an ? el("input", { id: "ichname", maxlength: "20", autocomplete: "off", "aria-label": "Dein Name", wert: ichName, "data-k": "ichname", bei: { change: ev => eigenerName(ev.target.value) } }) : null,
         el("button", { klasse: "schalter hell", type: "button", role: "switch", "aria-checked": String(an), "aria-labelledby": "l-mit", disabled: voll, "data-k": "schalter:mit", bei: { click: () => { QZ.audio.klick(); selbstMitspielen(!an); zeichne(); } } })),
-      el("div", { klasse: "rz-start" }, knopf("neben", "Modus ändern", () => { zustand.modusWahl = S.regeln().modus; geh("teams"); }, { "data-k": "modusAendern" }), knopf("haupt", "Spiel starten", raumStarten, { "data-k": "start", disabled: !genug })),
+      el("div", { klasse: "rz-start" }, knopf("neben", "Modus ändern", () => { zustand.modusWahl = S.regeln().modus; zustand.teamEntwurf = null; geh("teams"); }, { "data-k": "modusAendern" }), knopf("haupt", "Spiel starten", raumStarten, { "data-k": "start", disabled: !genug })),
       el("p", { klasse: "hinweis", text: genug ? (an && !handy && !QZ.zweitfenster.offen() ? "Beim Spiegeln sehen alle deine Auswahl. " : "") + "Namen antippen, um jemanden zu entfernen" : "Zum Start braucht es mindestens zwei, die mitspielen" }));
   }
 
@@ -5017,12 +5110,12 @@ QZ.ui = (() => {
         : el("p", { klasse: "hinweis", text: "Nach 30 Sekunden kann jemand anderes übernehmen." }), el("p", { klasse: "hinweis", id: "rz-schluss", text: schlussText() }))];
     if(b.pa) return [raumKopf(null, raumPos(b)), raumPause(b, [], ich)];
     if(b.ph === "raum" || (ich && ich.neu)){
-      if(L) return [raumKopf(b, raumTitel(b).slice(0, 2).join(" · ")), el("div", { klasse: "rz-handy" }, el("p", { klasse: "hinweis mitte", text: "Raumcode" }), lesbarerCode(v.code),
+      if(L) return [raumKopf(b, raumTitel(b).slice(0, 2).join(" · ")), el("div", { klasse: "rz-handy" }, el("p", { klasse: "hinweis mitte", text: "Raumcode" }), lesbarerCode(v.code), katalogZeile(b),
         el("div", { klasse: "reihe" }, knopf("neben", "QR-Code zeigen", () => oeffneDialog({ art: "qr" }), { "data-k": "qr" }), knopf("neben", "Link teilen", () => raumTeilen(QZ.raum.link(v.code)), { "data-k": "teilen" })),
         el("h3", { text: `${b.n} ${b.n === 1 ? "ist" : "sind"} dabei` }), el("div", { klasse: "rz-roll" }, raumNamen(mp.spiel.tafel().alle, false, true)), leitFuss())];
       return [raumKopf(null, `Raum ${v.code}`), el("div", { klasse: "rz-handy" }, raumMitte(el("p", { text: spielt || ich ? "Du bist dabei als" : "Du schaust zu" }), ich ? el("div", { klasse: "rz-gross", text: ich.n }) : null,
         el("p", { text: b.ph === "raum" ? "Warten auf den Start" : "Das nächste Spiel startet, sobald dieses zu Ende ist" }),
-        el("div", { klasse: "rz-karte-dunkel" }, el("b", { text: m.name }), el("span", { text: raumTitel(b).slice(1).join(" · ") }), el("p", { klasse: "hinweis", text: teamRegel(m, GERAETE) })),
+        el("div", { klasse: "rz-karte-dunkel" }, el("b", { text: m.name }), el("span", { text: raumTitel(b).slice(1).join(" · ") }), katalogZeile(b), el("p", { klasse: "hinweis", text: teamRegel(m, GERAETE) })),
         el("p", { klasse: "hinweis" }, el("b", { text: String(b.n) }), " im Raum")),
         ich && b.ph === "raum" ? knopf("neben", "Namen ändern", () => { const c = v.code; QZ.raum.verlassen(); raumLeeren(); mp.code = c; mp.schluessel = ""; geh("beitritt"); }, { "data-k": "nameAendern" }) : null,
         knopf("neben", "Raum verlassen", () => oeffneDialog({ art: "raumWeg" }), { "data-k": "verlassen" }))];
@@ -5031,9 +5124,9 @@ QZ.ui = (() => {
       if(L && mp.seite >= 0) return raumEnde({ ...mp.spiel.tafel() }, true);
       const leit = L ? el("div", { klasse: "reihe" }, knopf("neben", "Raum schließen", () => oeffneDialog({ art: "raumZu" }), { "data-k": "zuFragen" }), knopf("haupt", "Neues Spiel", neuesSpiel, { "data-k": "neuesSpiel" })) : el("p", { klasse: "hinweis mitte", text: "Startet die Spielleitung ein neues Spiel, bist du automatisch dabei." });
       const alle = L ? knopf("neben", "Alle Ergebnisse", () => { mp.seite = 0; zeichne(); }, { "data-k": "alle" }) : null;
-      return [raumKopf(b, m.name), el("div", { klasse: "rz-handy" }, raumMitte(spielt ? [el("p", { text: `${b.ag ? "Abgebrochen, Endstand" : "Endstand"} für ${ich.n}` }), el("div", { klasse: "rz-platzzahl", text: String(ich.r) }), el("h2", { text: `von ${b.n}` })] : el("h2", { text: endTitel(b, b.top) })),
-        spielt ? el("div", { klasse: "liste rz-paare" }, paar("Richtige Antworten", `${ich.ri} von ${b.ge}`), letztes ? paar(ich.raus ? "Ausgeschieden" : "Ergebnis", ich.raus ? `Runde ${ich.raus}` : b.ag ? "bis zum Abbruch dabei" : "Sieg") : paar(ich.w === null ? "Punkte" : "Wertung", H.zahlDe(ich.w === null ? ich.p : ich.w))) : null,
-        raumListe(b.top.map(endwert(b)), letztes),
+      return [raumKopf(b, m.name), el("div", { klasse: "rz-handy rz-ende-h" }, raumMitte(spielt ? [el("p", { text: `${b.ag ? "Abgebrochen, Endstand" : "Endstand"} für ${ich.n}` }), el("div", { klasse: "rz-platzzahl", text: String(ich.r) }), el("h2", { text: `von ${b.n}` })] : el("h2", { text: endTitel(b, b.top) })),
+        spielt ? el("div", { klasse: "liste rz-paare" }, paar("Richtige Antworten", `${ich.ri} von ${b.ge}`), letztes ? paar(ich.raus ? "Ausgeschieden" : "Ergebnis", ich.raus ? `Runde ${ich.raus}` : b.ag ? "bis zum Abbruch dabei" : "Sieg") : ich.w === null ? paar("Erreichte Punkte", H.zahlDe(ich.p)) : el("div", { klasse: "rz-zwei" }, [["Erreichte Punkte", ich.p], ["Wertung für Bestenliste", ich.w]].map(([a, w]) => el("div", {}, el("small", { text: a }), el("b", { text: H.zahlDe(w) }))))) : null,
+        raumListe(b.top.map(endwert(b)), letztes, 0, true),
         el("p", { klasse: "hinweis mitte", text: letztes ? "Dieser Modus hat keine Bestenliste." : spielt && ich.w !== null ? "Dein Ergebnis steht jetzt in der Bestenliste auf diesem Gerät." : "Für die Bestenliste braucht es mindestens 5 Fragen." }),
         el("div", { klasse: "leer" }), letztes ? alle : el("div", { klasse: "reihe" }, alle, knopf("neben", "Bestenliste ansehen", () => { zustand.filterModus = b.m + GERAETE; geh("beste"); zustand.filterKat = b.ki; zeichne(); }, { "data-k": "beste" })), leit)];
     }
@@ -5048,11 +5141,13 @@ QZ.ui = (() => {
       : spielt && ich.raus ? el("div", { klasse: "urteil info ruhig", text: "Ausgeschieden, du siehst zu" })
       : L && !spielt ? el("div", { klasse: "urteil info ruhig", text: "Du leitest das Spiel" })
       : b.rG !== null ? el("div", { klasse: "urteil info limit" }, el("span", { id: "rz-limit" })) : L ? el("div", { klasse: "urteil info ruhig", text: "Spielleitung" }) : null;
-    const links = auf ? el("div", { klasse: "rz-ich" }, letztes ? el("span", { text: `${b.ok} von ${b.ma} lagen richtig` }) : spielt ? [el("span", {}, "Platz ", el("b", { text: String(ich.r) }), ` von ${b.n}`), el("span", {}, el("b", { text: H.zahlDe(ich.p) }), " Punkte")] : el("span", { text: `${b.ok} von ${b.ma} richtig` }))
+    const links = auf ? el("div", { klasse: "rz-ich" }, letztes ? el("span", { text: `${b.ok} von ${b.ma} lagen richtig` }) : spielt ? [el("span", {}, "Platz ", el("b", { text: String(ich.r) }), ` von ${b.n}`), el("span", {}, el("b", { text: H.zahlDe(ich.p) }), " Punkte"), L ? el("span", { klasse: "rz-quote", text: `${b.ok} von ${b.ma} richtig` }) : null] : el("span", { text: `${b.ok} von ${b.ma} richtig` }))
       : [darf && b.kj && !abgegeben ? jokerKnopf(b, ich) : null, el("span", { klasse: "leer hinweis mitte", id: "rz-zahl", text: zahlText(b) })];
-    return [raumKopf(b, raumPos(b)), el("div", { klasse: "spiel rz-spiel" }, el("div", { klasse: "frage-box" }, pille, el("div", { klasse: "frage", role: "heading", "aria-level": "2", text: b.f })),
+    /* Quer gehalten sieht die Spielleitung am Handy wie am PC, wer geantwortet hat, bis 8 Namen. */
+    const t = L ? mp.spiel.tafel() : null;
+    return [raumKopf(b, raumPos(b)), t && t.alle.length ? el("div", { klasse: "nur-quer" }, raumLeiste(t)) : null, el("div", { klasse: "spiel rz-spiel" }, el("div", { klasse: "frage-box" }, pille, el("div", { klasse: "frage", role: "heading", "aria-level": "2", text: b.f })),
       raumOpts(b, ich, darf && !auf ? raumAntworten : null),
-      el("div", { klasse: "fuss" + (L && auf ? " rz-doppelt" : "") }, links, auf && !L && b.e ? knopf("neben nur-handy", ikon("hilfe"), () => oeffneDialog({ art: "raumErl", e: b.e }), { "data-k": "erl", "aria-label": "Erläuterung" }) : null, L ? leitKnopf(b) : null))];
+      el("div", { klasse: "fuss" + (L && auf ? " rz-doppelt" : "") }, links, auf && b.e ? knopf("neben nur-handy", ikon("hilfe"), () => oeffneDialog({ art: "raumErl", e: b.e }), { "data-k": "erl", "aria-label": "Erläuterung" }) : null, L ? leitKnopf(b) : null))];
   }
   const paar = (a, w) => el("div", { klasse: "zeile paar" }, el("span", { text: a }), el("span", { klasse: "wert", text: w }));
   function raumSchirm(){
@@ -5090,6 +5185,15 @@ QZ.ui = (() => {
     qr: () => ({ inhalt: [el("h2", { text: `Raum ${QZ.raum.stand().code}` }), QZ.qrcode.bild(QZ.raum.link(QZ.raum.stand().code)), el("p", { text: "Mit der Kamera scannen oder auf der Startseite den Raumcode eingeben." })], fuss: el("div", { klasse: "reihe" }, knopf("haupt", "Schließen", schliesseDialog)) }),
     link: m => [el("h2", { text: "Link teilen" }), el("p", { stil: "overflow-wrap:anywhere;user-select:all", text: m.link }), knopf("haupt", "Schließen", schliesseDialog)],
     raumErl: m => [el("h2", { text: "Gut zu wissen" }), el("p", { stil: "white-space:pre-line", text: m.e }), knopf("haupt", "Schließen", schliesseDialog)],
+    raumKat(){
+      const jetzt = raumKatalog().id;
+      return { kopf: [el("h2", { text: "Katalog für diesen Raum" }), knopf("ico", ikon("x"), schliesseDialog, { "aria-label": "Schließen", "data-k": "x" })],
+        inhalt: [el("div", { klasse: "liste", role: "radiogroup", "aria-label": "Katalog für diesen Raum" }, QZ.katalog.alle().map(k => el("div", { klasse: "feld" },
+          el("button", { klasse: "waehlbar", type: "button", role: "radio", "aria-checked": String(k.id === jetzt), "data-k": "raumkat:" + k.id, bei: { click: () => { QZ.audio.klick(); raumKatalogWaehlen(k); } } },
+            el("span", { klasse: "radio" + (k.id === jetzt ? " an" : "") }), el("span", { klasse: "lab" }, k.name, el("small", { text: `${H.zahlDe(k.fragen.length)} Fragen` })))))),
+          el("p", { klasse: "hinweis", text: "Weitere Kataloge fügst du im Menü unter Einstellungen → Fragenkatalog hinzu." })],
+        fuss: el("div", { klasse: "reihe" }, knopf("haupt", "Schließen", schliesseDialog)) };
+    },
     entfernen: m => [el("h2", { text: `${m.name} entfernen?` }), el("p", { text: "Das Gerät verlässt den Raum. Mit dem Raumcode ist ein neuer Beitritt möglich, solange das Spiel nicht läuft." }),
       el("div", { klasse: "reihe" }, knopf("neben", "Abbrechen", schliesseDialog), knopf("neben rot", "Entfernen", () => { QZ.raum.senden({ art: "entfernen", id: m.id }); schliesseDialog(); }, { "data-k": "entfernenJa" }))],
     raumWeg(){
@@ -5173,6 +5277,20 @@ QZ.ui = (() => {
           : el("p", { text: `Falsch oder Zeit abgelaufen: ${H.zahlDe(f.falsch)}. Die Wertung teilt die Punkte durch die Minuten und belohnt längere Spiele mit ${H.zahlDe(f.ausdauer * 100)} % je Minute über 3.` }),
         klauen ? el("p", { text: `Klauen: Nach einer falschen Antwort darf jemand anderes aus den übrigen wählen. Richtig +${f.klauenRichtig}, falsch ${H.zahlDe(f.klauenFalsch)}. Nach einem Joker wird nicht geklaut.` }) : null,
         el("p", { text: "Mit Joker zählt der Grundwert nur halb." }),
+        knopf("haupt", "Verstanden", schliesseDialog)];
+    },
+    /* Rechenweg der Wertung mit den Zahlen des beendeten Spiels. */
+    wertung(){
+      const e = zustand.bild.ergebnis, f = QZ.punkte.aktuelle(), ta = e.modus === "timeattack", dauer = 1 + f.ausdauer * (e.gewaehlt - 3);
+      const zeile = (a, w) => el("div", { klasse: "zeile" }, el("div", { text: a }), el("span", { klasse: "wert", text: w }));
+      return [el("h2", { text: "So entsteht die Wertung" }),
+        el("p", { text: ta ? "Die Punkte werden durch die Minuten geteilt. So lassen sich kurze und lange Spiele vergleichen." : "Nach einem Abbruch zählt nur ein Teil der Punkte." }),
+        el("div", { klasse: "liste rechenweg" },
+          zeile("Erreichte Punkte", H.zahlDe(ta ? e.roh : e.rohPlus)),
+          ta ? zeile("Geteilt durch Minuten", "÷ " + H.zahlDe(e.minuten, Number.isInteger(e.minuten) ? 0 : 1)) : null,
+          ta && f.ausdauer && e.gewaehlt !== 3 ? zeile(`${H.zahlDe(f.ausdauer * 100)} % ${e.gewaehlt > 3 ? "Bonus je Minute über 3" : "Abzug je Minute unter 3"}`, "× " + H.zahlDe(dauer, 2)) : null,
+          e.abgebrochen ? zeile("Abbruch", "× " + H.zahlDe(f.abbruch, 2)) : null,
+          zeile("Wertungspunkte (gerundet)", "= " + H.zahlDe(e.wert))),
         knopf("haupt", "Verstanden", schliesseDialog)];
     },
     /* m.danach: Aktion nach richtiger PIN (sonst Einstellungen öffnen); m.zurueck: Dialog, zu dem „Abbrechen“ zurückführt. */
@@ -5364,7 +5482,8 @@ QZ.ui = (() => {
       const titel = (/^#\s+(.+)$/m.exec(md) || [])[1] || "Hirnblitz";
       return { kopf: [el("h2", { text: titel }), knopf("ico", ikon("x"), schliesseDialog, { "aria-label": "Schließen", "data-k": "x" })],
         inhalt: [anleitung ? el("p", {}, "Alle Regeln im Detail und das Katalogformat: ", el("a", { stil: "color:var(--primaer);font-weight:700", href: QZ.anleitung.voll, target: "_blank", rel: "noopener noreferrer", "data-k": "anleitungvoll", text: "Ausführliche Anleitung öffnen" })) : null,
-          el("div", { klasse: "doku" }, markdownZuElementen(md.replace(/^#\s+.+\n?/m, ""))),
+          el("div", { klasse: "doku" }, markdownZuElementen(md.replace(/^#\s+.+\n?/m, "")),
+            m.welche === "kontakt" ? el("p", {}, "Für Nutzung und Weitergabe gilt die ", el("a", { stil: "color:var(--primaer);font-weight:700", href: QZ.rechtliches.lizenz, target: "_blank", rel: "noopener noreferrer", "data-k": "lizenz", text: "Lizenz von Hirnblitz" }), ".") : null),
           /* Widerspruch gegen die Nutzungszählung, ohne PIN erreichbar (BL-39). */
           m.welche === "datenschutz" && QZ.nutzung.online() ? schalter("zaehlen", "Nutzung mitzählen",
             QZ.nutzung.erlaubt() && QZ.nutzung.blockiert() ? "Dein Browser blockiert die Zählung, zum Beispiel durch einen Werbeblocker. Es wird nichts gezählt." : "Aufrufe und gestartete Spiele ohne Namen und Gerätekennung",
@@ -5452,7 +5571,7 @@ QZ.ui = (() => {
     if(!zustand.teamEntwurf){
       const e = QZ.einstellungen, alt = Array.isArray(e.wert("teamNamen")) ? e.wert("teamNamen") : [];
       const anzahl = QZ.modi.WAHL.versusTeams.includes(e.wert("versusTeams")) ? e.wert("versusTeams") : 2;
-      zustand.teamEntwurf = { anzahl, namen: Array.from({ length: 6 }, (_, i) => String(alt[i] || "").slice(0, 20)), fehler: "", eigen: null, fragenFehler: "", zwischen: null, zwischenFehler: "" };
+      zustand.teamEntwurf = { anzahl, namen: Array.from({ length: 6 }, (_, i) => String(alt[i] || "").slice(0, 20)), fehler: "", eigen: null, fragenFehler: "", zwischen: null, zwischenFehler: "", katalog: "" };
     }
     return zustand.teamEntwurf;
   }
@@ -5467,7 +5586,7 @@ QZ.ui = (() => {
     if(leitet()) art = "geraete";
     const teamWahl = W.versusTeams.filter(n => n >= (m.minTeams || 2) && (art !== "buzzerteam" || n <= QZ.tasten.STANDARD.teams.length));
     const anzahl = Math.max(teamWahl[0], Math.min(ent.anzahl, teamWahl[teamWahl.length - 1]));
-    const n = QZ.katalog.aktiv().fragen.length, max = Math.max(1, art === "abwechseln" ? Math.floor(n / anzahl) : n);
+    const n = (art === "geraete" ? raumKatalog() : QZ.katalog.aktiv()).fragen.length, max = Math.max(1, art === "abwechseln" ? Math.floor(n / anzahl) : n);
     const alt = e.wert("versusFragen"), gemerkt = Number.isInteger(alt) && alt >= 0 ? Math.min(alt, max) : Math.min(10, max);
     let fragen = gemerkt, feld = W.versusFragen.includes(gemerkt) ? "" : String(gemerkt);
     if(ent.eigen !== null){
@@ -5847,7 +5966,7 @@ QZ.ui = (() => {
     /* Bei vielen Teams rollt die Leiste am Handy: das Team am Zug bleibt sichtbar. */
     const dran = app.querySelector(".teamchip.amzug");
     if(dran) dran.parentElement.scrollLeft = dran.offsetLeft - (dran.parentElement.clientWidth - dran.offsetWidth) / 2;
-    const name = app.querySelector("#name") || app.querySelector("#pin");
+    const vor = zustand.modal ? ".dialog " : "", name = app.querySelector(vor + "#name") || app.querySelector(vor + "#pin");
     if(name) name.focus();
     else if(zustand.modal){ const d = app.querySelector(".dialog button"); if(d) d.focus({ preventScroll: true }); }
     else if(fokus){ const z = Array.from(app.querySelectorAll("[data-k]")).find(e => e.dataset.k === fokus); if(z) z.focus({ preventScroll: true }); }
@@ -5880,7 +5999,7 @@ QZ.ui = (() => {
       else if(e.art === "geklaut"){ QZ.audio.geklaut(); zustand.animieren = true; }
       else if(e.art === "klauenFrei") QZ.audio.buzzerFrei(0.4);
       else if(e.art === "ausgeschieden") QZ.audio.ausgeschieden();
-      else if(e.art === "ende"){ zustand.scr = "ergebnis"; zustand.modal = null; zustand.nochDa = null; }
+      else if(e.art === "ende"){ zustand.nameEntwurf = ""; zustand.scr = "ergebnis"; zustand.modal = null; zustand.nochDa = null; }
       else if(e.art === "blitz") blitzEffekt(e.wert);
       else if(e.art === "stillEingetragen") zeigeHinweis(QZ.modi.hole(bild.modus) && QZ.modi.hole(bild.modus).wertung === "punkte"
         ? `Ergebnis als „${e.name}“ eingetragen` : `Serie von ${e.wert} als „${e.name}“ eingetragen`);
@@ -6048,7 +6167,7 @@ QZ.ui = (() => {
     if(!zustand.einstEntsperrt || !QZ.pin.gesetzt() || performance.now() - letzteEingabe < SPERRE_EINST_MS) return;
     zustand.einstEntsperrt = false;
     if(zustand.scr === "einst"){ geh("menu"); zeigeHinweis("Einstellungen nach 2 Minuten ohne Eingabe gesperrt"); }
-    else if(zustand.modal && zustand.modal.art === "katwahl"){ schliesseDialog(); zeigeHinweis("Katalogauswahl nach 2 Minuten ohne Eingabe geschlossen"); }
+    else if(zustand.modal && ["katwahl", "raumKat"].includes(zustand.modal.art)){ schliesseDialog(); zeigeHinweis("Katalogauswahl nach 2 Minuten ohne Eingabe geschlossen"); }
   }
   return { zurueck, tiefe, zustand, starten, anzeigeStarten, einstSperren, zeichne, zeigeHinweis, oeffneDialog, schliesseDialog, nochDa, naechsteFolie, neueVersion, markdownZuElementen,
     uhrenZeichnen, zumStandby, bereitgestellteSuchen, katalogAngebot, raumAusAdresse, _mp: mp };
@@ -6072,13 +6191,13 @@ QZ.anleitung = {
 
 - **Endlos:** Fragen ohne Ende. Der Blitz zählt deine richtigen Antworten in Folge.
 - **Countdown:** wie Endlos, aber mit Zeitlimit je Frage. Zeitablauf zählt als falsch.
-- **Time Attack:** so viele Punkte wie möglich in 2 bis 15 Minuten. Schnelle richtige Antworten bringen Bonus, Fehler kosten Punkte.
+- **Time Attack:** so viele Punkte wie möglich in 2 bis 15 Minuten. Schnelle richtige Antworten bringen Bonus, Fehler kosten Punkte. Für die Bestenliste zählt die Wertung: Punkte geteilt durch Minuten, mit Bonus für lange Spiele.
 - **Survival:** drei Leben, jeder Fehler kostet eins.
 
 ## Gegeneinander
 
 - Zu zweit bis zu sechst an einem Gerät, abwechselnd oder mit Buzzer. Ihr könnt einzeln oder als Team antreten.
-- **Versus:** Richtige und schnelle Antworten bringen Punkte, Fehler kosten Punkte. Es gewinnt, wer die meisten Punkte pro Frage hat.
+- **Versus:** Richtige und schnelle Antworten bringen Punkte, Fehler kosten Punkte. Es gewinnt, wer die meisten Punkte pro Frage hat. Für die Bestenliste zählt die Wertung: Punkte geteilt durch Fragen, mal 10. Dafür braucht es mindestens 5 Fragen.
 - **Versus Countdown:** wie Versus, aber mit Zeitlimit je Frage.
 - **Versus Time Attack:** wie Versus, aber alle spielen gegen eine gemeinsame Uhr.
 - **Last One Standing:** ab 3, ohne Punkte. Abwechselnd scheidet aus, wer falsch antwortet. Liegen alle falsch, bleiben alle dabei. Mit Buzzer ist sicher, wer richtig antwortet. Wer am Ende noch ohne richtige Antwort ist, scheidet aus.
@@ -6095,7 +6214,7 @@ QZ.anleitung = {
 ## Mit eigenen Geräten spielen
 
 - Bis zu 40 Geräte spielen mit, im selben Raum oder an verschiedenen Orten. Alle antworten gleichzeitig auf dieselbe Frage.
-- **Raum öffnen:** Wähle unter „Gegeneinander“ einen Modus, dann „Mit eigenen Geräten spielen“ und „Raum öffnen“. Dein Gerät leitet das Spiel.
+- **Raum öffnen:** Wähle unter „Gegeneinander“ einen Modus, dann „Mit eigenen Geräten spielen“ und „Raum öffnen“. Den Katalog wählst du dort nur für diesen Raum. Dein Gerät leitet das Spiel.
 - **Beitreten:** Scanne den QR-Code oder gib den Raumcode auf der Startseite ein. Nach dem Start kommt niemand Neues dazu.
 - Reißt die Verbindung ab, kommst du von selbst zurück und behältst deine Punkte. Siehst du eine Frage schon und antwortest nicht, kostet das Punkte, auch wenn du die Verbindung trennst (außer in Last One Standing). Fällt die Spielleitung aus, kann nach 30 Sekunden jemand anderes übernehmen.
 - Das geht nur in der Online-Fassung mit Internet. Namen und Antworten laufen über einen Vermittlungsdienst, mehr dazu in den Datenschutzhinweisen. Ein Spitzname genügt.
@@ -6129,6 +6248,7 @@ E-Mail: quaigonstito@gmail.com
 
 Das Quiz ist kostenlos und werbefrei. Es ist kein Angebot einer Behörde oder eines Unternehmens, auch wenn einzelne Fragenkataloge eine Organisation im Namen tragen.
 `; },
+  lizenz: "https://github.com/quaigonsTiTo/hirnblitz/blob/main/LICENSE.md",
   get datenschutz(){ return `# Datenschutzhinweise
 
 Hirnblitz speichert deine Ergebnisse auf deinem Gerät. Nur bei Multiplayer-Spielen mit eigenen Geräten laufen Name, Antworten und Punkte über einen Vermittler bei Cloudflare. Das Quiz setzt keine Cookies, zeigt keine Werbung und erstellt keine Nutzerprofile. Beim Aufruf der Online-Fassung verarbeiten der Hoster GitHub und der Zähldienst GoatCounter deine IP-Adresse, beim Spielen mit eigenen Geräten auch Cloudflare.
@@ -6208,6 +6328,10 @@ QZ.aenderungslog = {
   get datei(){ return `Hirnblitz_Aenderungslog_v${QZ.VERSION}.md`; },
   fertig: false,
   eintraege: [
+    { version: "0.14", monat: "Dezember 2026",
+      neu: ["Multiplayer mit eigenen Geräten: Fragenkatalog direkt für den Raum wählbar (Online-Fassung)."],
+      verbessert: ["Spielmodi zeigen am Ende erreichte Spiel-Punkte und Wertungspunkte für die Bestenliste.", "Eigene Geräte: Die Spielleitung sieht ihren Platz, ihre Punkte und die Erläuterung in jeder Ansicht."],
+      behoben: ["Handy quer: Antworten sind nicht mehr verdeckt oder abgeschnitten."] },
     { version: "0.13", monat: "Dezember 2026",
       neu: ["Multiplayer mit eigenen Geräten: per QR-Code oder Raumcode beitreten, mit gemeinsamem Bildschirm oder nur mit Handys (Online-Fassung)."],
       verbessert: ["„Last Team Standing“ heißt jetzt „Last One Standing“."],
@@ -6907,6 +7031,8 @@ QZ.selbsttest = (() => {
       const roh = { bild: { ph: "frage", m: "versus", f: "<img src=x onerror=alert(1)>", o: ["a", 5, {}, "d", "e"], r: 1, e: "Lösung", nr: 1e99, rF: "x", fremd: 1 }, zahl: [1, "2", null] }, g = R.lesen(roh);
       gleich("Raum: fremde Nachricht wird Feld für Feld geprüft", [g.bild.o, g.bild.r, g.bild.e, g.bild.nr, g.bild.rF, "fremd" in g.bild, g.zahl], [["a", "", "", "d"], -1, "", 1e6, null, false, [1, 0, 0]]);
       const kb = R.lesen({ bild: { ph: "raum", m: "versus", ki: "k".repeat(200), kn: { x: 1 } } }).bild; gleich("Raum: Angaben zum Katalog werden gekürzt und geprüft", [kb.ki.length, kb.kn], [80, ""]);
+      const zn = R.lesen({ bild: { ph: "ende", m: "versus", kn: "Gut\u202Eev\u0000il\n Kat", top: [{ n: "A\u200Bnna\u2066", r: 1, p: 5 }] }, ich: { id: 1, n: "\u202EBen\u0007" } });
+      gleich("Raum: Steuerzeichen in Namen fallen weg", [zn.bild.kn, zn.bild.top[0].n, zn.ich.n, QZ.hilfen.einzeilig("Zoë 👍 Müller", 24)], ["Gutevil Kat", "Anna", "Ben", "Zoë 👍 Müller"]);
       gleich("Raum: unbrauchbare Nachrichten fallen weg", [null, 5, "x", [], {}, { bild: { ph: "x", m: "versus" } }, { bild: { ph: "raum", m: "constructor" } }, { zahl: [1] }].map(x => R.lesen(x)), Array(8).fill(null));
       const m = R.neu({}, uhr); gleich("Raum: beschädigter Spielstand wird abgewiesen oder bereinigt", [m.laden(null), m.laden({ phase: "frage" }), m.laden({ phase: "frage", k: { modus: "__proto__" }, spieler: [{ id: "1", name: 7, punkte: "9" }, 3], q: { o: "x" }, vorrat: 7, antworten: [], uF: { ms: Infinity } }), m.phase(), m.spieler()[0].name, m.spieler()[0].punkte, m.regeln().modus], [false, false, true, "zwischen", "Gast", 0, "versus"]);
       const s1 = spiel({ fragen: 5 }); antworten(s1, 1, 0); const s2 = R.neu({}, uhr); s2.laden(JSON.parse(JSON.stringify(s1.sichern()))); s2.antwort(3, 1, 1); s1.antwort(3, 1, 1);
