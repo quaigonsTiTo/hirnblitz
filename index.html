@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dMiQW5qpjcu719euEwQFRI6+gPxXpCWxQJBxaAHAekI=' 'sha256-3xt03wJe8Ve9/1sqVSfTPlkzoTiOza5XrQnMlaSdtfM='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hirnblitz.goatcounter.com/count; manifest-src 'self'; worker-src 'self'; connect-src 'self' wss://vermittler.quaigonstito.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-V/k6B5FftHticr5/XX1dmrW5qORQ4KBEuXa5kIPUjKQ=' 'sha256-3xt03wJe8Ve9/1sqVSfTPlkzoTiOza5XrQnMlaSdtfM='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://hirnblitz.goatcounter.com/count; manifest-src 'self'; worker-src 'self'; connect-src 'self' wss://vermittler.quaigonstito.workers.dev https://vermittler.quaigonstito.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="author" content="Junghans, Marek">
 <meta name="description" content="Hirnblitz: Quiz für Handy und Beamer">
 <meta name="theme-color" content="#142152">
@@ -211,6 +211,10 @@ button.serie:hover{background:var(--flaeche-hover)}
 .zeile.weg{background:#e9ebf2;color:#5c6379}.zeile.weg b{text-decoration:line-through;font-weight:600}.zeile.weg .wert{font-weight:600}
 .app.beamer .zeile.paar{padding:.3em 1em}
 .zeile:first-child{border-top:0}
+.weltname{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;min-height:2.6em;min-width:0}.weltname:focus-visible{outline:3px solid var(--primaer);outline-offset:2px}
+.zeile:has(.loesch){grid-template-columns:2.2em 1fr auto auto}
+.dialog-scroll>.feld{flex:none}.leerliste.liste+.neben{margin-top:.8em;width:100%}
+.katname input{letter-spacing:0;font-size:1.1em;text-align:left;max-width:none;width:100%;align-self:stretch}.app .weltwahl{justify-content:center}.weltknoepfe{display:flex;flex-direction:column;gap:.6em;margin-top:.8em}.rz-welt{display:flex;flex-direction:column;gap:.4em}
 .zeile .rang{font-weight:800;text-align:center;border-radius:50%;width:1.9em;height:1.9em;display:grid;place-items:center;background:#e7ebf7}
 .zeile:nth-child(-n+3) .rang{background:var(--blitz)}
 .zeile b{overflow-wrap:anywhere}
@@ -521,6 +525,10 @@ button.rz-name:hover{background:var(--flaeche-hover)}
 .nur-quer{display:none}
 /* „Weiter“ kurz gesperrt: blass, füllt sich gleichmäßig. */
 .haupt.rz-warten:disabled{opacity:1;cursor:default;color:var(--tinte);background:linear-gradient(var(--blitz),var(--blitz)) no-repeat 0 0/0 100%,#b5a669;animation:rz-fuellen var(--dauer) linear var(--seit) both}
+@keyframes drehen{to{transform:rotate(1turn)}}
+.kreisel{display:inline-block;flex:none;width:1.1em;height:1.1em;border:.18em solid currentColor;border-right-color:transparent;border-radius:50%;animation:drehen .9s linear infinite}
+.rz-mitte>.kreisel{font-size:1.6em}.rz-mitte>.rz-bau{display:flex;align-items:center;justify-content:center;gap:.6em;color:var(--hell);font-variant-numeric:tabular-nums}.rz-netz .kreisel{margin-right:.6em;vertical-align:-.15em}
+@media (prefers-reduced-motion:reduce){.kreisel{animation-duration:3s}}
 @keyframes rz-fuellen{to{background-size:100% 100%,auto}}
 .rz-kat{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rz-handy>.rz-kat{text-align:center}
 .rz-katalog .ikon{flex:none;margin-left:auto}
@@ -535,9 +543,9 @@ button.rz-name:hover{background:var(--flaeche-hover)}
 .app.beamer .ergebnis.knapp{max-width:46em;gap:.45em;padding:.8em 1.5em}.app.beamer .ergebnis.knapp .zahl{font-size:3em}
 @media (max-height:500px) and (min-aspect-ratio:1/1){.app .ergebnis.knapp{max-width:52em;margin:0 auto;width:100%;gap:.42em;padding:.4em 1.5em}.app .ergebnis.knapp .zahl{font-size:2em}.app .ergebnis.knapp h2{font-size:1.1em!important}.app .ergebnis.knapp input{padding:.35em 1em}.app .ergebnis.knapp p,.app .ergebnis.knapp label{line-height:1.3}}
 @media (min-width:640px) and (min-aspect-ratio:1/1){.app .ergebnis.spalten.spalten{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:3em;row-gap:1em;align-content:safe center;max-width:58em;width:100%;margin:0 auto;padding:1em 1.5em}.app .ergebnis.spalten.spalten>div{margin:0;gap:.6em}.app .ergebnis.spalten.spalten>div:first-child{grid-column:1/-1;gap:.3em}.app .ergebnis.spalten.spalten>div:nth-child(2){justify-content:center}.app .ergebnis.spalten.spalten>div:last-child{justify-content:center;border-left:1px solid var(--strich);padding-left:3em}.app .ergebnis.spalten.spalten .reihe,.app .ergebnis.spalten.spalten div:has(>input){max-width:none}.app .ergebnis.spalten.spalten .zahl{font-size:4.2em}}
-@media (min-width:640px) and (max-height:500px) and (min-aspect-ratio:1/1){.app .ergebnis.spalten.spalten{column-gap:1.2em;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.app .ergebnis.spalten.spalten>div:last-child{padding-left:1.2em}.app .ergebnis.spalten.spalten .reihe button{padding-left:.5em;padding-right:.5em;white-space:nowrap}.app .ergebnis.spalten.spalten .zahl{font-size:3.4em}}
+@media (min-width:640px) and (max-height:500px) and (min-aspect-ratio:1/1){.app .ergebnis.spalten.spalten{column-gap:1.2em;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.app .ergebnis.spalten.spalten>div:last-child{padding-left:1.2em}.app .ergebnis.spalten.spalten .reihe button{padding-left:.5em;padding-right:.5em;white-space:nowrap}.app .ergebnis.spalten.spalten .wahl2 button{white-space:normal}.app .ergebnis.spalten.spalten .hinweis{font-size:.72em}.app .ergebnis.spalten.spalten label{font-size:.82em}.app .ergebnis.spalten.spalten .wahl2 button{min-height:0;padding-top:.4em;padding-bottom:.4em;font-size:.92em}.app .ergebnis.spalten.spalten .zahl{font-size:3.4em}}
 .zwei .wert>span+span{font-weight:500;font-size:.88em;color:var(--tinte-2);align-self:center}.rz-zwei>div+div b{font-weight:500;font-size:1.05em;opacity:.8}
-@media (max-width:600px) and (max-height:700px){.rz-ende-h{gap:.4em}.rz-ende-h .rz-mitte{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 .5em}.rz-ende-h .rz-mitte>p{width:100%}.rz-ende-h .rz-platzzahl{font-size:2.6em}.rz-ende-h .zeile{padding:.3em 1em}.rz-zwei>div{padding:.35em 1em}.rz-zwei small{font-size:.78em}}
+@media (max-width:600px) and (max-height:700px){.rz-ende-h{gap:.4em}.rz-ende-h .rz-mitte{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 .5em}.rz-ende-h .rz-mitte>p{width:100%}.rz-ende-h .rz-platzzahl{font-size:2.6em}.rz-ende-h .zeile{padding:.2em .9em;font-size:.9em}.rz-zwei>div{padding:.35em 1em}.rz-zwei small{font-size:.78em}.rz-ende-h .haupt,.rz-ende-h .neben{min-height:2.75em;padding-top:.45em;padding-bottom:.45em}.rz-handy.rz-ende-h{gap:.25em}.rz-ende-h .rz-welt{gap:.2em}.rz-ende-h .hinweis{font-size:.75em}}
 /* Handy quer: Antworten in zwei Spalten, damit alles auf den Schirm passt. */
 @media (max-height:500px) and (min-aspect-ratio:1/1){
 .app.handy .spiel{gap:.45em;padding:.95em 1em .55em}
@@ -582,7 +590,7 @@ const QZ = {};
 /* ===== VERSION =====
    Versionsnummer der herunterladbaren App (V-01 bis V-04). Vor der Freigabe 0.x, erste Freigabe 1.0.
    Sichtbar auf dem Startbildschirm und im Bildschirm Info. */
-QZ.VERSION = "0.14";
+QZ.VERSION = "0.15";
 QZ.STAND = "Dezember 2026";
 
 /* ===== HILFEN =====
@@ -1030,7 +1038,7 @@ QZ.katalog = (() => {
     } else throw new QZ.zip.ZipFehler("Bitte eine Excel-Datei (.xlsx) oder CSV-Datei (.csv) wählen.");
     const ergebnis = pruefen(roh.zeilen);
     return {
-      ...ergebnis, quelle, datei: datei.name,
+      ...ergebnis, p: await QZ.welt.pruefsumme(ergebnis.fragen), quelle, datei: datei.name,
       id: idAusDateiname(datei.name),
       name: (roh.katalogname || basisName(datei.name)).slice(0, MAX_NAME),
       genugFragen: ergebnis.fragen.length >= MIN_FRAGEN
@@ -1053,8 +1061,10 @@ QZ.katalog = (() => {
   /* Liefert false, wenn der Speicher voll ist oder alle Kataloge zusammen die Grenze überschreiten (Grund in letzterFehler). */
   let letzterFehler = "";
   function speichern(bericht, herkunft = "eigener"){
-    const liste = importierte().filter(k => k.id !== bericht.id);
-    liste.push({ id: bericht.id, name: bericht.name, datei: bericht.datei, eingebaut: false, herkunft, importiert: new Date().toISOString(), fragen: bericht.fragen });
+    const liste = importierte().filter(k => k.id !== bericht.id), alt = importierte().find(k => k.id === bericht.id);
+    /* v: Prüfsummen früherer Fassungen, damit die weltweite Bestenliste nach einer Korrektur weiterläuft (BL-41). */
+    const v = !alt || !alt.p ? [] : alt.p === bericht.p ? alt.v || [] : QZ.welt.gleicherKatalog(alt.fragen, bericht.fragen) ? [alt.p, ...(alt.v || [])].filter(x => x !== bericht.p).slice(0, 5) : [];
+    liste.push({ id: bericht.id, name: bericht.name, datei: bericht.datei, eingebaut: false, herkunft, importiert: new Date().toISOString(), ...(bericht.p && { p: bericht.p }), ...(v.length && { v }), fragen: bericht.fragen });
     if(JSON.stringify(liste).length > MAX_SPEICHER){
       letzterFehler = "Alle eigenen und bereitgestellten Kataloge zusammen sind zu groß. Bitte zuerst einen anderen Katalog löschen.";
       return false;
@@ -1065,6 +1075,20 @@ QZ.katalog = (() => {
     if(ok && herkunft === "eigener" && QZ.nutzung) QZ.nutzung.katalogGeladen();
     return ok;
   }
+  function setzePruefsumme(id, p){ QZ.speicher.schreib("kataloge", { liste: importierte().map(k => k.id === id ? { ...k, p } : k) }); }
+  /* Katalognamen sind auf einem Gerät eindeutig (K-03). ausser: Katalog, der ersetzt wird und seinen Namen behalten darf. */
+  const mitNamen = (name, ausser = "") => alle().find(k => k.id !== ausser && H.vergleichsform(k.name) === H.vergleichsform(name)) || null;
+  function freierName(name, ausser = ""){
+    if(!mitNamen(name, ausser)) return name;
+    const stamm = name.replace(/-\d{1,3}$/, "");
+    for(let n = 2; ; n++){ const neu = stamm.slice(0, MAX_NAME - 4) + "-" + n; if(!mitNamen(neu, ausser)) return neu; }
+  }
+  /* Bericht für einen Katalog, der neben dem vorhandenen stehen soll: eigener Name, eigene Kennung, leere Listen. */
+  function alsNeuer(bericht, name){
+    const stamm = "datei:" + H.vergleichsform(name); let id = stamm;
+    for(let n = 2; hole(id); n++) id = stamm + "-" + n;
+    return { ...bericht, id, name };
+  }
   function loeschen(id){
     if(id === standard.id) return false;
     QZ.speicher.schreib("kataloge", { liste: importierte().filter(k => k.id !== id) });
@@ -1072,7 +1096,7 @@ QZ.katalog = (() => {
     if(QZ.einstellungen.wert("katalog") === id) setzeAktiv(standard.id);
     return true;
   }
-  return { pruefen, einlesen, basisName, idAusDateiname, frageId, setzeStandard, alle, hole, aktiv, aktivId, setzeAktiv, speichern, loeschen, MIN_FRAGEN, MAX_FRAGEN,
+  return { pruefen, einlesen, basisName, idAusDateiname, frageId, setzeStandard, alle, hole, aktiv, aktivId, setzeAktiv, speichern, loeschen, setzePruefsumme, mitNamen, freierName, alsNeuer, MIN_FRAGEN, MAX_FRAGEN, MAX_NAME,
     get letzterFehler(){ return letzterFehler; } };
 })();
 
@@ -1572,7 +1596,7 @@ const STANDARDKATALOG = {
       r: "1.024",
       w: ["512", "1.000", "2.048", "1.042", "1.048.576", "8.192"],
       h: "1.337",
-      e: "Ein Kilobyte (kB) hat nach SI 1.000 Byte. Die Binärpräfixe wie Kibi führte die IEC 1998 ein. Quelle: IEC 80000-13"
+      e: "Ein Kibibyte (KiB) hat 2¹⁰ = 1.024 Byte, ein Kilobyte (kB) nach SI dagegen genau 1.000 Byte. Im Alltag und in Windows steht Kilobyte trotzdem oft für 1.024 Byte. Die Binärpräfixe wie Kibi führte die IEC 1998 ein. Quelle: IEC 80000-13"
     },
     {
       f: "Wo wurde „Stille Nacht, heilige Nacht“ 1818 erstmals aufgeführt?",
@@ -1921,7 +1945,9 @@ QZ.punkte = (() => {
     for(const k of ANPASSBAR) if(Number.isFinite(eigen[k])) f[k] = eigen[k];
     return f;
   }
-  return { FAKTOREN, ANPASSBAR, aktuelle, jeFrage, timeAttack, survival, versus };
+  /* Weichen die Einstellungen von den Standardregeln ab? Weltweit zählt immer die Wertung nach Standardregeln (BL-41). */
+  const eigene = (f = aktuelle()) => ANPASSBAR.some(k => f[k] !== FAKTOREN[k]);
+  return { FAKTOREN, ANPASSBAR, aktuelle, eigene, jeFrage, timeAttack, survival, versus };
 })();
 
 /* ===== MODI =====
@@ -1976,7 +2002,7 @@ QZ.einstellungen = (() => {
     jokerCountdown: false, jokerTimeattack: false, jokerSurvival: false, countdownS: 15, timeattackMin: 5, survivalS: 0,
     jokerVersus: false, versusFragen: 10, versusTeams: 2, versusEingabe: "geraete", teamNamen: [], buzzerTasten: null,
     versusCountdownS: 15, versusTimeattackMin: 5, klauen: false, jokerVersusCountdown: false, jokerVersusTimeattack: false, jokerLastteam: false,
-    faktoren: {}, pinHash: "", zweitanzeige: false, zwischenAn: false, zwischenAbstand: null, raumName: "" };
+    faktoren: {}, pinHash: "", zweitanzeige: false, zwischenAn: false, zwischenAbstand: null, raumName: "", weltStatistik: true, weltHinweis: false };
   let werte = Object.assign({}, STANDARD, QZ.speicher.lies("einstellungen", {}));
   /* „Abwechseln“ war bis 0.13 voreingestellt und wurde mitgespeichert. Es bleibt nur, wer so schon gespielt hat (dann stehen Namen da). */
   if(werte.versusEingabe === "abwechseln" && !(Array.isArray(werte.teamNamen) && werte.teamNamen.length)) werte.versusEingabe = STANDARD.versusEingabe;
@@ -2254,7 +2280,7 @@ QZ.abzeichen = (() => {
    Gerätewechsel (BL-20). Der Import prüft Aufbau und Werte, baut die Daten neu auf und ersetzt die vorhandenen. */
 QZ.sicherung = (() => {
   const FORMAT = "hirnblitz-sicherung", VERSION = 1, MAX_BYTES = 5 * 1024 * 1024, MAX_ZEICHEN = 1500000;
-  const TEILE = ["statistik", "bestenlisten", "abzeichen", "fortschritt"];
+  const TEILE = ["statistik", "bestenlisten", "abzeichen", "fortschritt", "welteigene"];
   class SicherungFehler extends Error {}
   const istObjekt = w => w !== null && typeof w === "object" && !Array.isArray(w);
   /* Schlüssel, die in JavaScript-Objekten Sonderbedeutung haben, werden nie übernommen. */
@@ -2266,6 +2292,7 @@ QZ.sicherung = (() => {
   function erstellen(){
     const daten = {};
     for(const k of TEILE) daten[k] = QZ.speicher.lies(k, {});
+    daten.welteigene = QZ.welt.eigene();
     return { format: FORMAT, version: VERSION, app: QZ.VERSION, erstellt: new Date().toISOString(), daten };
   }
   function dateiname(){ return `Hirnblitz_Sicherung_${QZ.hilfen.tagSchluessel()}.json`; }
@@ -2304,7 +2331,9 @@ QZ.sicherung = (() => {
         for(const [id, w] of eintraege(f)) if(Array.isArray(w)) kat[text(id, 200)] = [zahl(w[0]), tag(w[1]) || ""];
       }
       return aus;
-    }
+    },
+    /* Weltweite Einträge mit Löschschlüssel (BL-41), damit sie sich auch auf dem neuen Gerät löschen lassen. */
+    welteigene: l => QZ.welt.sauber(l)
   };
   /* Liest den Dateiinhalt und liefert bereinigte Daten mit einer kurzen Übersicht für die Rückfrage. */
   function pruefen(inhalt, bytes = inhalt.length){
@@ -2314,16 +2343,16 @@ QZ.sicherung = (() => {
     if(!istObjekt(roh) || roh.format !== FORMAT || !istObjekt(roh.daten)) throw new SicherungFehler("Die Datei ist keine Hirnblitz-Sicherung.");
     if(roh.version !== VERSION) throw new SicherungFehler("Diese Sicherung stammt aus einer neueren Version von Hirnblitz und lässt sich hier nicht einlesen.");
     const daten = {};
-    for(const k of TEILE) daten[k] = BEREINIGEN[k](istObjekt(roh.daten[k]) ? roh.daten[k] : {});
+    for(const k of TEILE) daten[k] = BEREINIGEN[k](k === "welteigene" ? roh.daten[k] : istObjekt(roh.daten[k]) ? roh.daten[k] : {});
     const fragen = Object.values(daten.statistik).reduce((s, w) => s + w.gestellt, 0);
     const eintraege = Object.values(daten.bestenlisten).reduce((s, l) => s + l.length, 0);
     if(JSON.stringify(daten).length > MAX_ZEICHEN) throw new SicherungFehler("Die Sicherung ist zu groß für dieses Gerät.");
     const erstellt = typeof roh.erstellt === "string" && tag(roh.erstellt.slice(0, 10)) ? roh.erstellt.slice(0, 10) : null;
     return { daten, uebersicht: { fragen, eintraege, abzeichen: Object.keys(daten.abzeichen).length, erstellt } };
   }
-  /* Alles oder nichts (SI-13): Scheitert ein Teil, werden alle vier alten Teile zurückgeschrieben. */
-  function einspielen(daten){
-    const vorher = {};
+  /* Alles oder nichts (SI-13): Scheitert ein Teil, werden alle alten Teile zurückgeschrieben. Löschschlüssel dieses Geräts bleiben erhalten. */
+  function einspielen(neu){
+    const vorher = {}, daten = { ...neu, welteigene: QZ.welt.vereint(neu.welteigene) };
     for(const k of TEILE) vorher[k] = QZ.speicher.lies(k, undefined);
     for(const k of TEILE){
       /* Ohne Gerätespeicher (nur Arbeitsspeicher) meldet schreib immer false; dann gibt es nichts zurückzurollen. */
@@ -2435,7 +2464,8 @@ QZ.bereitstellung = (() => {
       try{
         const bericht = await QZ.katalog.einlesen(new File([bytes], name));
         if(!bericht.genugFragen){ fehler.push({ name, grund: `zu wenige gültige Fragen (${bericht.fragen.length})` }); continue; }
-        const vorhanden = QZ.katalog.hole(bericht.id);
+        const vorhanden = QZ.katalog.hole(bericht.id), namen = new Set(angebote.map(a => QZ.hilfen.vergleichsform(a.bericht.name)));
+        for(let n = 2, stamm = bericht.name; namen.has(QZ.hilfen.vergleichsform(bericht.name)) || QZ.katalog.mitNamen(bericht.name, bericht.id); n++) bericht.name = stamm.slice(0, QZ.katalog.MAX_NAME - 4) + "-" + n;
         const gleich = vorhanden && m[name] && m[name].summe === summe && m[name].entscheidung === "uebernommen";
         angebote.push({ datei: name, summe, bericht, art: gleich ? "vorhanden" : vorhanden ? "aktualisiert" : "neu" });
       }catch(e){ fehler.push({ name, grund: e instanceof QZ.zip.ZipFehler ? e.message : "Datei nicht lesbar" }); }
@@ -2523,7 +2553,7 @@ QZ.kern = (() => {
     aufloesung: ["weiter", "automatik", "verlassen", "abbrechen"],
     zwischen: ["weiter", "verlassen", "abbrechen"],
     automatik: ["teaserNeu", "teaserAntworten", "teaserUebernehmen", "verlassen"],
-    name: ["eintragen", "verlassen"],
+    name: ["eintragen", "nameWeiter", "verlassen"],
     ende: ["eintragen", "nochmal", "verlassen", "starten"]
   };
   const LEBEN = 3;
@@ -2540,7 +2570,7 @@ QZ.kern = (() => {
     return { phase: "aus", modus: null, katalog: null, team: null, frage: null, optionen: [], wahl: -1, weg: [], mitJoker: false,
       pos: 0, von: 0, antwortMs: 0, uhr: null, gesamtUhr: null, teaser: null, teaserZahl: 0, teaserGrenze: 20, nameOffen: null,
       ereignisse: [], jokerAn: false, einstellung: {}, reihe: null, idx: 0, leben: 0, roh: 0, rohPlus: 0, letztePunkte: null,
-      zeitAbgelaufen: false, ergebnis: null, pausiert: false, startDaten: null, teams: [], amZug: 0, runde: 0, fragenJeTeam: 0,
+      zeitAbgelaufen: false, ergebnis: null, rohStd: 0, rohPlusStd: 0, welt: null, pausiert: false, startDaten: null, teams: [], amZug: 0, runde: 0, fragenJeTeam: 0,
       buzz: null, frageUhr: null, gestelltGesamt: 0, pausierte: [],
       klau: null, ausgleich: null, zwischen: null };
   }
@@ -2559,7 +2589,7 @@ QZ.kern = (() => {
   const mitBuzzer = () => !!(z.modus && z.modus.buzzer);
   const mitReihe = () => z.modus && z.modus.ende === "ergebnis";
 
-  function neuesTeam(id = 1, name = "Ich"){ return { id, name, punkte: 0, serie: 0, joker: 1, lade: 0, gestellt: 0, richtig: 0, falsch: 0, klau: 0, raus: 0, wackelt: false, sicher: false }; }
+  function neuesTeam(id = 1, name = "Ich"){ return { id, name, punkte: 0, std: 0, serie: 0, joker: 1, lade: 0, gestellt: 0, richtig: 0, falsch: 0, klau: 0, raus: 0, wackelt: false, sicher: false }; }
   /* Teamnamen aus der Einrichtung: 2 (Last One Standing 3) bis 6, je höchstens 20 Zeichen, leer wird „Gast n“, doppelte bekommen eine Nummer. */
   function teamsAus(namen, hoechstens = 6, mindestens = 2){
     const liste = (Array.isArray(namen) ? namen : []).slice(0, hoechstens);
@@ -2655,7 +2685,7 @@ QZ.kern = (() => {
     const f = QZ.punkte.aktuelle(), k = z.klau, t = z.teams[k.wer];
     k.wahl = index; k.richtig = index >= 0 && z.optionen[index].ok;
     k.punkte = k.richtig ? f.klauenRichtig : f.klauenFalsch;
-    t.punkte += k.punkte; t.klau += k.punkte;
+    t.punkte += k.punkte; t.std += k.punkte; t.klau += k.punkte;
     z.ereignisse.push({ art: k.richtig ? "geklaut" : index < 0 ? "zeitAblauf" : "falsch" });
     klauEnde();
   }
@@ -2743,16 +2773,26 @@ QZ.kern = (() => {
   }
   function offeneNamenAlsGast(){
     if(!z.nameOffen) return;
+    if(z.nameOffen.fertig){ z.nameOffen = null; return; }
     const name = QZ.einstellungen.naechsterGast();
     QZ.bestenliste.eintragen(z.modus.id, z.katalog.id, name, z.nameOffen.wert);
     z.ereignisse.push({ art: "stillEingetragen", name, wert: z.nameOffen.wert });
     z.nameOffen = null;
   }
+  /* Zahlen dieses Spiels für die globale Statistik (BL-41). Sie entstehen im Arbeitsspeicher und gehen am Spielende an QZ.welt. */
+  function weltBeginnt(){ z.welt = { n: 0, r: 0, ms: 0, msn: 0, s: 0 }; QZ.welt.spielBeginnt(); }
+  function weltEnde(){ const s = z.welt; z.welt = null; if(s) QZ.welt.spielZuEnde(z.modus.id, QZ.welt.katalogAngabe(z.katalog), s); }
+  /* Wertungen nach den Standardregeln, gerechnet wie die eigentlichen. */
+  const stdPunkte = (abgebrochen, katalogEnde, minuten, gewaehlt) => { const f = QZ.punkte.FAKTOREN, A = abgebrochen ? f.abbruch : 1;
+    return z.modus.id === "timeattack" ? Math.max(0, Math.round(z.rohStd / minuten * (1 + f.ausdauer * (gewaehlt - 3)) * A)) : Math.round(QZ.punkte.survival({ rohOhneMinus: z.rohPlusStd, uebrigeLeben: z.leben, katalogEnde }, f) * A); };
+  /* Einstellungen, die in der weltweiten Liste neben dem Eintrag stehen: nur, was es im Modus gibt. */
+  const weltEinstellung = abgebrochen => ({ ...(z.modus.zeitJeFrage && { z: z.einstellung.zeitJeFrageS || 0 }), ...(z.modus.gesamtzeit && { g: z.einstellung.gesamtMin }), ...(z.jokerAn && { j: 1 }), ...(abgebrochen && { a: 1 }), ...(z.modus.wertung !== "serie" && QZ.punkte.eigene() && { r: 1 }) });
   /* Spielende in Time Attack und Survival: Wertung berechnen, bei Top-10-Platz Namenseingabe auf dem Ergebnis. */
   function beenden({ abgebrochen = false, ohneName = false, katalogEnde = false } = {}){
     const f = QZ.punkte.aktuelle(), t = z.team;
     if(z.uhr) z.uhr.anhalten();
     if(z.gesamtUhr) z.gesamtUhr.anhalten();
+    weltEnde();
     if(z.modus.letztes) return beendenLetztes(abgebrochen, katalogEnde);
     if(mitTeams()) return beendenVersus(abgebrochen, f);
     if(t.serie) serieBeenden(t.serie, true);
@@ -2767,7 +2807,8 @@ QZ.kern = (() => {
       wert = Math.round(QZ.punkte.survival({ rohOhneMinus: z.rohPlus, uebrigeLeben: z.leben, katalogEnde }, f) * (abgebrochen ? f.abbruch : 1));
     }
     const e = { modus: z.modus.id, wert, roh: z.roh, rohPlus: z.rohPlus, richtig: t.richtig, falsch: t.falsch, gestellt: t.gestellt,
-      leben: z.leben, minuten, gewaehlt: z.einstellung.gesamtMin || 0, abgebrochen, katalogEnde, platz: 0, eingetragen: null };
+      leben: z.leben, minuten, gewaehlt: z.einstellung.gesamtMin || 0, abgebrochen, katalogEnde, platz: 0, eingetragen: null,
+      std: stdPunkte(abgebrochen, katalogEnde, minuten, z.einstellung.gesamtMin || 0), welt: weltEinstellung(abgebrochen) };
     if(QZ.bestenliste.zaehlt(z.modus.id, wert)){
       e.platz = QZ.bestenliste.platz(z.modus.id, z.katalog.id, wert);
       if(!ohneName && QZ.bestenliste.waereTop(z.modus.id, z.katalog.id, wert)) z.nameOffen = { wert, platz: e.platz, nachher: "ende" };
@@ -2802,7 +2843,8 @@ QZ.kern = (() => {
       const fragen = mitBuzzer() ? z.gestelltGesamt : t.gestellt;
       const roh = QZ.punkte.versus({ punkte: t.punkte, fragen, abgebrochen }, f);
       const wert = roh === null ? null : Math.max(0, Math.round(roh));
-      const e = { id: t.id, name: t.name, punkte: t.punkte, fragen, gestellt: t.gestellt, richtig: t.richtig, klau: t.klau, wert, rang: 0, eingetragen: false, platz: 0 };
+      const std = QZ.punkte.versus({ punkte: t.std, fragen, abgebrochen });
+      const e = { id: t.id, name: t.name, punkte: t.punkte, std: std === null ? null : Math.max(0, Math.round(std)), fragen, gestellt: t.gestellt, richtig: t.richtig, klau: t.klau, wert, rang: 0, eingetragen: false, platz: 0 };
       if(wert !== null){
         QZ.bestenliste.eintragen(z.modus.id, z.katalog.id, t.name, wert);
         e.eingetragen = true;
@@ -2817,7 +2859,7 @@ QZ.kern = (() => {
       const l = QZ.bestenliste.liste(z.modus.id, z.katalog.id);
       e.platz = l.filter(x => x.w > e.wert).length + 1;
     }
-    z.ergebnis = { modus: z.modus.id, teams, abgebrochen, fragenJeTeam: z.fragenJeTeam, runden: z.runde,
+    z.ergebnis = { modus: z.modus.id, teams, abgebrochen, fragenJeTeam: z.fragenJeTeam, runden: z.runde, welt: weltEinstellung(abgebrochen),
       wert: 0, richtig: 0, gestellt: 0, platz: 0, eingetragen: null };
     z.phase = "ende";
     z.ereignisse.push({ art: "ende", abgebrochen });
@@ -2825,6 +2867,7 @@ QZ.kern = (() => {
   function auswerten(richtig, ms, zeitAblauf){
     const t = z.team, f = QZ.punkte.aktuelle();
     t.gestellt++; richtig ? t.richtig++ : t.falsch++;
+    if(z.welt){ z.welt.n++; if(richtig) z.welt.r++; if(!zeitAblauf && ms > 0 && ms < 600000){ z.welt.ms += ms; z.welt.msn++; } }
     /* Beim Buzzern können mehrere Teams dieselbe Frage beantworten, als gespielt zählt sie einmal. */
     if(!zeitAblauf && !(z.buzz && z.buzz.gezaehlt)){ QZ.ziehung.alsGespieltZaehlen(z.katalog.id, z.frage.id); if(z.buzz) z.buzz.gezaehlt = true; }
     if(!mitReihe()) QZ.ziehung.weiterruecken(z.katalog, z.frage.id);
@@ -2835,6 +2878,8 @@ QZ.kern = (() => {
       const p = QZ.punkte.jeFrage({ richtig, sekunden: ms / 1000, zeichen, joker: z.mitJoker }, f);
       z.letztePunkte = p;
       z.roh += p; if(p > 0) z.rohPlus += p;
+      const std = QZ.punkte.jeFrage({ richtig, sekunden: ms / 1000, zeichen, joker: z.mitJoker });
+      z.rohStd += std; if(std > 0) z.rohPlusStd += std; t.std += std;
       t.punkte = mitTeams() ? t.punkte + p : (z.modus.id === "survival" ? z.rohPlus : z.roh);
       if(!richtig && z.modus.id === "survival"){ z.leben = Math.max(0, z.leben - 1); z.ereignisse.push({ art: "lebenWeg", leben: z.leben }); }
     }
@@ -2842,6 +2887,7 @@ QZ.kern = (() => {
       z.ereignisse.push({ art: "richtig" });
       if(!z.mitJoker){
         t.serie++;
+        if(z.welt) z.welt.s = Math.max(z.welt.s, t.serie);
         if(t.serie === 5 || (t.serie >= 10 && t.serie % 10 === 0)) z.ereignisse.push({ art: "blitz", wert: t.serie });
         if(z.jokerAn && !t.joker){ t.lade++; if(t.lade >= 5){ t.joker = 1; t.lade = 0; z.ereignisse.push({ art: "jokerGeladen" }); } }
       }
@@ -2853,6 +2899,8 @@ QZ.kern = (() => {
     if(!mitTeams()) for(const name of QZ.abzeichen.pruefen({ serie: t.serie, katalog: z.katalog })) z.ereignisse.push({ art: "abzeichen", name });
   }
 
+  function nachName(nachher){ if(nachher === "menu"){ weltEnde(); z.phase = "aus"; z.ereignisse.push({ art: "zumMenue" }); } else naechsteFrage(); }
+
   const befehle = {
     /* einstellung: { zeitJeFrageS, gesamtMin } je nach Modus, für Teams dazu { teams, fragenJeTeam, eingabe, klauen }. */
     starten({ modusId = "endlos", katalog, jokerAn = false, frageId = null, einstellung = {} }){
@@ -2861,6 +2909,7 @@ QZ.kern = (() => {
       z.einstellung = Object.assign({}, einstellung);
       z.startDaten = { modusId, katalog, jokerAn, einstellung: z.einstellung };
       QZ.nutzung.spiel(z.modus.zaehltAls || modusId, katalog);
+      weltBeginnt();
       if(z.modus.id === "survival") z.leben = LEBEN;
       if(mitTeams()){
         z.teams = teamsAus(z.einstellung.teams, z.einstellung.eingabe === "buzzerteam" ? 4 : 6, z.modus.minTeams); z.amZug = 0; z.team = z.teams[0]; z.runde = 1;
@@ -2947,6 +2996,7 @@ QZ.kern = (() => {
       z.teaserGrenze = Math.max(1, teaserGrenze);
       offeneNamenAlsGast();
       if(z.team.serie) serieBeenden(z.team.serie, true);
+      weltEnde();
       z.team.lade = 0;
       z.phase = "automatik"; z.teaserZahl = 1;
       z.teaser = { frage: QZ.ziehung.zufallsFrage(z.katalog, z.frage && z.frage.id) };
@@ -2963,25 +3013,32 @@ QZ.kern = (() => {
     },
     teaserAntworten({ index }){
       const { frage, optionen } = z.teaser;
-      zeigeFrage(frage); z.optionen = optionen; z.teaser = null;
+      zeigeFrage(frage); z.optionen = optionen; z.teaser = null; weltBeginnt();
       return befehle.antworten({ index });
     },
     teaserUebernehmen(){
       const { frage, optionen } = z.teaser;
-      zeigeFrage(frage); z.optionen = optionen; z.teaser = null;
+      zeigeFrage(frage); z.optionen = optionen; z.teaser = null; weltBeginnt();
       return true;
     },
     /* danach: „menu“ beendet das Spiel nach dem Eintrag (Knopf „Beenden“), sonst geht es weiter. */
-    eintragen({ name, danach }){
-      if(!z.nameOffen) return false;
+    /* halten: Nach dem Eintrag einer Serie bleibt der Bildschirm stehen, bis „nameWeiter“ kommt (weltweiter Eintrag, BL-41). */
+    eintragen({ name, danach, halten = false }){
+      if(!z.nameOffen || z.nameOffen.fertig) return false;
       const n = String(name || "").trim().slice(0, 20) || QZ.einstellungen.naechsterGast();
       QZ.bestenliste.eintragen(z.modus.id, z.katalog.id, n, z.nameOffen.wert);
       z.ereignisse.push({ art: "eingetragen", name: n, wert: z.nameOffen.wert });
       const nachher = danach === "menu" && z.nameOffen.nachher !== "ende" ? "menu" : z.nameOffen.nachher;
+      if(halten && nachher !== "ende"){ z.nameOffen.fertig = n; return true; }
       z.nameOffen = null;
       if(nachher === "ende"){ z.ergebnis.eingetragen = n; return true; }
-      if(nachher === "menu"){ z.phase = "aus"; z.ereignisse.push({ art: "zumMenue" }); }
-      else naechsteFrage();
+      nachName(nachher);
+      return true;
+    },
+    nameWeiter({ danach } = {}){
+      if(!z.nameOffen || !z.nameOffen.fertig) return false;
+      const nachher = danach === "menu" ? "menu" : z.nameOffen.nachher;
+      z.nameOffen = null; nachName(nachher);
       return true;
     },
     /* Noch einmal mit denselben Einstellungen (nach einem Ergebnis). */
@@ -2994,11 +3051,12 @@ QZ.kern = (() => {
     /* Spiel verlassen. Serienmodi: Serie endet, bei Top-10-Platz erst Namenseingabe, danach Menü.
        Modi mit Ergebnis: Abbruch mit Abbruchfaktor (S-05), die laufende Frage zählt nicht; danach Ergebnis. */
     verlassen(){
-      if(z.phase === "name"){ offeneNamenAlsGast(); z.phase = "aus"; z.ereignisse.push({ art: "zumMenue" }); return true; }
+      if(z.phase === "name"){ offeneNamenAlsGast(); weltEnde(); z.phase = "aus"; z.ereignisse.push({ art: "zumMenue" }); return true; }
       if(z.phase === "ende"){ offeneNamenAlsGast(); z.phase = "aus"; z.ereignisse.push({ art: "zumMenue" }); return true; }
       if(z.modus.ende === "ergebnis" && (OFFEN.includes(z.phase) || ["aufloesung", "zwischen"].includes(z.phase))){ beenden({ abgebrochen: !(mitTeams() && !endlich() && !z.fragenJeTeam) }); return true; }
       if(z.team.serie) serieBeenden(z.team.serie, false);
       if(z.nameOffen){ z.nameOffen.nachher = "menu"; z.phase = "name"; return true; }
+      weltEnde();
       z.phase = "aus"; z.ereignisse.push({ art: "zumMenue" });
       return true;
     },
@@ -3006,7 +3064,7 @@ QZ.kern = (() => {
     abbrechen(){
       if(z.modus.ende === "ergebnis") beenden({ abgebrochen: true, ohneName: true });
       else if(z.team.serie) serieBeenden(z.team.serie, true);
-      offeneNamenAlsGast();
+      offeneNamenAlsGast(); weltEnde();
       z.phase = "aus"; z.ereignisse.push({ art: "standby" });
       return true;
     },
@@ -3093,10 +3151,10 @@ QZ.kern = (() => {
       teaser: z.teaser && { frage: z.teaser.frage, optionen: z.teaser.optionen.map(o => ({ ...o })) }, teaserZahl: z.teaserZahl,
       nameOffen: z.nameOffen && { ...z.nameOffen }, ereignisse,
       leben: z.leben, letztePunkte: z.letztePunkte, zeitAbgelaufen: z.zeitAbgelaufen, einstellung: { ...z.einstellung },
-      ergebnis: z.ergebnis && { ...z.ergebnis, teams: z.ergebnis.teams && z.ergebnis.teams.map(t => ({ ...t })) }, zeiten: zeiten()
+      weltEinstellung: z.modus ? weltEinstellung(false) : {}, ergebnis: z.ergebnis && { ...z.ergebnis, teams: z.ergebnis.teams && z.ergebnis.teams.map(t => ({ ...t })) }, zeiten: zeiten()
     };
   }
-  return { befehl, bild, uhrenPruefen, pause, zeiten, phase: () => z.phase, modus: () => z.modus, offenerName: () => !!z.nameOffen,
+  return { befehl, bild, uhrenPruefen, pause, zeiten, phase: () => z.phase, modus: () => z.modus, offenerName: () => !!z.nameOffen && !z.nameOffen.fertig,
     setzeJokerAn(an){ z.jokerAn = an; if(an && z.team) { z.team.joker = 1; z.team.lade = 0; } },
     _zeitquelle(fn){ jetzt = fn; }, _zuruecksetzen(){ z = leererZustand(); }, LEBEN, STUFEN, RUNDEN_BIS_STECHEN };
 })();
@@ -3317,7 +3375,7 @@ QZ.raumspiel = (() => {
     const m = QZ.modi.hole(MODI.includes(k.modus) ? k.modus : "versus"), fragen = m.gesamtzeit || m.letztes ? 0 : ganz(k.fragen, 0, 2000);
     return { modus: m.id, fragen, gesamtMin: m.gesamtzeit ? ganz(k.gesamtMin, 1, 60, 5) : 0, joker: k.joker === true,
       limitS: m.letztes ? LIMIT_LETZTES_S : m.gesamtzeit ? LIMIT_TIMEATTACK_S : m.zeitJeFrage ? ganz(k.limitS, 5, 300, 30) : 0,
-      zwischen: m.letztes || !k.zwischen ? 0 : zwischenGueltig(ganz(k.zwischen, 1, 2000), fragen), kat: text(k.kat, 8), ki: text(k.ki, 80), kn: QZ.hilfen.einzeilig(k.kn, 80) };
+      zwischen: m.letztes || !k.zwischen ? 0 : zwischenGueltig(ganz(k.zwischen, 1, 2000), fragen), kat: text(k.kat, 8), ki: text(k.ki, 80), kn: QZ.hilfen.einzeilig(k.kn, 80), kw: QZ.welt.angabeSauber(k.kw) };
   }
   /* Frage für den Vorrat: Text, vier gemischte Antworten, Nummer der richtigen, Erläuterung. */
   function vorratAus(katalog, ausser = new Set()){
@@ -3326,8 +3384,8 @@ QZ.raumspiel = (() => {
   }
   const kennung = katalog => QZ.hilfen.fnv1a(katalog.id + "|" + katalog.fragen.length);
   /* Angaben zum Katalog für die Regeln: Kennung zum Nachladen, dazu id und Name für Bestenliste und Statistik je Katalog. */
-  const katalogRegel = katalog => ({ kat: kennung(katalog), ki: katalog.id, kn: katalog.name });
-  const SPIELER = (id, name) => ({ id, name, punkte: 0, richtig: 0, joker: 1, lade: 0, raus: 0, zustand: "da", wegSeit: 0, dabei: true, sah: 0, letzte: null });
+  const katalogRegel = katalog => ({ kat: kennung(katalog), ki: katalog.id, kn: katalog.name, kw: QZ.welt.katalogAngabe(katalog) });
+  const SPIELER = (id, name) => ({ id, name, punkte: 0, std: 0, richtig: 0, joker: 1, lade: 0, raus: 0, zustand: "da", wegSeit: 0, dabei: true, sah: 0, letzte: null });
   const frageSauber = q => istObjekt(q) && liste(q.o, 4).length >= 2 ? { id: text(q.id, 40), f: text(q.f, 600), o: liste(q.o, 4).map(t => text(t, 300)), r: ganz(q.r, 0, 3), e: text(q.e, 2100) } : null;
 
   function neu(konfig, jetzt = () => performance.now()){
@@ -3359,7 +3417,7 @@ QZ.raumspiel = (() => {
       const p = wer(id); if(!p) return;
       if(!laeuft() || !p.dabei) s.spieler = s.phase === "ende" && p.dabei ? s.spieler : s.spieler.filter(x => x !== p);
       /* Eine offene Frage zählt beim Gehen als nicht beantwortet. */
-      if(s.phase === "frage" && !letztes() && p.dabei && p.zustand !== "aus" && p.sah === s.nr && !s.antworten[id]) p.punkte += s.f.falsch;
+      if(s.phase === "frage" && !letztes() && p.dabei && p.zustand !== "aus" && p.sah === s.nr && !s.antworten[id]){ p.punkte += s.f.falsch; p.std += QZ.punkte.FAKTOREN.falsch; }
       p.zustand = "aus";
       if(letztes() && laeuft() && !p.raus) p.raus = Math.max(1, s.nr);
       pruefen();
@@ -3446,7 +3504,8 @@ QZ.raumspiel = (() => {
         /* Wer die Frage auf dem Gerät hatte und nicht antwortet, verliert Punkte, auch wenn er die Verbindung trennt. Sonst wäre Trennen
            ein Ausweg. Wer sie nie bekam, verpasst sie ohne Abzug, sie zählt aber mit. Endet die gemeinsame Uhr, kostet Nichtantworten nichts. */
         const punkte = a ? QZ.punkte.jeFrage({ richtig: ok, sekunden: a.ms / 1000, zeichen: laenge, joker: mitJoker }, s.f) : p.sah !== s.nr || uhrZuEnde ? 0 : s.f.falsch;
-        if(!letztes()) p.punkte += punkte;
+        const std = a ? QZ.punkte.jeFrage({ richtig: ok, sekunden: a.ms / 1000, zeichen: laenge, joker: mitJoker }) : p.sah !== s.nr || uhrZuEnde ? 0 : QZ.punkte.FAKTOREN.falsch;
+        if(!letztes()){ p.punkte += punkte; p.std += std; }
         if(ok) p.richtig++;
         if(s.k.joker && !p.joker && !mitJoker){ p.lade = ok ? p.lade + 1 : 0; if(p.lade >= 5){ p.joker = 1; p.lade = 0; } }
         p.letzte = { w: a ? a.w : -1, ok, p: letztes() ? 0 : punkte };
@@ -3495,6 +3554,8 @@ QZ.raumspiel = (() => {
 
     /* ---- Ausgabe ---- */
     const wertung = p => letztes() ? null : QZ.punkte.versus({ punkte: p.punkte, fragen: s.gestellt, abgebrochen: s.abgebrochen }, s.f);
+    /* Wertung nach den Standardregeln für die weltweite Bestenliste (BL-41). */
+    const stdWertung = p => { const w = letztes() ? null : QZ.punkte.versus({ punkte: p.std, fragen: s.gestellt, abgebrochen: s.abgebrochen }); return w === null ? null : Math.max(0, Math.round(w)); };
     function rangliste(){
       const l = s.spieler.filter(p => p.dabei), schluessel = p => letztes() ? (p.raus || Infinity) : p.punkte;
       l.sort((a, b) => schluessel(b) === schluessel(a) ? 0 : schluessel(b) > schluessel(a) ? 1 : -1);
@@ -3504,7 +3565,7 @@ QZ.raumspiel = (() => {
     }
     function bild(){
       const auf = s.phase === "aufloesung", mitFrage = !!s.q && ["frage", "aufloesung"].includes(s.phase), dran = s.spieler.filter(p => p.dabei && (!letztes() || !p.raus) && p.zustand !== "aus");
-      const b = { ph: s.phase, m: s.k.modus, kf: s.k.fragen, kl: s.k.limitS, kg: s.k.gesamtMin, kj: s.k.joker, kz: s.k.zwischen, kat: s.k.kat, ki: s.k.ki, kn: s.k.kn, nr: s.nr, ge: s.gestellt, n: s.phase === "raum" ? s.spieler.length : s.spieler.filter(p => p.dabei).length, im: dran.length,
+      const b = { ph: s.phase, m: s.k.modus, kf: s.k.fragen, kl: s.k.limitS, kg: s.k.gesamtMin, kj: s.k.joker, kz: s.k.zwischen, kat: s.k.kat, ki: s.k.ki, kn: s.k.kn, kw: s.k.kw, rg: QZ.punkte.eigene(s.f), nr: s.nr, ge: s.gestellt, n: s.phase === "raum" ? s.spieler.length : s.spieler.filter(p => p.dabei).length, im: dran.length,
         ab: Object.keys(s.antworten).length, so: soll().length, rF: s.uF && s.k.limitS ? Math.max(0, Math.round(rest(s.uF))) : null, rG: s.uG ? Math.max(0, Math.round(rest(s.uG))) : null,
         an: s.phase === "frage" && !s.pause, pa: s.pause ? { g: s.pause.g, id: s.pause.id, r: Math.max(0, Math.round(rest(s.pause.u))) } : null, ag: s.abgebrochen, le: s.leer, za: s.zeitAus, da: laeuft() ? danach() : "", f: null, o: [], r: -1, e: "", ok: 0, ma: 0, top: [] };
       if(mitFrage){ b.f = s.q.f; b.o = s.q.o.slice(); }
@@ -3517,7 +3578,7 @@ QZ.raumspiel = (() => {
       const p = wer(id); if(!p) return null;
       if(!p.dabei || s.phase === "raum") return { id, n: p.name, neu: true };
       const l = rangliste().find(x => x.id === id), a = s.antworten[id], auf = s.phase === "aufloesung";
-      return { id, n: p.name, neu: false, p: p.punkte, r: l.r, ri: p.richtig, w: l.w, raus: p.raus, aus: p.zustand === "aus", wa: a ? a.w : auf && p.letzte ? p.letzte.w : -1, weg: s.weg[id] || [], j: p.joker, la: p.lade, ok: auf && p.letzte ? p.letzte.ok : null, ms: auf && a ? a.ms : 0, d: auf && p.letzte ? p.letzte.p : 0 };
+      return { id, n: p.name, neu: false, p: p.punkte, r: l.r, ri: p.richtig, w: l.w, ws: stdWertung(p), raus: p.raus, aus: p.zustand === "aus", wa: a ? a.w : auf && p.letzte ? p.letzte.w : -1, weg: s.weg[id] || [], j: p.joker, la: p.lade, ok: auf && p.letzte ? p.letzte.ok : null, ms: auf && a ? a.ms : 0, d: auf && p.letzte ? p.letzte.p : 0 };
     }
     /* Für den großen Bildschirm: Namen, wer geantwortet hat (nicht was), Rangliste. */
     function tafel(){
@@ -3542,7 +3603,7 @@ QZ.raumspiel = (() => {
       if(!istObjekt(roh) || !["raum", "frage", "aufloesung", "zwischen", "ende"].includes(roh.phase) || !istObjekt(roh.k)) return false;
       const t = jetzt(), n = regeln(roh.k), q = frageSauber(roh.q), aus = {}, w = {};
       const u = (x, max) => istObjekt(x) ? { ms: zahl(x.ms, 0, max), rest: zahl(x.rest, -GNADE_MS * 3600 * 24, max), seit: null } : null;
-      const leute = liste(roh.spieler, MAX * 3).filter(istObjekt).map(p => ({ id: ganz(p.id, 1, 100000), name: QZ.hilfen.einzeilig(p.name, 24) || "Gast", punkte: ganz(p.punkte, -1e7, 1e7, 0), richtig: ganz(p.richtig, 0, 1e5), joker: p.joker ? 1 : 0, lade: ganz(p.lade, 0, 5),
+      const leute = liste(roh.spieler, MAX * 3).filter(istObjekt).map(p => ({ id: ganz(p.id, 1, 100000), name: QZ.hilfen.einzeilig(p.name, 24) || "Gast", punkte: ganz(p.punkte, -1e7, 1e7, 0), std: ganz(p.std, -1e7, 1e7, 0), richtig: ganz(p.richtig, 0, 1e5), joker: p.joker ? 1 : 0, lade: ganz(p.lade, 0, 5),
         raus: ganz(p.raus, 0, 1e5), zustand: ["da", "weg", "aus"].includes(p.zustand) ? p.zustand : "weg", wegSeit: t - zahl(p.wegSeit, 0, 6 * 3600000), dabei: p.dabei !== false, sah: ganz(p.sah, 0, 1e5),
         letzte: istObjekt(p.letzte) ? { w: ganz(p.letzte.w, -1, 3), ok: p.letzte.ok === true, p: ganz(p.letzte.p, -1000, 1000, 0) } : null }));
       const phase = !q && ["frage", "aufloesung"].includes(roh.phase) ? "zwischen" : roh.phase;
@@ -3576,7 +3637,7 @@ QZ.raumspiel = (() => {
       const b = i.bild;
       if(!["raum", "frage", "aufloesung", "zwischen", "ende"].includes(b.ph) || !MODI.includes(b.m)) return null;
       const g = (k, max = 1e5) => ganz(b[k], 0, max), o = liste(b.o, 4).map(t => text(t, 300));
-      aus.bild = { ph: b.ph, m: b.m, kf: g("kf"), kl: g("kl", 300), kg: g("kg", 60), kj: b.kj === true, kz: g("kz"), kat: text(b.kat, 8), ki: text(b.ki, 80), kn: QZ.hilfen.einzeilig(b.kn, 80), nr: g("nr", 1e6), ge: g("ge"), n: g("n", 200), im: g("im", 200), ab: g("ab", 200), so: g("so", 200),
+      aus.bild = { ph: b.ph, m: b.m, kf: g("kf"), kl: g("kl", 300), kg: g("kg", 60), kj: b.kj === true, kz: g("kz"), kat: text(b.kat, 8), ki: text(b.ki, 80), kn: QZ.hilfen.einzeilig(b.kn, 80), kw: QZ.welt.angabeSauber(b.kw), rg: b.rg === true, nr: g("nr", 1e6), ge: g("ge"), n: g("n", 200), im: g("im", 200), ab: g("ab", 200), so: g("so", 200),
         rF: Number.isFinite(b.rF) ? zahl(b.rF, 0, 300000) : null, rG: Number.isFinite(b.rG) ? zahl(b.rG, 0, 3600000) : null, an: b.an === true,
         pa: istObjekt(b.pa) && ["alle", "letzter", "netz"].includes(b.pa.g) ? { g: b.pa.g, id: ganz(b.pa.id, 0, 1e5), r: zahl(b.pa.r, 0, 600000) } : null,
         ag: b.ag === true, le: b.le === true, za: b.za === true, da: ["ende", "zwischen", "frage"].includes(b.da) ? b.da : "", f: typeof b.f === "string" ? b.f.slice(0, 600) : null, o, r: b.ph === "aufloesung" ? ganz(b.r, -1, 3) : -1, e: b.ph === "aufloesung" ? text(b.e, 2100) : "",
@@ -3585,7 +3646,7 @@ QZ.raumspiel = (() => {
     if(i.ich === null) aus.ich = null;
     else if(istObjekt(i.ich)){
       const m = i.ich;
-      aus.ich = m.neu === true ? { id: ganz(m.id, 1, 1e5), n: QZ.hilfen.einzeilig(m.n, 24), neu: true } : { id: ganz(m.id, 1, 1e5), n: QZ.hilfen.einzeilig(m.n, 24), neu: false, p: ganz(m.p, -1e7, 1e7, 0), r: ganz(m.r, 1, 200), ri: ganz(m.ri, 0, 1e5), w: Number.isFinite(m.w) ? ganz(m.w, -1e7, 1e7, 0) : null,
+      aus.ich = m.neu === true ? { id: ganz(m.id, 1, 1e5), n: QZ.hilfen.einzeilig(m.n, 24), neu: true } : { id: ganz(m.id, 1, 1e5), n: QZ.hilfen.einzeilig(m.n, 24), neu: false, p: ganz(m.p, -1e7, 1e7, 0), r: ganz(m.r, 1, 200), ri: ganz(m.ri, 0, 1e5), w: Number.isFinite(m.w) ? ganz(m.w, -1e7, 1e7, 0) : null, ws: Number.isFinite(m.ws) ? ganz(m.ws, 0, 1e7) : null,
         raus: ganz(m.raus, 0, 1e5), aus: m.aus === true, wa: ganz(m.wa, -1, 3, -1), weg: liste(m.weg, 2).map(x => ganz(x, 0, 3)), j: m.j ? 1 : 0, la: ganz(m.la, 0, 5), ok: typeof m.ok === "boolean" ? m.ok : null, ms: ganz(m.ms, 0, 1e7), d: ganz(m.d, -1000, 1000, 0) };
     }
     if(Array.isArray(i.zahl) && i.zahl.length === 3) aus.zahl = i.zahl.map(x => ganz(x, 0, 1e6));
@@ -3601,12 +3662,13 @@ QZ.raumspiel = (() => {
    bis der Raum schließt, höchstens 6 Stunden. */
 QZ.raum = (() => {
   const ADRESSE = "wss://vermittler.quaigonstito.workers.dev";
-  const CODE = /^[A-HJ-NP-Z2-9]{6}$/, SCHLUESSEL = /^[0-9a-f]{32}$/, LEBENSDAUER_MS = 6 * 3600000, PING_MS = 8000, STILL_MS = 20000;
+  const CODE = /^[A-HJ-NP-Z2-9]{6}$/, SCHLUESSEL = /^[0-9a-f]{32}$/, LEBENSDAUER_MS = 6 * 3600000, PING_MS = 8000, STILL_MS = 20000, AUFBAU_MS = 10000, WACH_MS = 4000;
   const GRUND = { raum: "Diesen Raum gibt es nicht. Bitte den Raumcode prüfen.", voll: "Der Raum ist voll.", gesperrt: "Das Spiel läuft bereits. Beim nächsten Spiel im selben Raum kannst du mitmachen.",
     schluessel: "Eine Rückkehr in diesen Raum ist nicht möglich.", entfernt: "Die Spielleitung hat dich aus dem Raum entfernt.", doppelt: "Das Spiel ist in einem anderen Fenster geöffnet.",
     zu: "Der Raum ist geschlossen.", regel: "Die Verbindung wurde getrennt.", still: "Die Verbindung wurde getrennt.", name: "Bitte einen Namen eingeben.", netz: "Keine Verbindung. Bitte das Internet prüfen und noch einmal versuchen." };
+  const JUNG_MS = 3000;
   const ENDGUELTIG = ["raum", "voll", "gesperrt", "schluessel", "entfernt", "doppelt", "zu"];
-  let ws = null, hoerer = () => {}, versuch = 0, wieder = 0, takt = 0, pingAb = 0, pongAb = 0, laufzeit = 0, gewollt = false, angemeldet = false, erste = null;
+  let ws = null, hoerer = () => {}, versuch = 0, wieder = 0, takt = 0, pingAb = 0, pongAb = 0, laufzeit = 0, aufbauAb = 0, wachAb = 0, wegAb = 0, naechsterAb = 0, gewollt = false, angemeldet = false, erste = null;
   let v = leer();
   function leer(){ return { verbunden: false, id: 0, code: "", rolle: "", leitungDa: true, uebernahme: false, wegSeit: 0 }; }
   const moeglich = () => location.protocol === "https:" || (location.protocol === "http:" && ["localhost", "127.0.0.1"].includes(location.hostname));
@@ -3622,7 +3684,7 @@ QZ.raum = (() => {
 
   function verbinden(pfad, nachricht){
     schliessenStill();
-    gewollt = true; angemeldet = false; erste = nachricht;
+    gewollt = true; angemeldet = false; erste = nachricht; aufbauAb = performance.now(); wachAb = 0;
     let w;
     try{ w = ws = new WebSocket(ADRESSE + pfad); }catch(e){ gewollt = false; return hoerer({ art: "aus", grund: "netz", text: GRUND.netz }); }
     w.onopen = () => { if(w !== ws) return; if(erste) w.send(JSON.stringify(erste)); pongAb = performance.now(); ping(); };
@@ -3634,20 +3696,35 @@ QZ.raum = (() => {
   function ping(){ if(ws && ws.readyState === 1){ pingAb = performance.now(); ws.send("ping"); } }
   /* Kommt auf „ping“ nichts zurück, ist die Leitung tot, auch wenn der Browser es noch nicht meldet. */
   function wacht(){
-    if(!ws || ws.readyState !== 1) return;
+    if(!ws) return;
     const jetzt = performance.now();
-    if(jetzt - pongAb > STILL_MS && jetzt - pingAb < STILL_MS){ const w = ws; ws = null; try{ w.close(); }catch(e){} return abriss(); }
+    /* Ein Aufbau, der beim Wechsel in den Hintergrund eingefroren ist, meldet sich nie wieder: nach 10 Sekunden aufgeben und neu versuchen. */
+    if(!angemeldet && jetzt - aufbauAb > AUFBAU_MS) return kappen();
+    if(ws.readyState !== 1) return;
+    /* Nach dem Aufwachen zählt nur eine frische Antwort, sonst gilt die Leitung als tot. */
+    if(wachAb && pongAb >= wachAb) wachAb = 0;
+    if((wachAb && jetzt - wachAb > WACH_MS) || (jetzt - pongAb > STILL_MS && jetzt - pingAb < STILL_MS)) return kappen();
     if(jetzt - pingAb >= PING_MS) ping();
+  }
+  function kappen(){ const w = ws; ws = null; try{ w.close(); }catch(e){} abriss(); }
+  /* Gerät ist wieder da (Vordergrund, Netz, Knopf): offene Leitung prüfen, alles andere sofort neu aufbauen.
+     schonend (Knopf, Netz): Ein Versuch, der jünger als 3 Sekunden ist, läuft weiter, sonst bräche jeder Tipp ihn ab. Nach mehr als einer Sekunde im Hintergrund gilt das nicht, dort kann auch ein junger Versuch eingefroren sein. */
+  function aufwachen(schonend = false){
+    if(!gewollt) return;
+    versuch = 0;
+    if(ws && ws.readyState === 1 && angemeldet){ wachAb = performance.now(); return ping(); }
+    if(!gemerkt() || (ws && ws.readyState < 2 && (!(erste && erste.art === "zurueck") || (schonend && performance.now() - aufbauAb < JUNG_MS)))) return;  // Erste Anmeldung läuft noch.
+    schliessenStill(); zurueck();
   }
   function abriss(){
     clearInterval(takt); ws = null;
     const war = v.verbunden; v.verbunden = false;
     if(!gewollt) return;
     const g = gemerkt();
-    if(!g || (!angemeldet && !war && versuch === 0 && erste && erste.art !== "zurueck")){ gewollt = false; return hoerer({ art: "aus", grund: "netz", text: GRUND.netz }); }
-    if(war) hoerer({ art: "abriss" });
+    if(!g || (!angemeldet && !war && versuch === 0 && !(erste && erste.art === "zurueck"))){ gewollt = false; return hoerer({ art: "aus", grund: "netz", text: GRUND.netz }); }
     const warten = Math.min(8000, 500 * 2 ** versuch++) * (0.7 + Math.random() * 0.6);
-    clearTimeout(wieder); wieder = setTimeout(zurueck, warten);
+    clearTimeout(wieder); wieder = setTimeout(zurueck, warten); naechsterAb = performance.now() + warten;
+    if(war) hoerer({ art: "abriss" });
   }
   function aus(grund){
     gewollt = false; schliessenStill();
@@ -3698,14 +3775,14 @@ QZ.raum = (() => {
   }
   function senden(m){ if(!ws || ws.readyState !== 1) return false; ws.send(JSON.stringify(m)); return true; }
   function zurueck(){ const g = gemerkt(); if(!g) return false; if(ws && ws.readyState < 2) return true; verbinden("/raum/" + g.code, { art: "zurueck", schluessel: g.schluessel }); return true; }
-  document.addEventListener("visibilitychange", () => { if(!gewollt) return; senden({ art: "sicht", verborgen: document.hidden }); if(!document.hidden){ versuch = 0; if(!ws || ws.readyState > 1){ clearTimeout(wieder); zurueck(); } else ping(); } });
+  document.addEventListener("visibilitychange", () => { if(!gewollt) return; senden({ art: "sicht", verborgen: document.hidden }); if(document.hidden) wegAb = Date.now(); else aufwachen(Date.now() - wegAb < 1000); });
   /* Seite verlassen: Leitung gleich schließen, sonst hält der Browser sie im Hintergrund offen und das Spiel wartet unnötig. */
   window.addEventListener("pagehide", () => { if(gewollt && ws){ clearInterval(takt); clearTimeout(wieder); const w = ws; ws = null; v.verbunden = false; try{ w.close(); }catch(e){} } });
-  window.addEventListener("pageshow", ev => { if(ev.persisted && gewollt && !ws){ versuch = 0; hoerer({ art: "abriss" }); zurueck(); } });
-  window.addEventListener("online", () => { if(gewollt && (!ws || ws.readyState > 1)){ versuch = 0; clearTimeout(wieder); zurueck(); } });
+  window.addEventListener("pageshow", ev => { if(ev.persisted && gewollt && !ws){ hoerer({ art: "abriss" }); aufwachen(); } });
+  window.addEventListener("online", () => aufwachen(true));
   return {
-    CODE, SCHLUESSEL, moeglich, gemerkt, vergessen, dieserTab, senden, zurueck,
-    stand: () => v, laufzeit: () => laufzeit, aktiv: () => gewollt,
+    CODE, SCHLUESSEL, moeglich, gemerkt, vergessen, dieserTab, senden, zurueck, aufwachen,
+    stand: () => v, aufbau: () => { const t = performance.now(); return ws ? { laeuft: true, ms: t - aufbauAb, jung: t - aufbauAb < JUNG_MS } : { laeuft: false, ms: Math.max(0, naechsterAb - t), jung: false }; }, laufzeit: () => laufzeit, aktiv: () => gewollt,
     beiNachricht: fn => { hoerer = fn; },
     codeAus: t => { const c = String(t || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); return CODE.test(c) ? c : ""; },
     link: (code, zusatz = "") => location.origin + location.pathname + "#" + code + zusatz,
@@ -3717,6 +3794,183 @@ QZ.raum = (() => {
     schliessen(){ senden({ art: "schliessen" }); gewollt = false; vergessen(); const w = ws; ws = null; clearInterval(takt); clearTimeout(wieder); if(w) setTimeout(() => { try{ w.close(); }catch(e){} }, 1000); v = leer(); },
     _empfangen: empfangen
   };
+})();
+
+/* ===== WELT =====
+   Globale Statistik und weltweite Bestenliste (BL-41), nur in der Online-Fassung. Gegenstelle ist der Vermittler, die Adresse steht
+   zusätzlich in der CSP. Namen, die jemand eintippt, und Katalognamen verlassen das Gerät nie.
+   Statistik: am Spielende nur Zahlen des laufenden Spiels, abschaltbar in den Datenschutzhinweisen. Ist sie aus, wird nichts gesendet
+   und auch keine Startmarke geholt. Ohne Internet zählt das Spiel nicht, nachgemeldet wird es nicht.
+   Bestenliste: je Eintrag ein Zufallsname vom Vermittler. Der Löschschlüssel entsteht auf dem Gerät, gesendet wird nur seine Prüfsumme.
+   Ohne Internet warten Einträge, denen jemand per Knopf zugestimmt hat, höchstens 20 Stück und 30 Tage lang. */
+QZ.welt = (() => {
+  const ADRESSE = "https://vermittler.quaigonstito.workers.dev";
+  const WARTEND_MAX = 20, WARTEND_MS = 30 * 86400000, EIGENE_MAX = 300, FREMDE_MAX = 20, MARKE_MS = 11 * 3600000, FRIST_MS = 8000, HINWEIS_MS = 10000, ZEIGEN = 10;
+  const HEX32 = /^[0-9a-f]{32}$/, HEX64 = /^[0-9a-f]{64}$/;
+  const istObjekt = o => typeof o === "object" && o !== null && !Array.isArray(o);
+  const E = QZ.einstellungen;
+  let gesperrt = false, spielMarke = null, eintragMarke = null, hinweis = () => {}, sendetNach = false;
+  const lokal = h => ["localhost", "127.0.0.1"].includes(h);
+  /* Lokale Testserver nur, wenn auch der Vermittler lokal läuft. */
+  const moeglich = () => !gesperrt && !!(globalThis.crypto && crypto.subtle) && (lokal(location.hostname) ? lokal(new URL(ADRESSE).hostname) : location.protocol === "https:");
+  const zaehltMit = () => E.wert("weltStatistik") !== false;
+  const aktiv = () => moeglich() && zaehltMit();
+
+  /* ---------- Verbindung ---------- */
+  /* Liefert die Antwort als Objekt; { fehler: "netz" } ohne Verbindung, { fehler: "voll" } bei ausgelastetem Vermittler. */
+  async function ruf(art, daten, abfrage = ""){
+    if(navigator.onLine === false) return { fehler: "netz" };
+    const ab = new AbortController(), uhr = setTimeout(() => ab.abort(), FRIST_MS);
+    try{
+      const r = await fetch(`${ADRESSE}/welt/${art}${abfrage}`, { method: daten ? "POST" : "GET", ...(daten && { body: JSON.stringify(daten) }), credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store", signal: ab.signal });
+      if(r.status === 429 || r.status >= 500) return { fehler: "voll" };
+      const a = await r.json();
+      return istObjekt(a) ? a : { fehler: "netz" };
+    }catch(e){ return { fehler: "netz" }; }
+    finally{ clearTimeout(uhr); }
+  }
+  const zahl = (w, max = 1e12) => Number.isFinite(w) ? Math.min(max, Math.max(0, Math.round(w))) : 0;
+  const name = t => QZ.hilfen.einzeilig(t, 40);
+
+  /* ---------- Startmarke ---------- */
+  function markeHolen(){
+    const m = { seit: Date.now(), text: null };
+    m.fertig = ruf("start", {}).then(a => { m.text = typeof a.marke === "string" && a.marke.length < 200 ? a.marke : null; });
+    return m;
+  }
+  async function markeText(m){ if(!m || Date.now() - m.seit > MARKE_MS) return null; await m.fertig; return m.text; }
+  function spielBeginnt(){ spielMarke = eintragMarke = aktiv() ? markeHolen() : null; }
+
+  /* ---------- Statistik ---------- */
+  /* s: Fragen n, richtige r, Summe der Antwortzeiten ms über msn Antworten, längste Serie s. */
+  function spielZuEnde(modus, katalog, s){
+    const m = spielMarke; spielMarke = null;
+    if(!aktiv() || !m || !s || !s.n) return;
+    const senden = async () => {
+      if(!aktiv()) return;
+      const marke = await markeText(m);
+      if(marke) await ruf("statistik", { marke, m: modus, k: (katalog && katalog.b) || "eigen", n: s.n, r: s.r, ms: Math.round(s.ms), msn: s.msn, s: s.s });
+    };
+    /* Beim ersten Mal geht erst etwas hinaus, wenn der Hinweis zu sehen war und niemand abgeschaltet hat. */
+    if(E.wert("weltHinweis")) return void senden();
+    E.setze("weltHinweis", true); hinweis(HINWEIS_MS); setTimeout(senden, HINWEIS_MS);
+  }
+  async function statistikLesen(modus, k){
+    if(!zaehltMit()) return { fehler: "aus" };
+    const a = await ruf("statistik", null, `?m=${encodeURIComponent(modus)}&k=${encodeURIComponent((k && k.b) || "eigen")}`);
+    if(a.fehler) return { fehler: a.fehler };
+    if(a.wenig) return { wenig: true, ab: zahl(a.ab, 1000) };
+    const tage = new Map((Array.isArray(a.tage) ? a.tage : []).filter(t => Array.isArray(t) && /^\d{4}-\d\d-\d\d$/.test(t[0])).map(t => [t[0], zahl(t[1])]));
+    return { spiele: zahl(a.spiele), gestellt: zahl(a.fragen), richtig: zahl(a.richtig), msSumme: zahl(a.ms), msAnzahl: zahl(a.msn), laengsteSerie: zahl(a.serie),
+      tage: Array.from({ length: 30 }, (_, i) => { const tag = QZ.hilfen.tagSchluessel(new Date(Date.now() - (29 - i) * 86400000)); return { tag, n: tage.get(tag) || 0 }; }) };
+  }
+
+  /* ---------- Kataloge ---------- */
+  async function sha256(text){ return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text))), x => x.toString(16).padStart(2, "0")).join(""); }
+  const frageText = q => JSON.stringify([q.f, q.r, q.w.slice().sort(), q.h || ""]).normalize("NFC");
+  /* Prüfsumme aus allen Fragen und Antworten. Reihenfolge, Erläuterungen, Datei- und Katalogname spielen keine Rolle. */
+  async function pruefsumme(fragen){ return globalThis.crypto && crypto.subtle ? sha256(fragen.map(frageText).sort().join("\n")) : ""; }
+  /* Gilt ein Katalog als neue Fassung? Dann ist mindestens die Hälfte der bisherigen Fragen unverändert. */
+  function gleicherKatalog(alt, neu){ const da = new Set(neu.map(frageText)); return alt.length > 0 && alt.filter(q => da.has(frageText(q))).length * 2 >= alt.length; }
+  /* Angabe für den Vermittler: b bereitgestellter Katalog, p Prüfsumme, v Prüfsummen früherer Fassungen. null, wenn nichts davon bekannt ist. */
+  function katalogAngabe(k){
+    if(!k) return null;
+    if(k.eingebaut) return { b: "standard" };
+    const b = k.herkunft === "bereitgestellt" ? String(k.id).replace(/^datei:/, "") : "";
+    return angabeSauber({ b, p: k.p, v: k.v });
+  }
+  function angabeSauber(a){
+    if(!istObjekt(a)) return null;
+    const b = typeof a.b === "string" && /^[\p{L}\p{N} ._-]{1,80}$/u.test(a.b) ? a.b : "", p = typeof a.p === "string" && HEX64.test(a.p) ? a.p : "", v = p && Array.isArray(a.v) ? a.v.filter(x => typeof x === "string" && HEX64.test(x) && x !== p).slice(0, 5) : [];
+    return b || p ? { ...(b && { b }), ...(p && { p }), ...(v.length && { v }) } : null;
+  }
+  /* Kataloge, die vor 0.15 importiert wurden, bekommen ihre Prüfsumme beim Start. */
+  async function pruefsummenErgaenzen(){ for(const k of QZ.katalog.alle()) if(!k.eingebaut && !HEX64.test(k.p || "")){ const p = await pruefsumme(k.fragen); if(p) QZ.katalog.setzePruefsumme(k.id, p); } }
+  /* Kataloge aus Räumen anderer, damit ihre weltweite Liste danach lesbar bleibt. */
+  function fremdMerken(id, a){
+    if(!a || QZ.katalog.hole(id)) return;
+    const l = QZ.speicher.lies("weltfremd", []).filter(x => istObjekt(x) && x.id !== id); l.push({ id, a }); QZ.speicher.schreib("weltfremd", l.slice(-FREMDE_MAX));
+  }
+  const fremd = id => { const x = QZ.speicher.lies("weltfremd", []).find(x => istObjekt(x) && x.id === id); return x ? angabeSauber(x.a) : null; };
+
+  /* ---------- Eigene und wartende Einträge ---------- */
+  const eintragSauber = x => istObjekt(x) && HEX32.test(x.s) && name(x.z) && QZ.modi.hole(x.m) ? { n: QZ.hilfen.einzeilig(x.n, 20), z: name(x.z), s: x.s, m: x.m, k: QZ.hilfen.einzeilig(x.k, 80), w: zahl(x.w) } : null;
+  const sauber = l => (Array.isArray(l) ? l : []).map(eintragSauber).filter(Boolean).slice(-EIGENE_MAX);
+  const eigene = () => sauber(QZ.speicher.lies("welteigene", []));
+  function vereint(dazu){ const da = eigene(), s = new Set(da.map(x => x.s)); return [...da, ...sauber(dazu).filter(x => !s.has(x.s))].slice(-EIGENE_MAX); }
+  const eigeneDazu = l => QZ.speicher.schreib("welteigene", vereint(l));
+  const wartende = () => { const l = QZ.speicher.lies("weltwartend", []); return (Array.isArray(l) ? l : []).filter(x => istObjekt(x) && istObjekt(x.e) && Array.isArray(x.l) && angabeSauber(x.k) && Date.now() - x.t < WARTEND_MS); };
+  const wartendeSetzen = l => l.length ? QZ.speicher.schreib("weltwartend", l) : QZ.speicher.loesch("weltwartend");
+  const wartendWeg = s => wartendeSetzen(wartende().map(x => ({ ...x, l: x.l.filter(y => y.s !== s) })).filter(x => x.l.length));
+  /* Nach „Zurücksetzen“ bleiben nur Zufallsname und Schlüssel, der eingegebene Name nicht. */
+  function namenVergessen(){ const l = eigene(); if(l.length) QZ.speicher.schreib("welteigene", l.map(x => ({ ...x, n: "" }))); wartendeSetzen(wartende().map(x => ({ ...x, l: x.l.map(y => ({ ...y, n: "" })) }))); }
+
+  /* ---------- Eintragen ---------- */
+  const neuerSchluessel = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, "0")).join("");
+  /* auftrag: Modus m, Katalogangabe k, Katalogname kn (bleibt hier), Einstellungen e, Einträge l mit Name n, Wertung w und Schlüssel s. */
+  async function senden(auftrag, marke){
+    const l = await Promise.all(auftrag.l.map(async x => ({ w: x.w, s: await sha256(x.s) })));
+    const a = await ruf("eintrag", { ...(marke && { marke }), m: auftrag.m, k: auftrag.k, e: auftrag.e, l });
+    if(a.fehler) return { fehler: a.fehler };
+    if(!Array.isArray(a.l) || a.l.length !== l.length) return { fehler: "wert" };
+    return { l: a.l.map(x => istObjekt(x) && zahl(x.platz, 100) && name(x.name) ? { platz: zahl(x.platz, 100), name: name(x.name) } : { platz: 0, name: "" }) };
+  }
+  const merkenAlle = (auftrag, erg) => eigeneDazu(erg.l.map((x, i) => ({ n: auftrag.l[i].n, z: x.name, s: auftrag.l[i].s, m: auftrag.m, k: auftrag.kn, w: auftrag.l[i].w })).filter((x, i) => erg.l[i].platz));
+  /* merken false: automatischer Eintrag nach 60 Sekunden. Das Gerät behält dann weder Zufallsnamen noch Schlüssel und stellt nichts zurück.
+     Ergebnis: { art: "fertig", l }, { art: "wartet", grund } oder { art: "fehler", grund }. */
+  async function eintragen({ modus, katalog, katalogName = "", einstellung = {}, leute, merken = true }){
+    const auftrag = { m: modus, k: angabeSauber(katalog), kn: katalogName, e: einstellung, l: leute.map(x => ({ n: x.name, w: Math.max(0, Math.round(x.wert)), s: neuerSchluessel() })) };
+    if(!moeglich() || !auftrag.k) return { art: "fehler", grund: "katalog" };
+    /* Zuerst zurückstellen: Wird die Seite während des Sendens geschlossen, geht der Eintrag nicht verloren. */
+    const liste = wartende(), platz = liste.length < WARTEND_MAX;
+    if(merken && platz) wartendeSetzen([...liste, { ...auftrag, t: Date.now() }]);
+    const m = eintragMarke; eintragMarke = null;
+    const erg = await senden(auftrag, await markeText(m));
+    if(aktiv() && spielMarke) eintragMarke = markeHolen();
+    if(erg.fehler === "netz" || erg.fehler === "voll") return merken && platz ? { art: "wartet", grund: erg.fehler } : { art: "fehler", grund: merken ? "warteschlange" : erg.fehler };
+    if(merken){ if(erg.l) merkenAlle(auftrag, erg); for(const x of auftrag.l) wartendWeg(x.s); }
+    return erg.l ? { art: "fertig", l: erg.l } : { art: "fehler", grund: erg.fehler };
+  }
+  /* Beim Öffnen und sobald das Internet zurück ist. Doppelt eingetragen wird nichts: Der Vermittler erkennt die Prüfsumme des Schlüssels wieder. */
+  async function nachsenden(melden = () => {}){
+    if(!moeglich() || sendetNach) return;
+    sendetNach = true;
+    try{
+      wartendeSetzen(wartende());
+      for(const x of wartende()){
+        const erg = await senden(x, null);
+        if(erg.fehler === "netz" || erg.fehler === "voll") break;
+        if(!wartende().some(y => y.l.some(z => x.l.some(w => w.s === z.s)))) continue;  // inzwischen auf dem Gerät gelöscht
+        if(erg.l){ merkenAlle(x, erg); melden(erg.l.filter(y => y.platz)); }
+        for(const y of x.l) wartendWeg(y.s);
+      }
+    }finally{ sendetNach = false; }
+  }
+  async function loeschen(s){
+    if(wartende().some(x => x.l.some(y => y.s === s))){ wartendWeg(s); return true; }
+    const a = await ruf("loeschen", { schluessel: s });
+    if(!a.ok) return false;
+    QZ.speicher.schreib("welteigene", eigene().filter(x => x.s !== s));
+    return true;
+  }
+
+  /* ---------- Liste lesen ---------- */
+  async function liste(modus, k){
+    if(!k) return { l: [] };
+    const lesen = async w => ruf("liste", null, `?m=${encodeURIComponent(modus)}&k=${encodeURIComponent(w)}`);
+    let a = k.b ? await lesen(k.b) : await lesen("p:" + k.p);
+    /* Neuer bereitgestellter Katalog, den der Vermittler noch nicht kennt, oder neue Fassung ohne eigenen Eintrag. */
+    if(k.b && k.p && Array.isArray(a.l) && !a.l.length) a = await lesen("p:" + k.p);
+    for(const v of k.v || []) if(Array.isArray(a.l) && !a.l.length) a = await lesen("p:" + v);
+    if(a.fehler || !Array.isArray(a.l)) return { fehler: a.fehler || "netz" };
+    const mein = new Map(eigene().filter(x => x.m === modus).map(x => [x.z + "|" + x.w, x]));
+    return { l: a.l.slice(0, 100).filter(istObjekt).map(x => { const n = name(x.n), w = zahl(x.w), e = istObjekt(x.e) ? x.e : {}; return { n, w, e: { z: zahl(e.z, 300), g: zahl(e.g, 60), j: e.j === 1, a: e.a === 1, r: e.r === 1 }, mein: mein.get(n + "|" + w) || null }; }) };
+  }
+  return { ADRESSE, ZEIGEN, moeglich, zaehltMit, aktiv, spielBeginnt, spielZuEnde, statistikLesen, liste, eintragen, nachsenden, loeschen, eigene, wartende, vereint, sauber, namenVergessen,
+    pruefsumme, pruefsummenErgaenzen, gleicherKatalog, katalogAngabe, angabeSauber, fremdMerken, fremd,
+    angabeZu: id => { const k = QZ.katalog.hole(id); return k ? katalogAngabe(k) : fremd(id); },
+    setzeStatistik(an){ E.setze("weltStatistik", !!an); E.setze("weltHinweis", true); if(!an) spielMarke = eintragMarke = null; },
+    beiHinweis(fn){ hinweis = fn; }, sperren(){ gesperrt = true; } };
 })();
 /* ===== WAECHTER =====
    Inaktivität (B-01, B-02), Uhren der Modi und wacher Bildschirm (A-10).
@@ -3774,10 +4028,10 @@ QZ.waechter = (() => {
         }
       } else if(phase === "automatik" && jetzt - letzterTakt >= teaserTakt()){ taktNeu(); QZ.kern.befehl("teaserNeu"); }
     } else if(ui.zustand.scr === "ergebnis" && QZ.kern.phase() === "ende"){
-      if(QZ.kern.offenerName() && still >= NAME_FRIST){ eingabe(); QZ.kern.befehl("eintragen", { name: "" }); }
+      if(QZ.kern.offenerName() && still >= NAME_FRIST){ eingabe(); ui.fristEintrag(); }
       else if(!QZ.kern.offenerName() && still >= ERGEBNIS_STANDBY){ eingabe(); ui.zumStandby(); }
     } else if(ui.zustand.scr === "name" && still >= NAME_FRIST){
-      eingabe(); QZ.kern.befehl("eintragen", { name: "" });
+      eingabe(); QZ.kern.offenerName() ? ui.fristEintrag() : QZ.kern.befehl("nameWeiter");
     } else if(ui.zustand.scr === "standby" && jetzt - letzterTakt >= FOLIE_TAKT){ taktNeu(); ui.naechsteFolie(); }
   }
   async function wachHalten(){
@@ -3874,7 +4128,7 @@ QZ.ui = (() => {
   const app = document.getElementById("app");
   const zustand = { scr: "start", modal: null, toast: null, ansicht: "handy", bild: null, animieren: false, nochDa: null,
     filterKat: null, filterModus: "endlos", folie: 0, folienFragen: [], folienRunde: 0, modusWahl: null, nochDaArt: "automatik",
-    einstEntsperrt: false, tastatur: false, rolle: "allein", modell: null };
+    weltAn: false, weltDaten: null, weltAlle: false, weltErg: null, einstEntsperrt: false, tastatur: false, rolle: "allein", modell: null };
   /* Nach einer Aktion beim Berühren (Buzzer): der dazugehörige Klick darf das neu gezeichnete Element darunter nicht auslösen. */
   let klickSchlucken = false, gezeichnet = null;
   /* Letzte Eingabe für die automatische Sperre der Einstellungen (SI-09). */
@@ -4157,12 +4411,18 @@ QZ.ui = (() => {
         eingabe.value = zustand.nameEntwurf || "";
         eintrag = [el("p", {}, "Das ist ", el("b", { text: `Platz ${n.platz}` }), " in der Bestenliste."),
           el("div", {}, el("label", { for: "name", text: "Name für die Bestenliste (Spitzname geht auch)" }), eingabe),
-          el("div", { klasse: "reihe" },
+          ...weltWahl(e.std >= 1, welt => {
+            QZ.kern.befehl("eintragen", { name: eingabe.value });
+            if(welt) weltSenden({ modus: e.modus, einstellung: e.welt, leute: [{ name: zustand.bild.ergebnis.eingetragen, wert: e.std }] });
+          }, gast, e.welt.r && e.std !== e.wert ? `Weltweit zählt die Wertung nach Standardregeln: ${H.zahlDe(e.std)}. ` : "") || [el("div", { klasse: "reihe" },
             knopf("neben", "Zum Menü", () => { QZ.kern.befehl("eintragen", { name: eingabe.value }); QZ.kern.befehl("verlassen"); }, { "data-k": "menue" }),
             knopf("haupt", "Nochmal", () => { QZ.waechter.eingabe(); QZ.kern.befehl("eintragen", { name: eingabe.value }); QZ.kern.befehl("nochmal"); }, { "data-k": "nochmal" })),
-          el("p", { klasse: "hinweis", text: `Beide Knöpfe tragen dich ein. Ohne Namen (oder nach 60 Sekunden) steht dort „${gast.replace(" ", "\u00a0")}“.` })];
+          el("p", { klasse: "hinweis", text: `Beide Knöpfe tragen dich ein. Ohne Namen (oder nach 60 Sekunden) steht dort „${gast.replace(" ", "\u00a0")}“.` })]];
       } else {
         eintrag = [el("p", { text: e.eingetragen ? `Eingetragen als „${e.eingetragen}“${e.platz ? `, Platz ${e.platz}` : ""}.` : "Kein Eintrag in die Bestenliste, dafür braucht es mehr als 0." }),
+          weltZeile(),
+          /* Ohne Platz unter den ersten 10 fragt das Quiz nicht nach dem Namen, weltweit eintragen geht trotzdem. */
+          e.eingetragen && e.platz > QZ.bestenliste.TOP && e.std >= 1 && !zustand.weltErg && weltKann() ? [knopf("neben", "Auch weltweit eintragen", () => weltSenden({ modus: e.modus, einstellung: e.welt, leute: [{ name: e.eingetragen, wert: e.std }] }), { "data-k": "weltweit" }), el("p", { klasse: "hinweis", text: WELT_TEXT })] : null,
           el("div", { klasse: "reihe" },
             knopf("neben", "Zum Menü", () => QZ.kern.befehl("verlassen"), { "data-k": "menue" }),
             knopf("haupt", "Nochmal", () => { QZ.waechter.eingabe(); QZ.kern.befehl("nochmal"); }, { "data-k": "nochmal" }))];
@@ -4185,21 +4445,30 @@ QZ.ui = (() => {
       const gast = QZ.einstellungen.vorschauGast();
       const eingabe = el("input", { id: "name", maxlength: "20", autocomplete: "off", placeholder: gast, enterkeyhint: "done" });
       const eintragen = () => QZ.kern.befehl("eintragen", { name: eingabe.value });
+      const wahl = n.fertig ? null : weltWahl(true, welt => {
+        QZ.kern.befehl("eintragen", { name: eingabe.value, halten: true });
+        if(welt) weltSenden({ modus: b.modus, einstellung: b.weltEinstellung, leute: [{ name: zustand.bild.nameOffen.fertig, wert: n.wert }] });
+      }, gast);
+      const nameWeiter = danach => () => { QZ.waechter.eingabe(); QZ.kern.befehl("nameWeiter", { danach }); };
+      eingabe.value = zustand.nameEntwurf || "";
       return [el("div", { klasse: "ergebnis spalten" },
         el("div", {}, el("p", { klasse: "untertitel", text: modusVon(b).name }), el("h2", { stil: "font-size:1.6em", text: "Serie beendet" })),
         el("div", {}, el("div", { klasse: "zahl", text: String(n.wert) }), el("p", { text: "Richtige Antworten in Folge" })),
         el("div", {}, el("p", {}, "Das ist ", el("b", { text: `Platz ${n.platz}` }), " in der Bestenliste."),
-        el("div", {}, el("label", { for: "name", text: "Name für die Bestenliste (Spitzname geht auch)" }), eingabe),
-        n.nachher === "menu"
+        n.fertig ? [el("p", { text: `Eingetragen als „${n.fertig}“.` }), weltZeile(), el("div", { klasse: "reihe" }, knopf(n.nachher === "menu" ? "haupt" : "neben", n.nachher === "menu" ? "Zum Menü" : "Beenden", nameWeiter("menu"), { "data-k": "beenden" }),
+            n.nachher === "menu" ? null : knopf("haupt", "Weiterspielen", nameWeiter(), { "data-k": "weiterspielen" }))]
+          : [el("div", {}, el("label", { for: "name", text: "Name für die Bestenliste (Spitzname geht auch)" }), eingabe),
+        wahl || [n.nachher === "menu"
           ? el("div", { klasse: "reihe" }, knopf("haupt", "Eintragen", eintragen, { "data-k": "eintragen" }))
           : el("div", { klasse: "reihe" },
               knopf("neben", "Beenden", () => QZ.kern.befehl("eintragen", { name: eingabe.value, danach: "menu" }), { "data-k": "beenden" }),
               knopf("haupt", "Weiterspielen", eintragen, { "data-k": "eintragen" })),
-        el("p", { klasse: "hinweis", text: (n.nachher === "menu" ? "" : "Beide Knöpfe tragen dich ein. ") + `Ohne Namen (oder nach 60 Sekunden) steht dort „${gast.replace(" ", "\u00a0")}“. Der Name bleibt auf diesem Gerät.` })))];
+        el("p", { klasse: "hinweis", text: (n.nachher === "menu" ? "" : "Beide Knöpfe tragen dich ein. ") + `Ohne Namen (oder nach 60 Sekunden) steht dort „${gast.replace(" ", "\u00a0")}“. Der Name bleibt auf diesem Gerät.` })]]))];
     },
 
     beste(){
       if(QZ.modi.hole(zustand.filterModus).wertung === "keine") zustand.filterModus = "endlos";
+      if(weltAnsicht()) return weltBeste();
       const kat = filterKatalog(), m = QZ.modi.hole(zustand.filterModus), l = QZ.bestenliste.liste(m.id, kat.id).slice(0, QZ.bestenliste.TOP);
       const inhalt = l.length
         ? l.map((e, i) => el("div", { klasse: "zeile" }, el("span", { klasse: "rang", text: String(i + 1) }),
@@ -4208,18 +4477,19 @@ QZ.ui = (() => {
             ? "Noch keine Einträge. Ab 3 richtigen Antworten in Folge kommst du in die Bestenliste."
             : m.wertung === "versus" ? "Noch keine Einträge. Wer mindestens 5 Fragen hatte, kommt in die Bestenliste."
             : "Noch keine Einträge. Jedes Spiel mit mehr als 0 Punkten kommt in die Bestenliste." })];
-      return [kopf("Bestenliste"), el("div", { klasse: "rumpf" },
+      return [kopf("Bestenliste"), el("div", { klasse: "rumpf" }, weltUmschalter(),
         filterWahl(x => x.wertung !== "keine"),
         el("div", { klasse: "liste" }, inhalt),
         el("p", { klasse: "hinweis", stil: "text-align:center;padding:.6em", text: KENNZAHL_TEXT[m.id] }))];
     },
 
     stat(){
+      if(weltAnsicht()) return weltStat();
       const kat = filterKatalog(), mid = zustand.filterModus, s = QZ.statistik.hole(mid, kat.id), tage = QZ.statistik.tageswerte(mid, kat.id);
       const max = Math.max(1, ...tage.map(t => t.n));
       const quote = s.gestellt ? Math.round(s.richtig / s.gestellt * 100) + " %" : "–";
       const zeit = s.msAnzahl ? H.zahlDe(s.msSumme / s.msAnzahl / 1000, 1) + " s" : "–";
-      return [kopf("Statistik"), el("div", { klasse: "rumpf" }, el("div", { klasse: "eng" },
+      return [kopf("Statistik"), el("div", { klasse: "rumpf" }, el("div", { klasse: "eng" }, weltUmschalter(),
         filterWahl(),
         el("div", { klasse: "kpis" },
           kpi(H.zahlDe(s.gestellt), "Fragen beantwortet"), kpi(quote, "richtig"), kpi(zeit, "Ø Antwortzeit"), kpi(String(s.laengsteSerie), "längste Serie")),
@@ -4506,17 +4776,21 @@ QZ.ui = (() => {
   function buzzern(team){ QZ.audio.freischalten(); QZ.kern.befehl("buzzern", { team }); }
   /* Siegerehrung im Versus: Rang, Name, Wertung; Eintrag in die Bestenliste ab 5 Fragen je Team. */
   function siegerehrung(b, e){
+    const weltTeams = e.teams.filter(t => t.std !== null), we = zustand.weltErg, weltText2 = t => { const i = weltTeams.indexOf(t); return we && we.art === "fertig" && i >= 0 && we.l[i].platz ? ` · weltweit Platz ${we.l[i].platz} als ${we.l[i].name}` : ""; };
     const f = faktoren(), sieger = e.teams.filter(t => t.rang === 1), zwei = e.teams.some(t => t.wert !== null);
     const titel = e.abgebrochen ? "Spiel abgebrochen" : (sieger.length === 1 ? `Sieg für ${sieger[0].name}!` : "Unentschieden!");
     const zeilen = e.teams.map(t => el("div", { klasse: "zeile" }, el("span", { klasse: "rang", text: String(t.rang) }),
       el("div", {}, el("b", { text: t.name }), el("small", { text: `${t.richtig} von ${t.gestellt} ${b.buzz ? (t.gestellt === 1 ? "Antwort " : "Antworten ") : ""}richtig` + (t.klau ? `, davon geklaut: ${t.klau > 0 ? "+" : ""}${H.zahlDe(t.klau)}` : "") +
-        (t.eingetragen ? ` · Bestenliste Platz ${t.platz}` : ` · ab ${f.versusMindestFragen} Fragen in der Bestenliste`) })),
+        (t.eingetragen ? ` · Bestenliste Platz ${t.platz}` : ` · ab ${f.versusMindestFragen} Fragen in der Bestenliste`) + weltText2(t) })),
       el("span", { klasse: "wert" }, el("span", { "aria-label": `${H.zahlDe(t.punkte)} Punkte`, text: H.zahlDe(t.punkte) }), zwei ? el("span", { "aria-label": t.wert === null ? "ohne Wertung" : `Wertung ${H.zahlDe(t.wert)}`, text: t.wert === null ? "–" : H.zahlDe(t.wert) }) : null)));
     return [el("div", { klasse: "ergebnis" },
       el("p", { klasse: "untertitel", text: QZ.modi.hole(e.modus).name + " · Siegerehrung" }),
       el("h2", { stil: "font-size:1.6em", text: titel }),
       el("div", { klasse: "liste zwei", stil: "text-align:left" }, el("div", { klasse: "rz-spaltenkopf", "aria-hidden": "true" }, el("span", { text: "Punkte" }), zwei ? el("span", { text: "Wertung" }) : null), zeilen),
       !zwei ? null : el("p", { klasse: "hinweis", text: (b.buzz ? "Wertung für Bestenliste = Punkte ÷ alle Fragen × 10" : "Wertung für Bestenliste = Punkte ÷ Fragen × 10") + (e.abgebrochen ? ` · Abbruch × ${H.zahlDe(f.abbruch, 2)}` : "") }),
+      nurZeigen() || !weltTeams.length || !weltKann() ? null : we ? (we.art === "fertig" && we.l.every(x => x.platz) ? null : weltZeile())
+        : el("div", {}, knopf("neben", "Alle Teams weltweit eintragen", () => weltSenden({ modus: e.modus, einstellung: e.welt, leute: weltTeams.map(t => ({ name: t.name, wert: t.std })) }), { "data-k": "weltweit" }),
+          el("p", { klasse: "hinweis", text: "Weltweit erscheinen Zufallsnamen, nicht eure. Unter 16? Fragt vorher eure Eltern." + (e.welt.r ? " Weltweit zählt die Wertung nach Standardregeln." : "") })),
       nurZeigen() ? null : el("div", { klasse: "reihe" },
         knopf("neben", "Zum Menü", () => QZ.kern.befehl("verlassen"), { "data-k": "menue" }),
         knopf("haupt", "Nochmal", () => { QZ.waechter.eingabe(); QZ.kern.befehl("nochmal"); }, { "data-k": "nochmal" })))];
@@ -4594,6 +4868,85 @@ QZ.ui = (() => {
   /* Bei Spielen mit eigenen Geräten stehen auch Kataloge zur Wahl, die nur die Spielleitung hat. */
   const filterKataloge = () => QZ.katalog.alle().concat(QZ.modi.hole(zustand.filterModus).geraete ? QZ.statistik.fremde() : []);
   function filterKatalog(){ return filterKataloge().find(k => k.id === zustand.filterKat) || QZ.katalog.aktiv(); }
+  /* ---------- Globale Statistik und weltweite Bestenliste (BL-41) ---------- */
+  const WELT_TEXT = "Weltweit erscheint ein Zufallsname, nicht deiner. Unter 16? Frag vorher deine Eltern.";
+  const weltKann = () => QZ.welt.moeglich() && !nurZeigen() && !!zustand.bild && !!QZ.welt.angabeZu(zustand.bild.katalogId);
+  const weltName = x => x.mein ? `${x.mein.n || "Du"} (${x.n})` : x.n;
+  function weltText(r){
+    switch(r.art){
+      case "sendet": return "Wird weltweit eingetragen …";
+      case "fertig": return r.l.length > 1 ? (r.l.every(x => x.platz) ? "Alle Teams sind weltweit eingetragen." : r.l.some(x => x.platz) ? "Wer weltweit keinen Platz hat, liegt hinter den besten 100." : "Weltweit reicht es diesmal nicht für die besten 100.")
+        : r.l[0].platz ? `Weltweit Platz ${r.l[0].platz} als „${r.l[0].name}“.` : "Weltweit reicht es diesmal nicht für die besten 100.";
+      case "wartet": return r.grund === "voll" ? "Der Dienst ist gerade ausgelastet. Das Quiz versucht es beim nächsten Öffnen erneut." : "Wird weltweit eingetragen, sobald du online bist.";
+      default: return r.grund === "warteschlange" ? "Es warten schon 20 Einträge auf Internet. Dieses Ergebnis steht nur auf diesem Gerät." : "Weltweit ließ sich das Ergebnis nicht eintragen. Es steht nur auf diesem Gerät.";
+    }
+  }
+  const weltZeile = () => zustand.weltErg ? el("p", { role: "status", text: weltText(zustand.weltErg) }) : null;
+  /* setze: merkt sich den Stand, solange gilt() stimmt. Kommt die Antwort erst später, erscheint sie als Hinweis. */
+  function weltAuftrag(auftrag, setze, gilt){
+    setze({ art: "sendet" }); zeichne();
+    QZ.welt.eintragen(auftrag).then(r => { zustand.weltDaten = null; if(gilt()){ setze(r); zeichne(); } else if(auftrag.merken !== false || r.art === "fertig") zeigeHinweis(weltText(r), null, 6000); });
+  }
+  function weltSenden(auftrag){
+    const k = QZ.katalog.hole(zustand.bild.katalogId); let mein = null;
+    weltAuftrag({ ...auftrag, katalog: QZ.welt.katalogAngabe(k), katalogName: k ? k.name : "" }, r => { zustand.weltErg = mein = r; }, () => !!mein && zustand.weltErg === mein && ["name", "ergebnis"].includes(zustand.scr));
+  }
+  /* Zwei gleichwertige Knöpfe unter dem Namensfeld; null, wenn weltweit eintragen hier nicht geht. */
+  function weltWahl(genug, fn, gast, dazu = ""){
+    if(!genug || !weltKann()) return null;
+    return [el("div", { klasse: "reihe wahl2" }, knopf("neben", "Nur hier eintragen", () => fn(false), { "data-k": "nurhier" }), knopf("neben", "Auch weltweit eintragen", () => fn(true), { "data-k": "weltweit" })),
+      el("p", { klasse: "hinweis", text: dazu + WELT_TEXT }),
+      el("p", { klasse: "hinweis", text: QZ.welt.aktiv() && navigator.onLine !== false ? "Ohne Auswahl trägt das Quiz dich nach 60 Sekunden unter einem Zufallsnamen weltweit ein." : `Ohne Auswahl steht hier nach 60 Sekunden „${gast.replace(" ", "\u00a0")}“.` })];
+  }
+  /* 60 Sekunden ohne Eingabe: lokal als „Gast“, weltweit nur mit leerem Namensfeld und eingeschalteter Statistik. Den Zufallsnamen merkt sich das Gerät dann nicht. */
+  function fristEintrag(){
+    const feld = app.querySelector("#name"), b = zustand.bild, e = b && b.ergebnis, name = b && b.phase === "name", wert = name ? b.nameOffen.wert : e ? e.std : 0;
+    const auto = (!feld || !feld.value.trim()) && !!app.querySelector('[data-k="weltweit"]') && QZ.welt.aktiv() && navigator.onLine !== false;
+    QZ.kern.befehl("eintragen", { name: "" });
+    if(auto) weltSenden({ modus: b.modus, einstellung: name ? b.weltEinstellung : e.welt, leute: [{ name: "", wert }], merken: false });
+  }
+  const weltAnsicht = () => zustand.weltAn && QZ.welt.moeglich();
+  function weltUmschalter(){
+    if(!QZ.welt.moeglich()) return null;
+    return el("div", { klasse: "chips weltwahl", role: "group", "aria-label": "Wessen Ergebnisse" }, [[false, "Mein Gerät"], [true, "Alle Spieler"]].map(([an, t]) => el("button", { klasse: "chip", type: "button", "aria-pressed": String(an === zustand.weltAn), text: t, "data-k": an ? "welt" : "geraet",
+      bei: { click: () => { zustand.weltAn = an; zustand.weltDaten = null; zustand.weltAlle = false; zeichne(); } } })));
+  }
+  /* Lädt erst, wenn die Ansicht offen ist, und je Auswahl einmal. */
+  function weltDaten(art, lesen){
+    const key = [art, zustand.filterModus, filterKatalog().id].join("|");
+    if(!zustand.weltDaten || zustand.weltDaten.key !== key){
+      const d = zustand.weltDaten = { key, wert: null }; zustand.weltAlle = false;
+      lesen(zustand.filterModus, QZ.welt.angabeZu(filterKatalog().id)).then(w => { d.wert = w; if(zustand.weltDaten === d) zeichne(); });
+    }
+    return zustand.weltDaten.wert;
+  }
+  const weltMeldung = w => !w ? "Wird geladen …" : w.fehler === "voll" ? "Der Dienst ist gerade ausgelastet. Bitte später noch einmal versuchen." : "Keine Verbindung. Bitte das Internet prüfen.";
+  const weltNochmal = w => w && w.fehler && w.fehler !== "aus" ? knopf("neben", "Erneut laden", () => { zustand.weltDaten = null; zeichne(); }, { "data-k": "weltladen" }) : null;
+  function weltBeste(){
+    const m = QZ.modi.hole(zustand.filterModus), w = weltDaten("liste", QZ.welt.liste), l = w && w.l, meine = QZ.welt.eigene().length + QZ.welt.wartende().reduce((n, x) => n + x.l.length, 0);
+    const zeilen = !l ? [el("p", { klasse: "leerliste", role: "status", text: weltMeldung(w) })] : !l.length ? [el("p", { klasse: "leerliste", text: "Noch keine Einträge. Nach einem Spiel kannst du dich hier eintragen." })]
+      : l.slice(0, zustand.weltAlle ? 100 : QZ.welt.ZEIGEN).map((x, i) => el("div", { klasse: "zeile" + (x.mein ? " ich" : "") }, el("span", { klasse: "rang", text: String(i + 1) }),
+          el("button", { klasse: "weltname", type: "button", "data-k": "weltx:" + i, "aria-haspopup": "dialog", bei: { click: () => { QZ.audio.klick(); oeffneDialog({ art: "weltEintrag", x, platz: i + 1, modus: m.id }); } } }, el("b", { text: weltName(x) }), el("small", { text: "Einstellungen ansehen" })),
+          el("span", { klasse: "wert", text: H.zahlDe(x.w) }),
+          x.mein ? knopf("loesch", ikon("muell"), () => weltLoeschen(x.mein), { "aria-label": "Meinen Eintrag löschen", "data-k": "weltloesch:" + i }) : null));
+    return [kopf("Bestenliste"), el("div", { klasse: "rumpf" }, weltUmschalter(), filterWahl(x => x.wertung !== "keine"), el("div", { klasse: "liste" }, zeilen),
+      el("div", { klasse: "eng weltknoepfe" }, weltNochmal(w), l && l.length > QZ.welt.ZEIGEN ? knopf("neben", zustand.weltAlle ? "Nur die besten 10" : `Alle ${l.length} anzeigen`, () => { zustand.weltAlle = !zustand.weltAlle; zeichne(); }, { "data-k": "weltalle" }) : null,
+        meine ? knopf("neben", `Meine Einträge (${meine})`, () => oeffneDialog({ art: "weltEigene" }), { "data-k": "weltmeine" }) : null),
+      el("p", { klasse: "hinweis", stil: "text-align:center;padding:.6em", text: KENNZAHL_TEXT[m.id] + (m.wertung === "serie" ? "" : ". Weltweit zählt die Wertung nach Standardregeln.") }))];
+  }
+  function weltStat(){
+    const w = QZ.welt.zaehltMit() ? weltDaten("stat", QZ.welt.statistikLesen) : { fehler: "aus" }, a = QZ.welt.angabeZu(filterKatalog().id), max = w && w.tage ? Math.max(1, ...w.tage.map(t => t.n)) : 1, geraete = QZ.modi.hole(zustand.filterModus).geraete;
+    const inhalt = w && w.fehler === "aus" ? [el("p", { klasse: "leerliste liste", text: "Die weltweite Statistik ist aus, weil dein Gerät nicht mitzählt." }), knopf("neben", "Zum Schalter", () => { oeffneDialog({ art: "doku", welche: "datenschutz" }); const s = app.querySelector('[data-k="schalter:weltStatistik"]'); if(s){ s.scrollIntoView({ block: "end" }); s.focus(); } }, { "data-k": "weltschalter" })]
+      : !w || w.fehler ? [el("p", { klasse: "leerliste liste", role: "status", text: weltMeldung(w) }), weltNochmal(w)]
+      : w.wenig ? [el("p", { klasse: "leerliste liste", text: `Noch zu wenige Spiele. Zahlen erscheinen hier ab ${w.ab} Spielen.` })]
+      : [el("div", { klasse: "kpis" }, kpi(H.zahlDe(w.spiele), geraete ? "Teilnahmen" : "Spiele"), kpi(H.zahlDe(w.gestellt), "Fragen beantwortet"), kpi(w.gestellt ? Math.round(w.richtig / w.gestellt * 100) + " %" : "–", "richtig"),
+            kpi(w.msAnzahl ? H.zahlDe(w.msSumme / w.msAnzahl / 1000, 1) + " s" : "–", "Ø Antwortzeit"), kpi(H.zahlDe(w.laengsteSerie), "längste Serie")),
+          el("div", { klasse: "balken" }, el("h3", { text: "Beantwortete Fragen je Tag, letzte 30 Tage" }),
+            el("div", { klasse: "saeulen", role: "img", "aria-label": `Säulendiagramm, heute ${w.tage[29].n} Fragen` }, w.tage.map((t, i) => el("i", { klasse: i === 29 ? "heute" : "", stil: `height:${t.n / max * 100}%`, title: `${H.datumDe(t.tag)}: ${t.n}` }))),
+            el("div", { klasse: "achse" }, el("span", { text: H.datumDe(w.tage[0].tag).slice(0, 6) }), el("span", { text: `heute: ${H.zahlDe(w.tage[29].n)}` })))];
+    return [kopf("Statistik"), el("div", { klasse: "rumpf" }, el("div", { klasse: "eng" }, weltUmschalter(), filterWahl(), inhalt,
+      a && a.b ? null : el("p", { klasse: "hinweis", text: "Eigene Kataloge zählen weltweit alle zusammen, ohne ihren Namen." })))];
+  }
   /* Auswahl für Bestenliste und Statistik in Stufen: allein oder gegeneinander, Modus, Spielweise, Katalog. */
   function filterWahl(passt = () => true){
     const m = QZ.modi.hole(zustand.filterModus), gruppe = m.team ? "gegen" : "allein", basis = m.zaehltAls || m.id, kat = filterKatalog();
@@ -4619,6 +4972,12 @@ QZ.ui = (() => {
     const e = QZ.einstellungen, wirkung = ["punkte", "versus"].includes(m.wertung) ? "Halbiert die Punkte der Frage" : m.wertung === "serie" ? "Hält die Serie, erhöht sie aber nicht" : "Für alle, solange sie im Spiel sind";
     const text = titel === m.name ? wirkung : `${m.team ? "Alle haben einen eigenen. " : ""}Streicht zwei falsche Antworten und lädt nach 5 richtigen in Folge wieder auf.` + (m.letztes ? "" : ` ${wirkung}.`);
     return schalter(m.jokerSchluessel, titel, text, e.wert(m.jokerSchluessel), an => e.setze(m.jokerSchluessel, an));
+  }
+  /* Weltweite Einträge löschen. An einem Gerät mit PIN nur mit PIN, sonst könnte jeder die Einträge anderer entfernen. */
+  function weltLoeschen(x, zurueck){
+    const dialog = { art: "weltWeg", x, zurueck };
+    if(QZ.pin.gesetzt() && !zustand.einstEntsperrt) return oeffneDialog({ art: "pinAbfrage", text: "Das Löschen weltweiter Einträge ist mit der PIN geschützt.", zurueck, danach: () => oeffneDialog(dialog) });
+    oeffneDialog(dialog);
   }
   function schalter(id, titel, unter, an, fn){
     return el("div", { klasse: "feld" },
@@ -4769,6 +5128,7 @@ QZ.ui = (() => {
     const m = b.m + GERAETE;
     if(b.nr === 1) mp.serie = 0;
     if(!ich.ok) mp.serie = 0; else if(!ich.weg.length) mp.serie++;
+    if(mp.welt){ const w = mp.welt; w.n++; if(ich.ok) w.r++; if(ich.wa >= 0 && ich.ms > 0){ w.ms += ich.ms; w.msn++; } w.s = Math.max(w.s, mp.serie); }
     /* Höchstens 20 fremde Kataloge, damit keine Spielleitung den Gerätespeicher füllt. */
     const fremd = !QZ.katalog.hole(b.ki), voll = fremd && !QZ.statistik.fremde().some(f => f.id === b.ki) && QZ.statistik.fremde().length >= 20;
     if(!voll){ QZ.statistik.antwort(m, b.ki, ich.ok, ich.wa >= 0 ? ich.ms : 0, fremd ? b.kn || "Anderer Katalog" : ""); QZ.statistik.serie(m, b.ki, mp.serie); }
@@ -4797,15 +5157,36 @@ QZ.ui = (() => {
       if(b.ph !== "frage" && zustand.modal && zustand.modal.art === "raumWeg" && b.ph === "ende"){ zustand.modal = null; sperren(); }
     }
     ergebnisMerken(b, mp.ich);
+    raumWeltZaehlen(b, mp.ich);
   }
   /* Eigenes Ergebnis einmal je Spiel in die Bestenliste dieses Geräts; auch nach einem Neuladen nicht doppelt.
      Ein fremder Katalog muss schon in der Statistik stehen, damit gilt dessen Obergrenze auch hier. */
   function ergebnisMerken(b, ich){
     const g = QZ.raum.gemerkt(); if(!g) return;
-    if(b.ph === "frage" && g.e){ delete g.e; QZ.speicher.schreib("raum", g); }
+    if(b.ph === "frage" && (g.e || g.we)){ delete g.e; delete g.we; QZ.speicher.schreib("raum", g); }
     if(b.ph !== "ende" || g.e || !ich || ich.neu || ich.w === null || !(QZ.katalog.hole(b.ki) || QZ.statistik.fremde().some(f => f.id === b.ki))) return;
     g.e = 1; QZ.speicher.schreib("raum", g);
     QZ.bestenliste.eintragen(b.m + GERAETE, b.ki, ich.n, ich.w, `${ich.r} von ${b.n}`);
+  }
+  /* Eigene Teilnahme an der globalen Statistik (BL-41): Beginn mit der ersten Frage, die dieses Gerät sieht, gesendet am Ende. */
+  function raumWeltZaehlen(b, ich){
+    if(b.ph === "frage" && (!mp.welt || b.nr < mp.weltNr)){ mp.welt = { n: 0, r: 0, ms: 0, msn: 0, s: 0 }; mp.weltErg = null; QZ.welt.spielBeginnt(); }
+    if(b.ph === "frage") mp.weltNr = b.nr;
+    if(b.ph === "ende" && mp.welt){ const w = mp.welt; mp.welt = null; QZ.welt.spielZuEnde(b.m + GERAETE, b.kw, w); if(b.kw && b.ki) QZ.welt.fremdMerken(b.ki, b.kw); }
+    if(b.ph === "raum") mp.welt = mp.weltErg = null;
+  }
+  /* Knopf oder Ergebnis zum weltweiten Eintrag am Ende eines Spiels mit eigenen Geräten. Je Spiel einmal, auch nach einem Neuladen. */
+  function raumWelt(b, ich){
+    const g = QZ.raum.gemerkt();
+    if(!ich || ich.neu || ich.ws === null || ich.ws === undefined || !b.kw || !QZ.welt.moeglich()) return null;
+    if(mp.weltErg) return el("p", { klasse: "hinweis mitte", role: "status", text: weltText(mp.weltErg) });
+    if(!g || g.we) return null;
+    const m = raumModus(b.m), senden = () => {
+      g.we = 1; QZ.speicher.schreib("raum", { ...QZ.raum.gemerkt(), we: 1 });
+      weltAuftrag({ modus: b.m + GERAETE, katalog: b.kw, katalogName: b.kn, einstellung: { ...(m.zeitJeFrage && { z: b.kl }), ...(m.gesamtzeit && { g: b.kg }), ...(b.kj && { j: 1 }), ...(b.ag && { a: 1 }), ...(b.rg && { r: 1 }) }, leute: [{ name: ich.n, wert: ich.ws }] },
+        r => { mp.weltErg = r; }, () => mp.b === b || (mp.b && mp.b.ph === "ende"));
+    };
+    return el("div", { klasse: "rz-welt" }, knopf("neben", "Auch weltweit eintragen", senden, { "data-k": "weltweit" }), el("p", { klasse: "hinweis mitte", text: WELT_TEXT + (b.rg && ich.ws !== ich.w ? ` Weltweit zählt die Wertung nach Standardregeln: ${H.zahlDe(ich.ws)}.` : "") }));
   }
   function standLaden(stand){
     const s = QZ.raumspiel.neu(mp.konfig || geraeteKonfig());
@@ -4864,10 +5245,12 @@ QZ.ui = (() => {
       const id = S.letzteFrageId(), kat = QZ.katalog.hole(b.ki);
       if(kat && QZ.raumspiel.kennung(kat) === b.kat && id) QZ.ziehung.alsGespieltZaehlen(kat.id, id);
     }
+    if(b.ph === "frage"){ const g = QZ.raum.gemerkt(); if(g && g.we){ delete g.we; QZ.speicher.schreib("raum", g); } }
     if(b.ph === "ende" && phAlt !== "ende"){
       mp.seite = -1; QZ.raum.senden({ art: "sperren", an: false }); raumVoll(); zustand.modal = null;
       if(!raumModus(b.m).letztes) for(const p of S.rangliste()) if(p.w !== null) QZ.bestenliste.eintragen(b.m + GERAETE, b.ki, p.n, p.w, `${p.r} von ${b.n}`);
     }
+    raumWeltZaehlen(b, S.ich(eigeneId()));
     verteilen(); zeichne();
   }
   function raumTakt(){
@@ -4964,7 +5347,13 @@ QZ.ui = (() => {
     if(w && b.ph === "frage"){ if(t) t.textContent = w.t; if(i){ i.style.width = w.p + "%"; i.classList.toggle("knapp", w.knapp); } if(l) l.textContent = w.limit; }
     if(p) p.textContent = minuten(r.P);
     if(s) s.textContent = schlussText();
+    const v = app.querySelector("#rz-bau"), n = app.querySelector("#rz-neu");
+    if(v) v.textContent = aufbauText();
+    if(n) n.disabled = QZ.raum.aufbau().jung;
   }
+  /* Zeigt der Spielleitung, dass der Aufbau läuft. In den ersten Sekunden eines Versuchs bewirkt der Knopf nichts, dann ist er gesperrt. */
+  const kreisel = () => el("i", { klasse: "kreisel", "aria-hidden": "true" });
+  const aufbauText = () => { const a = QZ.raum.aufbau(); return a.laeuft ? `Verbindung wird aufgebaut … ${Math.floor(a.ms / 1000)} s` : `Neuer Versuch in ${Math.ceil(a.ms / 1000)} s`; };
   const schlussText = () => { const v = QZ.raum.stand(); return `Der Raum schließt in ${minuten(300000 - (performance.now() - v.wegSeit))} Minuten`; };
   function raumKopf(b, mitte, menue = true){
     const w = b && ["frage", "aufloesung"].includes(b.ph) ? raumUhrWerte(b, raumRest(b)) : null, zeit = !!b && (b.rF !== null || b.rG !== null) && ["frage", "aufloesung"].includes(b.ph), steht = b && b.ph === "aufloesung" && b.rG === null;
@@ -4997,7 +5386,8 @@ QZ.ui = (() => {
   const raumMitte = (...k) => el("div", { klasse: "rz-mitte" }, k);
   const endTitel = (b, l) => { const s = l.filter(t => t.r === 1); return b.ag ? "Spiel abgebrochen" : s.length === 1 ? `Sieg für ${s[0].n}!` : raumModus(b.m).letztes ? "Geteilter Sieg!" : "Unentschieden!"; };
   function raumPause(b, l, ich){
-    if(b.pa.g === "netz") return raumMitte(el("h2", { text: "Verbindung unterbrochen" }), el("p", { text: "Das Spiel wartet und läuft gleich weiter." }));
+    if(b.pa.g === "netz") return raumMitte(el("h2", { text: "Verbindung unterbrochen" }), el("p", { text: "Das Spiel wartet und läuft gleich weiter." }),
+      leitet() ? [el("p", { klasse: "rz-bau" }, kreisel(), el("span", { id: "rz-bau", text: aufbauText() })), knopf("neben", "Jetzt neu verbinden", () => { QZ.raum.aufwachen(true); raumUhren(); }, { "data-k": "neuVerbinden", id: "rz-neu", disabled: QZ.raum.aufbau().jung })] : null);
     if(b.pa.g === "alle") return raumMitte(el("h2", { text: "Alle Verbindungen sind unterbrochen" }), el("p", {}, "Das Spiel wartet noch ", el("b", { id: "rz-pause", text: minuten(raumRest(b).P) }), " Minuten."));
     const ichBins = ich && ich.id === b.pa.id, wer = l.find(t => t.id === b.pa.id);
     return raumMitte(el("h2", { text: ichBins ? "Nur noch du bist im Spiel" : wer ? `Nur noch ${wer.n} ist im Spiel` : "Nur noch einer ist im Spiel" }),
@@ -5083,6 +5473,7 @@ QZ.ui = (() => {
       el("div", {}, el("h2", { text: l.length ? endTitel(b, l) : "Spiel beendet" }), el("p", { klasse: "hinweis", text: (l.length > 8 ? `Die besten 8 von ${l.length} · ` : "") + (b.le ? "Alle Fragen sind gespielt" : letztes ? "Ohne Punkte und Bestenliste" : l.length && l[0].w !== null ? "Wertung für Bestenliste = Punkte ÷ Fragen × 10" + (b.ag ? ` · Abbruch × ${H.zahlDe(QZ.punkte.aktuelle().abbruch, 2)}` : "") : "Punkte, für die Bestenliste braucht es mindestens 5 Fragen") })),
       el("div", { klasse: "rz-podest" }, sockel.map(p => el("div", { klasse: "rz-platz p" + (vorn.indexOf(p) + 1) + (p.z === "aus" ? " blass" : "") }, el("span", { klasse: "rz-pn", text: p.n }), el("div", { klasse: "rz-stufe" + (p.r === 1 ? " eins" : "") }, el("b", { text: String(p.r) }), el("strong", { text: wert(p) }), !letztes && p.w !== null ? el("span", { klasse: "rz-wertung", text: `Wertung ${H.zahlDe(p.w)}` }) : null, el("small", { text: p.z === "aus" ? "ausgestiegen" : richtig(p) }))))),
       rest.length ? el("div", { klasse: "rz-karten" }, rest.map(p => el("div", { klasse: "rz-karte" + (p.z === "aus" ? " blass" : "") }, el("b", { text: `${p.r}. ${p.n}` }), el("small", { text: `${wert(p)} · ${p.ri} von ${b.ge}` }), !letztes && p.w !== null ? el("small", { text: `Wertung ${H.zahlDe(p.w)}` }) : null))) : null,
+      bedienbar ? raumWelt(b, raumIch()) : null,
       bedienbar ? el("div", { klasse: "rz-knoepfe" }, l.length > 3 ? knopf("neben", "Alle Ergebnisse", () => { mp.seite = 0; zeichne(); }, { "data-k": "alle" }) : null, knoepfe) : null)];
   }
   function jokerKnopf(b, ich){
@@ -5127,7 +5518,8 @@ QZ.ui = (() => {
       return [raumKopf(b, m.name), el("div", { klasse: "rz-handy rz-ende-h" }, raumMitte(spielt ? [el("p", { text: `${b.ag ? "Abgebrochen, Endstand" : "Endstand"} für ${ich.n}` }), el("div", { klasse: "rz-platzzahl", text: String(ich.r) }), el("h2", { text: `von ${b.n}` })] : el("h2", { text: endTitel(b, b.top) })),
         spielt ? el("div", { klasse: "liste rz-paare" }, paar("Richtige Antworten", `${ich.ri} von ${b.ge}`), letztes ? paar(ich.raus ? "Ausgeschieden" : "Ergebnis", ich.raus ? `Runde ${ich.raus}` : b.ag ? "bis zum Abbruch dabei" : "Sieg") : ich.w === null ? paar("Erreichte Punkte", H.zahlDe(ich.p)) : el("div", { klasse: "rz-zwei" }, [["Erreichte Punkte", ich.p], ["Wertung für Bestenliste", ich.w]].map(([a, w]) => el("div", {}, el("small", { text: a }), el("b", { text: H.zahlDe(w) }))))) : null,
         raumListe(b.top.map(endwert(b)), letztes, 0, true),
-        el("p", { klasse: "hinweis mitte", text: letztes ? "Dieser Modus hat keine Bestenliste." : spielt && ich.w !== null ? "Dein Ergebnis steht jetzt in der Bestenliste auf diesem Gerät." : "Für die Bestenliste braucht es mindestens 5 Fragen." }),
+        el("p", { klasse: "hinweis mitte", text: letztes ? "Dieser Modus hat keine Bestenliste." : spielt && ich.w !== null ? "Steht in der Bestenliste auf diesem Gerät." : "Für die Bestenliste braucht es mindestens 5 Fragen." }),
+        spielt ? raumWelt(b, ich) : null,
         el("div", { klasse: "leer" }), letztes ? alle : el("div", { klasse: "reihe" }, alle, knopf("neben", "Bestenliste ansehen", () => { zustand.filterModus = b.m + GERAETE; geh("beste"); zustand.filterKat = b.ki; zeichne(); }, { "data-k": "beste" })), leit)];
     }
     const weiter = L ? knopf("haupt", letztes ? "Nächste Runde" : "Nächste Frage", raumWeiter, { "data-k": "weiter" }) : el("p", { klasse: "hinweis mitte", text: letztes ? "Gleich kommt die nächste Runde" : "Gleich kommt die nächste Frage" });
@@ -5147,13 +5539,13 @@ QZ.ui = (() => {
     const t = L ? mp.spiel.tafel() : null;
     return [raumKopf(b, raumPos(b)), t && t.alle.length ? el("div", { klasse: "nur-quer" }, raumLeiste(t)) : null, el("div", { klasse: "spiel rz-spiel" }, el("div", { klasse: "frage-box" }, pille, el("div", { klasse: "frage", role: "heading", "aria-level": "2", text: b.f })),
       raumOpts(b, ich, darf && !auf ? raumAntworten : null),
-      el("div", { klasse: "fuss" + (L && auf ? " rz-doppelt" : "") }, links, auf && b.e ? knopf("neben nur-handy", ikon("hilfe"), () => oeffneDialog({ art: "raumErl", e: b.e }), { "data-k": "erl", "aria-label": "Erläuterung" }) : null, L ? leitKnopf(b) : null))];
+      el("div", { klasse: "fuss" + (L && auf ? " rz-doppelt" : "") }, links, auf && b.e ? knopf("neben", ikon("hilfe"), () => oeffneDialog({ art: "raumErl", e: b.e }), { "data-k": "erl", "aria-label": "Erläuterung" }) : null, L ? leitKnopf(b) : null))];
   }
   const paar = (a, w) => el("div", { klasse: "zeile paar" }, el("span", { text: a }), el("span", { klasse: "wert", text: w }));
   function raumSchirm(){
     const v = QZ.raum.stand(), b = raumBild();
-    const netz = !v.verbunden ? el("div", { klasse: "rz-netz", role: "status", text: "Verbindung unterbrochen, neuer Versuch …" }) : null;
-    if(!b) return [el("header", { klasse: "top" }, knopf("ico", ikon("zurueck"), () => { QZ.raum.verlassen(); raumLeeren(); geh("start"); }, { "aria-label": "Abbrechen", "data-k": "zurueck" }), el("h2", { text: "" })), raumMitte(el("h2", { text: v.verbunden ? "Einen Moment …" : "Verbindung wird aufgebaut …" }), !v.leitungDa ? el("p", { text: "Warten auf die Spielleitung" }) : null, v.verbunden && v.uebernahme ? knopf("haupt", "Spielleitung übernehmen", () => QZ.raum.senden({ art: "uebernehmen" }), { "data-k": "uebernehmen" }) : null)];
+    const netz = !v.verbunden ? el("div", { klasse: "rz-netz", role: "status" }, kreisel(), "Verbindung unterbrochen, neuer Versuch …") : null;
+    if(!b) return [el("header", { klasse: "top" }, knopf("ico", ikon("zurueck"), () => { QZ.raum.verlassen(); raumLeeren(); geh("start"); }, { "aria-label": "Abbrechen", "data-k": "zurueck" }), el("h2", { text: "" })), raumMitte(v.verbunden ? null : kreisel(), el("h2", { text: v.verbunden ? "Einen Moment …" : "Verbindung wird aufgebaut …" }), !v.leitungDa ? el("p", { text: "Warten auf die Spielleitung" }) : null, v.verbunden && v.uebernahme ? knopf("haupt", "Spielleitung übernehmen", () => QZ.raum.senden({ art: "uebernehmen" }), { "data-k": "uebernehmen" }) : null)];
     return [leitet() && zustand.ansicht === "beamer" ? raumTafel(tafelJetzt(), v.code, true) : raumHandy(b, raumIch()), netz && !(b.pa && b.pa.g === "netz") ? netz : null];
   }
   function tafelJetzt(){ const t = mp.spiel.tafel(); return { ...t, leute: t.b.pa ? mp.spiel.rangliste().map(p => ({ id: p.id, n: p.n })) : [], link: QZ.raum.link(QZ.raum.stand().code), seite: mp.seite }; }
@@ -5360,8 +5752,9 @@ QZ.ui = (() => {
     reset(){
       return [el("h2", { text: "Statistik, Bestenlisten und Abzeichen zurücksetzen?" }),
         el("p", { text: "Alle Ergebnisse auf diesem Gerät werden gelöscht, für alle Kataloge, dazu die zuletzt verwendeten Namen. Das lässt sich nicht rückgängig machen." }),
+        QZ.welt.eigene().length ? el("p", { text: "Deine Einträge in der weltweiten Bestenliste bleiben dort stehen. Du löschst sie unter Bestenliste → Alle Spieler → Meine Einträge." }) : null,
         el("div", { klasse: "reihe" }, knopf("neben", "Abbrechen", schliesseDialog), knopf("haupt rot", "Zurücksetzen", () => {
-          QZ.statistik.zuruecksetzen(); QZ.bestenliste.zuruecksetzen(); QZ.abzeichen.zuruecksetzen();
+          QZ.statistik.zuruecksetzen(); QZ.bestenliste.zuruecksetzen(); QZ.abzeichen.zuruecksetzen(); QZ.welt.namenVergessen();
           QZ.einstellungen.setze("teamNamen", []); QZ.einstellungen.setze("raumName", ""); if(!QZ.raum.aktiv()) QZ.raum.vergessen(); zustand.teamEntwurf = null; schliesseDialog();
           zeigeHinweis("Statistik, Bestenlisten und Abzeichen zurückgesetzt"); }))];
     },
@@ -5428,7 +5821,8 @@ QZ.ui = (() => {
     laden(m){ return [el("h2", { text: "Datei wird geprüft" }), el("p", { text: m.datei })]; },
     fehler(m){ return [el("h2", { text: m.titel || "Import nicht möglich" }), el("p", { klasse: "no-text", text: m.text }), knopf("haupt", "Schließen", schliesseDialog)]; },
     bericht(m){
-      const r = m.bericht, vorhanden = QZ.katalog.hole(r.id);
+      /* Gleich heißt: dieselbe Datei wie bisher oder derselbe Katalogname (K-03). Den eingebauten Katalog kann niemand ersetzen. */
+      const r = m.bericht, vorhanden = QZ.katalog.hole(r.id) || QZ.katalog.mitNamen(r.name), fest = !!vorhanden && vorhanden.eingebaut;
       const zeilen = [
         ...r.fehler.map(f => el("li", { text: `Zeile ${f.zeile}: ${f.grund}` })),
         ...r.hinweise.map(h => el("li", { text: `Hinweis Zeile ${h.zeile}: ${h.text}` }))];
@@ -5441,9 +5835,52 @@ QZ.ui = (() => {
           r.hinweise.length ? [el("br"), `${r.hinweise.length} Hinweis${r.hinweise.length === 1 ? "" : "e"}`] : null),
         zeilen.length ? el("ul", { klasse: "bericht" }, zeilen.slice(0, MAX), gekuerzt) : null,
         !r.genugFragen ? el("p", { klasse: "no-text", text: `Zu wenige gültige Fragen. Ein Katalog braucht mindestens ${QZ.katalog.MIN_FRAGEN}.` }) : null,
-        r.genugFragen && vorhanden ? el("p", { text: `Ein Katalog „${vorhanden.name}“ mit diesem Dateinamen ist schon vorhanden. Übernehmen ersetzt ihn. Statistik und Bestenlisten bleiben erhalten.` }) : null,
+        r.genugFragen && vorhanden ? [el("p", {}, el("b", { text: fest ? `„${vorhanden.name}“ ist fest eingebaut.` : `Vorhandenen Katalog „${vorhanden.name}“ ersetzen?` })),
+          el("p", { text: fest ? "Dein Katalog braucht einen anderen Namen." : "Beim Ersetzen bleiben Statistik und Bestenlisten erhalten. Mit neuem Namen stehen beide Kataloge nebeneinander." })] : null,
         el("div", { klasse: "reihe" }, knopf("neben", "Abbrechen", schliesseDialog),
-          r.genugFragen ? knopf("haupt", vorhanden ? "Ersetzen" : "Übernehmen", () => uebernehmen(r)) : null)];
+          r.genugFragen && vorhanden ? knopf(fest ? "haupt" : "neben", "Neuer Name", () => oeffneDialog({ art: "katname", bericht: r, zurueck: m }), { "data-k": "katneu" }) : null,
+          r.genugFragen && !fest ? knopf("haupt", vorhanden ? "Ersetzen" : "Übernehmen", () => uebernehmen(vorhanden ? { ...r, id: vorhanden.id, name: QZ.katalog.freierName(r.name, vorhanden.id) } : r), { "data-k": "katuebernehmen" }) : null)];
+    },
+    katname(m){
+      const feld = el("input", { id: "katname", maxlength: String(QZ.katalog.MAX_NAME), autocomplete: "off", wert: m.wert || QZ.katalog.freierName(m.bericht.name) });
+      const ok = () => {
+        const name = H.einzeilig(feld.value, QZ.katalog.MAX_NAME), da = name && QZ.katalog.mitNamen(name);
+        if(!name || da){ zustand.modal = { ...m, wert: feld.value, fehler: name ? `„${da.name}“ gibt es schon.` : "Bitte einen Namen eingeben." }; return zeichne(); }
+        uebernehmen(QZ.katalog.alsNeuer(m.bericht, name));
+      };
+      return [el("h2", { text: "Name für den neuen Katalog" }), el("div", { klasse: "pin-feld katname" }, el("label", { for: "katname", text: "Katalogname" }), feld),
+        m.fehler ? el("p", { klasse: "no-text", role: "alert", text: m.fehler }) : null,
+        el("p", { text: "Der Katalog beginnt mit leerer Statistik und leeren Bestenlisten." }),
+        el("div", { klasse: "reihe" }, knopf("neben", "Zurück", () => { zustand.modal = m.zurueck; zeichne(); }), knopf("haupt", "Übernehmen", ok, { "data-k": "katnameok" }))];
+    },
+    /* Spieleinstellungen eines weltweiten Eintrags (BL-41). Gezeigt wird nur, was es in dem Modus gibt. */
+    weltEintrag(m){
+      const x = m.x, mo = QZ.modi.hole(m.modus), e = x.e, zeile = (a, w) => el("div", { klasse: "zeile paar" }, el("span", { text: a }), el("span", { klasse: "wert", text: w }));
+      return [el("h2", { text: weltName(x) }), el("div", { klasse: "liste" }, zeile(mo.kennzahl, H.zahlDe(x.w)), zeile("Platz", String(m.platz)),
+          mo.zeitJeFrage ? zeile("Zeitlimit je Frage", e.z ? sekundenText(e.z) : "ohne") : null, mo.gesamtzeit ? zeile("Spielzeit", e.g + " Min.") : null, zeile("Joker 50:50", e.j ? "an" : "aus"),
+          mo.ende === "ergebnis" ? zeile("Spiel abgebrochen", e.a ? "ja" : "nein") : null),
+        e.r ? el("p", { text: "Mit eigenen Punkteregeln gespielt. Hier zählt die Wertung nach Standardregeln." }) : null,
+        el("div", { klasse: "reihe" }, x.mein ? knopf("neben", "Eintrag löschen", () => weltLoeschen(x.mein), { "data-k": "weltweg" }) : null, knopf("haupt", "Schließen", schliesseDialog))];
+    },
+    weltWeg(m){
+      const wartet = !m.x.z;
+      return [el("h2", { text: wartet ? "Wartenden Eintrag löschen?" : "Weltweiten Eintrag löschen?" }),
+        el("p", { text: wartet ? "Er wird dann nicht weltweit eingetragen." : `„${m.x.z}“ verschwindet aus der weltweiten Bestenliste. Das lässt sich nicht rückgängig machen. Dein Eintrag auf diesem Gerät bleibt.` }),
+        el("div", { klasse: "reihe" }, knopf("neben", "Abbrechen", () => { if(m.zurueck) oeffneDialog(m.zurueck); else schliesseDialog(); }), knopf("haupt rot", "Löschen", async () => {
+          schliesseDialog();
+          const ok = await QZ.welt.loeschen(m.x.s); zustand.weltDaten = null;
+          zeigeHinweis(ok ? "Eintrag gelöscht" : "Löschen ging nicht. Bitte das Internet prüfen und noch einmal versuchen.");
+        }, { "data-k": "weltwegOk" }))];
+    },
+    /* Alle eigenen weltweiten Einträge, auch zu Katalogen, die es hier nicht mehr gibt, dazu die wartenden. */
+    weltEigene(m){
+      const wartend = QZ.welt.wartende().flatMap(x => x.l.map(y => ({ n: y.n, z: "", s: y.s, m: x.m, k: x.kn, w: y.w }))), alle = [...wartend, ...QZ.welt.eigene().reverse()];
+      return { kopf: [el("h2", { text: "Meine weltweiten Einträge" }), knopf("ico", ikon("x"), schliesseDialog, { "aria-label": "Schließen", "data-k": "x" })],
+        inhalt: [alle.length ? el("div", { klasse: "liste" }, alle.map(x => el("div", { klasse: "feld" },
+            el("span", { klasse: "lab" }, x.z ? weltName({ n: x.z, mein: x }) : x.n || "Ohne Namen", el("small", { text: `${x.z ? "" : "Wartet auf Internet · "}${QZ.modi.hole(x.m).name} · ${x.k ? x.k + " · " : ""}${H.zahlDe(x.w)}` })),
+            knopf("loesch", ikon("muell"), () => weltLoeschen(x, m), { "aria-label": `Eintrag ${x.z || x.n} löschen`, "data-k": "weltweg:" + x.s.slice(0, 6) })))) : el("p", { text: "Von diesem Gerät gibt es keine Einträge." }),
+          el("p", { klasse: "hinweis dunkel", text: "Welcher Zufallsname zu dir gehört, weiß nur dieses Gerät. Löschst du die Browserdaten, kannst du die Einträge nicht mehr selbst entfernen. Einträge ohne deine Auswahl nach 60 Sekunden stehen hier nicht." })],
+        fuss: [el("div", { klasse: "reihe" }, knopf("haupt", "Schließen", schliesseDialog))] };
     },
     /* Katalogauswahl aus dem Startmenü (BL-42): Antippen aktiviert, „Weitere Kataloge“ führt in die Einstellungen. */
     katwahl(){
@@ -5487,7 +5924,9 @@ QZ.ui = (() => {
           /* Widerspruch gegen die Nutzungszählung, ohne PIN erreichbar (BL-39). */
           m.welche === "datenschutz" && QZ.nutzung.online() ? schalter("zaehlen", "Nutzung mitzählen",
             QZ.nutzung.erlaubt() && QZ.nutzung.blockiert() ? "Dein Browser blockiert die Zählung, zum Beispiel durch einen Werbeblocker. Es wird nichts gezählt." : "Aufrufe und gestartete Spiele ohne Namen und Gerätekennung",
-            QZ.nutzung.erlaubt(), an => QZ.nutzung.setze(an)) : null],
+            QZ.nutzung.erlaubt(), an => QZ.nutzung.setze(an)) : null,
+          m.welche === "datenschutz" && QZ.welt.moeglich() ? schalter("weltStatistik", "In der weltweiten Statistik mitzählen",
+            QZ.welt.zaehltMit() ? "Ergebnisse ohne Namen und Gerätekennung" : "Es wird nichts gesendet, die weltweite Statistik ist hier gesperrt", QZ.welt.zaehltMit(), an => { QZ.welt.setzeStatistik(an); zustand.weltDaten = null; }) : null],
         fuss: [el("div", { klasse: "reihe" },
           fertig ? knopf("neben", [ikon("laden"), "Als Datei (.md)"], () => H.herunterladen(QZ.aenderungslog.datei, md)) : null,
           knopf("haupt", "Schließen", schliesseDialog))] };
@@ -5540,7 +5979,7 @@ QZ.ui = (() => {
     if(QZ.raum.aktiv() && ["menu", "start", "gegen"].includes(scr)) scr = "raum";
     zustand.scr = scr; zustand.modal = null;
     if(wartendesAngebot && (scr === "menu" || scr === "start")){ const m = wartendesAngebot; wartendesAngebot = null; zustand.modal = m; }
-    if(scr === "beste" || scr === "stat"){ zustand.filterKat = null; }
+    if(scr === "beste" || scr === "stat"){ zustand.filterKat = null; zustand.weltAn = false; zustand.weltDaten = null; }
     zeichne();
   }
   /* Von der Startseite eines Teammodus zu den Buzzer-Tasten; „Zurück“ führt wieder dorthin, eingetippte Namen bleiben. */
@@ -5999,7 +6438,7 @@ QZ.ui = (() => {
       else if(e.art === "geklaut"){ QZ.audio.geklaut(); zustand.animieren = true; }
       else if(e.art === "klauenFrei") QZ.audio.buzzerFrei(0.4);
       else if(e.art === "ausgeschieden") QZ.audio.ausgeschieden();
-      else if(e.art === "ende"){ zustand.nameEntwurf = ""; zustand.scr = "ergebnis"; zustand.modal = null; zustand.nochDa = null; }
+      else if(e.art === "ende"){ zustand.weltErg = null; zustand.nameEntwurf = ""; zustand.scr = "ergebnis"; zustand.modal = null; zustand.nochDa = null; }
       else if(e.art === "blitz") blitzEffekt(e.wert);
       else if(e.art === "stillEingetragen") zeigeHinweis(QZ.modi.hole(bild.modus) && QZ.modi.hole(bild.modus).wertung === "punkte"
         ? `Ergebnis als „${e.name}“ eingetragen` : `Serie von ${e.wert} als „${e.name}“ eingetragen`);
@@ -6010,6 +6449,7 @@ QZ.ui = (() => {
       else if(e.art === "standby") return zumStandby();
     }
     if(abzeichenNeu.length) zeigeHinweis(`Abzeichen: ${abzeichenNeu.join(", ")}`, null, 5000);
+    if(!["name", "ende"].includes(bild.phase)){ zustand.weltErg = null; zustand.nameEntwurf = ""; }
     if(bild.phase === "name") zustand.scr = "name";
     else if(bild.phase === "ende") zustand.scr = "ergebnis";
     else if(["frage", "buzzern", "teamwahl", "klauen", "klauwahl", "aufloesung", "zwischen", "automatik"].includes(bild.phase)) zustand.scr = "spiel";
@@ -6161,6 +6601,9 @@ QZ.ui = (() => {
     /* Entsperrte Einstellungen schließen sich nach 2 Minuten ohne Eingabe (SI-09). */
     for(const art of ["pointerdown", "keydown", "wheel", "touchstart", "input"]) document.addEventListener(art, () => { letzteEingabe = performance.now(); }, { capture: true, passive: true });
     setInterval(einstSperren, 1000);
+    QZ.welt.beiHinweis(dauer => zeigeHinweis("Zählt ohne Namen in der weltweiten Statistik mit", { text: "Abschalten", fn: () => { QZ.welt.setzeStatistik(false); zeigeHinweis("Weltweite Statistik ist aus"); } }, dauer));
+    const nachsenden = () => QZ.welt.nachsenden(l => zeigeHinweis(l.length ? "Weltweit eingetragen: " + l.map(x => `Platz ${x.platz} als „${x.name}“`).join(", ") : "Ein wartendes Ergebnis lag weltweit hinter Platz 100.", null, 8000));
+    window.addEventListener("online", nachsenden); setTimeout(nachsenden, 2500);
     zeichne();
   }
   function einstSperren(){
@@ -6168,8 +6611,9 @@ QZ.ui = (() => {
     zustand.einstEntsperrt = false;
     if(zustand.scr === "einst"){ geh("menu"); zeigeHinweis("Einstellungen nach 2 Minuten ohne Eingabe gesperrt"); }
     else if(zustand.modal && ["katwahl", "raumKat"].includes(zustand.modal.art)){ schliesseDialog(); zeigeHinweis("Katalogauswahl nach 2 Minuten ohne Eingabe geschlossen"); }
+    else if(zustand.modal && zustand.modal.art === "weltWeg"){ schliesseDialog(); zeigeHinweis("Löschen nach 2 Minuten ohne Eingabe abgebrochen"); }
   }
-  return { zurueck, tiefe, zustand, starten, anzeigeStarten, einstSperren, zeichne, zeigeHinweis, oeffneDialog, schliesseDialog, nochDa, naechsteFolie, neueVersion, markdownZuElementen,
+  return { fristEintrag, zurueck, tiefe, zustand, starten, anzeigeStarten, einstSperren, zeichne, zeigeHinweis, oeffneDialog, schliesseDialog, nochDa, naechsteFolie, neueVersion, markdownZuElementen,
     uhrenZeichnen, zumStandby, bereitgestellteSuchen, katalogAngebot, raumAusAdresse, _mp: mp };
 })();
 
@@ -6222,7 +6666,7 @@ QZ.anleitung = {
 ## Joker und Bestenliste
 
 - Den Joker 50:50 schaltest du je Modus vor dem Start oder in den Einstellungen ein, für Endlos nur in den Einstellungen. Er streicht zwei falsche Antworten und lädt sich durch 5 richtige Antworten in Folge wieder auf.
-- Bestenliste und Statistik filterst du oben nach Modus. Ergebnisse bleiben nur auf diesem Gerät.
+- Bestenliste und Statistik filterst du oben nach Modus. Oben wechselst du zwischen „Mein Gerät“ und „Alle Spieler“. Weltweit erscheinst du nur unter einem Zufallsnamen.
 
 ## Gut zu wissen
 
@@ -6236,7 +6680,7 @@ QZ.anleitung = {
 };
 
 /* ===== RECHTLICHES =====
-   Kontakt (statt Impressum, ohne Anschrift) und Datenschutzhinweise (BL-35, BL-37), Texte freigegeben am 23.12.2026, Zählung der Nutzung am 24.12.2026.
+   Kontakt (statt Impressum, ohne Anschrift) und Datenschutzhinweise (BL-35, BL-37), Texte freigegeben am 23.12.2026, Zählung der Nutzung am 24.12.2026, weltweite Statistik und Bestenliste am 30.12.2026.
    Bei neuen Funktionen, die Daten speichern oder übertragen, sind die Datenschutzhinweise anzupassen.
    „Stand“ ist fest und ändert sich nur mit dem Text der Hinweise, nicht mit der Version. */
 QZ.rechtliches = {
@@ -6251,7 +6695,7 @@ Das Quiz ist kostenlos und werbefrei. Es ist kein Angebot einer Behörde oder ei
   lizenz: "https://github.com/quaigonsTiTo/hirnblitz/blob/main/LICENSE.md",
   get datenschutz(){ return `# Datenschutzhinweise
 
-Hirnblitz speichert deine Ergebnisse auf deinem Gerät. Nur bei Multiplayer-Spielen mit eigenen Geräten laufen Name, Antworten und Punkte über einen Vermittler bei Cloudflare. Das Quiz setzt keine Cookies, zeigt keine Werbung und erstellt keine Nutzerprofile. Beim Aufruf der Online-Fassung verarbeiten der Hoster GitHub und der Zähldienst GoatCounter deine IP-Adresse, beim Spielen mit eigenen Geräten auch Cloudflare.
+Hirnblitz speichert deine Ergebnisse auf deinem Gerät. Bei Multiplayer-Spielen mit eigenen Geräten laufen Name, Antworten und Punkte über einen Vermittler bei Cloudflare. In der Online-Fassung zählen außerdem Spielergebnisse ohne Namen in einer weltweiten Statistik mit, das kannst du abschalten. In die weltweite Bestenliste kommen Ergebnisse unter einem Zufallsnamen. Das Quiz setzt keine Cookies, zeigt keine Werbung und erstellt keine Nutzerprofile. Beim Aufruf der Online-Fassung verarbeiten der Hoster GitHub und der Zähldienst GoatCounter deine IP-Adresse, bei weltweiter Statistik, weltweiter Bestenliste und Spielen mit eigenen Geräten auch Cloudflare.
 
 ## Verantwortlich
 
@@ -6267,7 +6711,7 @@ Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO. Das berechtigte Interesse lie
 
 ## Zählung der Nutzung
 
-Die Online-Fassung zählt mit dem Dienst GoatCounter, wie oft sie aufgerufen wird, wie viele Spiele je Spielmodus und Katalog starten (getrennt danach, ob mit eigenen Geräten gespielt wird) und wie oft eigene Kataloge geladen werden. Eigene Kataloge zählen nur als „Eigener Katalog“, ohne Namen und Inhalt. Namen, Antworten und Ergebnisse werden nicht an GoatCounter übertragen. Anbieter ist Martin Tournoij in Irland, die Server stehen bei Hetzner in Deutschland und Finnland.
+Die Online-Fassung zählt mit dem Dienst GoatCounter, wie oft sie aufgerufen wird, wie viele Spiele je Spielmodus und Katalog starten (getrennt danach, ob mit eigenen Geräten gespielt wird) und wie oft eigene Kataloge geladen werden. Eigene Kataloge zählen nur als „Eigener Katalog“, ohne Namen und Inhalt. Namen, Antworten und Ergebnisse werden nicht an GoatCounter übertragen. Anbieter ist Martin Tournoij in Irland (GoatCounter.com, E-Mail: support@goatcounter.com). Eine Postanschrift gibt der Anbieter auf seiner Website nicht an. Die Server stehen bei Hetzner in Deutschland und Finnland.
 
 Beim Zählen übermittelt dein Browser technisch bedingt deine IP-Adresse und seine Browserkennung. GoatCounter speichert beides nach eigenen Angaben nicht dauerhaft. Die Erkennung wiederkehrender Besuche ist abgeschaltet. Ich sehe nur Summen, zum Beispiel „41 Spiele Endlos am 3. Januar“. Diese Summen lassen sich keiner Person zuordnen und bleiben gespeichert, solange ich die Zählung nutze.
 
@@ -6277,7 +6721,7 @@ Du kannst der Zählung jederzeit widersprechen: Schalte „Nutzung mitzählen“
 
 ## Spielen mit eigenen Geräten
 
-Spielt jeder mit dem eigenen Gerät, verbindet ein Vermittler die Geräte. Das ist ein kleiner Serverdienst, den ich bei Cloudflare betreibe. Die Verbindung entsteht erst, wenn du einen Raum öffnest oder einem Raum beitrittst. Wer allein oder an einem gemeinsamen Gerät spielt, nutzt den Vermittler nicht.
+Spielt jeder mit dem eigenen Gerät, verbindet ein Vermittler die Geräte. Das ist ein kleiner Serverdienst, den ich bei Cloudflare betreibe. Die Verbindung entsteht erst, wenn du einen Raum öffnest oder einem Raum beitrittst. Spielst du allein oder an einem gemeinsamen Gerät, nutzt das Quiz den Vermittler nur für die weltweite Statistik und Bestenliste.
 
 Über den Vermittler laufen dein Name, deine Antworten und Punkte sowie der Name und die Fragen des gespielten Katalogs, auch eines eigenen. Namen und Punkte können alle im Raum sehen. Deine einzelnen Antworten erhält nur das Gerät der Spielleitung. Ein Spitzname genügt.
 
@@ -6291,6 +6735,30 @@ Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO. Mein berechtigtes Interesse i
 
 Nach dem Spiel speichert dein Gerät nur dein eigenes Ergebnis. Auf dem Gerät der Spielleitung stehen die Namen und Ergebnisse aller in der Bestenliste, bis sie dort gelöscht werden. Darauf habe ich keinen Zugriff. Möchtest du deinen Eintrag dort löschen lassen, wende dich an die Spielleitung.
 
+## Weltweite Statistik
+
+Nach jedem Spiel in der Online-Fassung sendet das Quiz Zahlen an den Vermittler bei Cloudflare: Modus, Spielweise und Katalog, die Zahl der beantworteten und der richtigen Fragen, die Summe der Antwortzeiten und die längste Serie. Eigene Kataloge zählen nur als „Eigener Katalog“. Dein Name, eine Gerätekennung und deine einzelnen Antworten werden nicht gesendet.
+
+Zu Beginn jedes Spiels holt das Quiz eine Startmarke vom Vermittler. Sie enthält nur den Zeitpunkt und eine Zufallszahl und schützt Statistik und Bestenliste vor gefälschten Ergebnissen. Gespeichert wird davon nur die Zufallszahl, höchstens zwei Tage lang.
+
+Von den Ergebnissen speichert der Vermittler nur Summen je Tag und die längste Serie des Tages. Einzelne Spiele und Personen lassen sich darin nicht erkennen, deshalb kann ich sie auch nicht einzeln löschen. Die Zahlen bleiben gespeichert, solange ich die Statistik anbiete. Rechtsgrundlage für die Übermittlung ist Art. 6 Abs. 1 Buchst. f DSGVO. Mein berechtigtes Interesse ist, allen zu zeigen, wie viel und wie erfolgreich weltweit gespielt wird.
+
+Nach deinem ersten Spiel weist das Quiz auf die Statistik hin und sendet die Zahlen erst danach. Die Startmarke holt es schon zu Beginn des ersten Spiels, dabei erhält Cloudflare deine IP-Adresse. Du kannst der Übermittlung jederzeit widersprechen: Schalte „In der weltweiten Statistik mitzählen“ direkt unter diesem Text aus. Dann sendet das Quiz nichts mehr für die Statistik, holt keine Startmarke, trägt nichts mehr von selbst in die weltweite Bestenliste ein und zeigt dir die weltweite Statistik nicht an.
+
+## Weltweite Bestenliste
+
+Tippst du nach einem Spiel auf „Auch weltweit eintragen“, sendet das Quiz deine Wertung mit Modus, Spielweise, Katalog, Zeitlimit, Spielzeit und der Angabe, ob mit Joker oder eigenen Punkteregeln gespielt oder das Spiel abgebrochen wurde. Dazu kommt die Prüfsumme eines Löschschlüssels, den nur dein Gerät kennt. Der Vermittler vergibt einen Zufallsnamen wie „Flinker Otter 4821“. Alle können den Eintrag mit diesem Namen sehen. Der Name, den du eingibst, bleibt auf deinem Gerät. Trägst du mehrere Teams auf einmal ein, frag vorher die anderen. Bist du unter 16, frag vorher deine Eltern.
+
+Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO. Mein berechtigtes Interesse ist, eine gemeinsame Bestenliste anzubieten. Du kannst deine Einträge jederzeit ohne Begründung löschen: unter Bestenliste → Alle Spieler → Meine Einträge.
+
+Wählst du nach einem Spiel allein 60 Sekunden lang nichts aus und bleibt das Namensfeld leer, trägt das Quiz das Ergebnis von selbst unter einem Zufallsnamen weltweit ein. Darauf weist es unter den Knöpfen hin. Möchtest du das nicht, tippe auf „Nur hier eintragen“ oder schalte die weltweite Statistik aus. Auch hier ist Art. 6 Abs. 1 Buchst. f DSGVO die Rechtsgrundlage. Dein Gerät zeigt den Zufallsnamen nur einmal an und merkt ihn sich nicht. Einen solchen Eintrag kannst du deshalb nicht selbst löschen. Schreib mir den Zufallsnamen, dann lösche ich den Eintrag von Hand.
+
+Jede Liste behält die besten 100 Einträge, schlechtere werden gelöscht. Bei eigenen Katalogen erhält der Vermittler statt des Namens Prüfsummen der Fragen und Antworten, auch die früherer Fassungen. Sehen kann diese Liste nur, wer denselben Katalog hat oder damit in einem Raum gespielt hat. Kennen ihn nur wenige, lässt sich leichter erraten, wer hinter einem Zufallsnamen steckt. Nach 24 Monaten ohne neuen Eintrag löscht der Vermittler die Liste eines eigenen Katalogs. Die übrigen Listen bleiben, solange ich die Bestenliste anbiete.
+
+Tippst du auf „Alle Spieler“, lädt das Quiz Statistik oder Bestenliste vom Vermittler. Die Bestenliste lässt sich auch bei ausgeschalteter Statistik ansehen.
+
+Statistik und Bestenliste speichert Cloudflare in der EU. Für IP-Adresse, Anbieter, Übermittlung in die USA und ältere Speicherstände gilt dasselbe wie beim Spielen mit eigenen Geräten.
+
 ## Daten auf deinem Gerät
 
 Im Speicher deines Browsers legt das Quiz ab:
@@ -6300,16 +6768,20 @@ Im Speicher deines Browsers legt das Quiz ab:
 - Einstellungen, bei gesetzter PIN auch einen daraus berechneten Prüfwert (nicht die PIN selbst), die Zahl falscher Eingaben und das Ende einer Sperre
 - die Namen aus dem letzten Spiel gegeneinander, damit sie beim nächsten Spiel schon eingetragen sind
 - beim Spielen mit eigenen Geräten deinen zuletzt verwendeten Namen sowie Raumcode und Rückkehrschlüssel, damit du nach einem Verbindungsabbruch ins Spiel zurückfindest
+- zu weltweiten Einträgen den Zufallsnamen, den eingegebenen Namen, Ergebnis, Modus, Katalog und Löschschlüssel
+- weltweite Einträge, die du per Knopf bestätigt hast und die noch nicht gesendet werden konnten, höchstens 30 Tage
+- deine Wahl zur weltweiten Statistik und ob du den Hinweis dazu gesehen hast
+- Prüfsummen von Katalogen, mit denen du in Räumen anderer gespielt hast, damit du deren Bestenliste ansehen kannst
 - importierte und übernommene Fragenkataloge sowie deine Auswahl bei bereitgestellten Katalogen
 - in der Online-Fassung eine Kopie des Quiz, damit es ohne Internet läuft
 
-Diese Daten werden nicht an mich oder andere übertragen, außer beim Spielen mit eigenen Geräten wie oben beschrieben. Raumcode und Rückkehrschlüssel entfernt das Quiz, wenn du das Spiel verlässt oder der Raum geschlossen ist. Spätestens nach 6 Stunden sind sie ungültig. Das Speichern ist nötig, damit die Funktionen des Quiz arbeiten (§ 25 Abs. 2 Nr. 2 TDDDG). Wer dasselbe Gerät und denselben Browser nutzt, kann die Bestenlisten und die zuletzt verwendeten Namen sehen. Ein Spitzname genügt, und ohne Eingabe erscheinst du als „Gast“, unter „Gegeneinander“ als „Gast 1“, „Gast 2“ und so weiter.
+Diese Daten werden nicht an mich oder andere übertragen, außer beim Spielen mit eigenen Geräten, für die weltweite Statistik und für die weltweite Bestenliste, jeweils wie oben beschrieben. Raumcode und Rückkehrschlüssel entfernt das Quiz, wenn du das Spiel verlässt oder der Raum geschlossen ist. Spätestens nach 6 Stunden sind sie ungültig. Das Speichern ist nötig, damit die Funktionen des Quiz arbeiten (§ 25 Abs. 2 Nr. 2 TDDDG). Wer dasselbe Gerät und denselben Browser nutzt, kann die Bestenlisten und die zuletzt verwendeten Namen sehen. Ein Spitzname genügt, und ohne Eingabe erscheinst du als „Gast“, unter „Gegeneinander“ als „Gast 1“, „Gast 2“ und so weiter.
 
-Importierte Dateien liest das Quiz direkt auf deinem Gerät. Eine Sicherung ist eine Datei, die du selbst speicherst. Sie enthält auch die Namen aus den Bestenlisten.
+Importierte Dateien liest das Quiz direkt auf deinem Gerät. Eine Sicherung ist eine Datei, die du selbst speicherst. Sie enthält auch die Namen aus den Bestenlisten und die Löschschlüssel deiner weltweiten Einträge. Gib sie deshalb nicht weiter.
 
 ## Daten löschen
 
-Unter Einstellungen → Zurücksetzen löschst du Statistik, Bestenlisten, Abzeichen und die zuletzt verwendeten Namen. Importierte Kataloge entfernst du einzeln in den Einstellungen. Alles andere, auch Spielfortschritt und Einstellungen, verschwindet, wenn du in deinem Browser die Websitedaten des Quiz löschst. Bis dahin bleiben die Daten gespeichert.
+Unter Einstellungen → Zurücksetzen löschst du Statistik, Bestenlisten, Abzeichen und die zuletzt verwendeten Namen. Weltweite Einträge bleiben dabei stehen, du löschst sie unter Bestenliste → Alle Spieler → Meine Einträge. Löschst du vorher die Websitedaten, kennt dein Gerät sie nicht mehr. Dann schreib mir den Zufallsnamen. Importierte Kataloge entfernst du einzeln in den Einstellungen. Alles andere, auch Spielfortschritt und Einstellungen, verschwindet, wenn du in deinem Browser die Websitedaten des Quiz löschst. Bis dahin bleiben die Daten gespeichert.
 
 ## Deine Rechte
 
@@ -6328,6 +6800,10 @@ QZ.aenderungslog = {
   get datei(){ return `Hirnblitz_Aenderungslog_v${QZ.VERSION}.md`; },
   fertig: false,
   eintraege: [
+    { version: "0.15", monat: "Dezember 2026",
+      neu: ["Weltweite Bestenliste: Ergebnisse unter einem Zufallsnamen eintragen und wieder löschen (Online-Fassung).", "Weltweite Statistik ohne Namen, abschaltbar in den Datenschutzhinweisen (Online-Fassung)."],
+      verbessert: ["Gibt es beim Import schon einen Katalog mit demselben Namen, lässt er sich ersetzen oder der neue umbenennen."],
+      behoben: ["Eigene Geräte: Die Spielleitung verbindet sich wieder, wenn die App im Hintergrund war."] },
     { version: "0.14", monat: "Dezember 2026",
       neu: ["Multiplayer mit eigenen Geräten: Fragenkatalog direkt für den Raum wählbar (Online-Fassung)."],
       verbessert: ["Spielmodi zeigen am Ende erreichte Spiel-Punkte und Wertungspunkte für die Bestenliste.", "Eigene Geräte: Die Spielleitung sieht ihren Platz, ihre Punkte und die Erläuterung in jeder Ansicht."],
@@ -6828,6 +7304,16 @@ QZ.selbsttest = (() => {
     pruefe("Nutzung: Selbsttest und lokale Datei zählen nicht", !QZ.nutzung.aktiv() && QZ.nutzung.spiel("endlos", { eingebaut: true }) === false && QZ.nutzung.aufruf() === false);
     pruefe("Nutzung: nur die eine Zähladresse", QZ.nutzung.ADRESSE === "https://hirnblitz.goatcounter.com/count");
 
+    /* Weltweite Listen (BL-41): Der Selbsttest sendet nichts, geprüft werden Angaben und Prüfsummen. */
+    const wf = (f, r = "Ja") => ({ f, r, w: ["a", "b", "c"], h: "" }), alteF = [wf("1"), wf("2"), wf("3"), wf("4")], w1 = await QZ.welt.pruefsumme(alteF), w2 = await QZ.welt.pruefsumme(alteF.slice().reverse().map(q => ({ ...q, w: ["c", "a", "b"], e: "neu" })));
+    pruefe("Welt: Selbsttest sendet nichts", !QZ.welt.moeglich() && !QZ.welt.aktiv());
+    pruefe("Welt: Prüfsumme unabhängig von Reihenfolge und Erläuterung", /^[0-9a-f]{64}$/.test(w1) && w1 === w2 && w1 !== await QZ.welt.pruefsumme([wf("1", "Nein"), ...alteF.slice(1)]));
+    gleich("Welt: neue Fassung ab der Hälfte gleicher Fragen", [2, 3].map(n => QZ.welt.gleicherKatalog(alteF, [...alteF.slice(n), wf("neu")])), [true, false]);
+    gleich("Welt: Katalogangabe ohne Namen", [QZ.welt.katalogAngabe({ eingebaut: true, id: "standard", name: "WSV" }), QZ.welt.katalogAngabe({ id: "datei:klasse 7b", name: "Klasse 7b", herkunft: "eigener", p: w1 }), QZ.welt.katalogAngabe({ id: "datei:klima-quiz", herkunft: "bereitgestellt" }), QZ.welt.angabeSauber({ b: "<b>", p: "x", v: 1 })],
+      [{ b: "standard" }, { p: w1 }, { b: "klima-quiz" }, null]);
+    gleich("Welt: gespeicherte Einträge werden geprüft", QZ.welt.sauber([{ s: "a".repeat(32), z: "Flinker Otter 4821", n: "Marek", m: "endlos", k: "K", w: 7, x: 1 }, { s: "kurz", z: "A", m: "endlos" }, { s: "b".repeat(32), z: "B", m: "gibtsnicht" }, null]), [{ n: "Marek", z: "Flinker Otter 4821", s: "a".repeat(32), m: "endlos", k: "K", w: 7 }]);
+    gleich("Katalogname eindeutig (K-03)", [QZ.katalog.freierName(QZ.katalog.alle()[0].name) !== QZ.katalog.alle()[0].name, QZ.katalog.alsNeuer({ id: "x", fragen: [] }, "Mein Quiz").id, QZ.katalog.freierName("Gibt es nicht")], [true, "datei:mein quiz", "Gibt es nicht"]);
+
     // Abzeichen
     const erreicht = QZ.abzeichen.erreicht();
     pruefe("Abzeichen: keine 5er-Serie bei höchstens 4 in Folge", !erreicht.serie5);
@@ -7083,10 +7569,10 @@ QZ.selbsttest = (() => {
     return;
   }
   QZ.katalog.setzeStandard(STANDARDKATALOG);
-  if(location.hash === "#selbsttest"){ QZ.nutzung.sperren(); QZ.selbsttest.ausfuehren(); window.QZ_GESTARTET = true; return; }
+  if(location.hash === "#selbsttest"){ QZ.nutzung.sperren(); QZ.welt.sperren(); QZ.selbsttest.ausfuehren(); window.QZ_GESTARTET = true; return; }
 
   /* Zweites Fenster (BL-21): nur zeigen, kein eigenes Spiel, keine Zählung. Ohne Quiz dahinter startet Hirnblitz normal. */
-  if(QZ.zweitfenster.istAnzeige() && QZ.ui.anzeigeStarten()){ QZ.nutzung.sperren(); window.QZ_GESTARTET = true; return; }
+  if(QZ.zweitfenster.istAnzeige() && QZ.ui.anzeigeStarten()){ QZ.nutzung.sperren(); QZ.welt.sperren(); window.QZ_GESTARTET = true; return; }
 
   let speicherGewarnt = false;
   const speicherWarnung = () => { if(speicherGewarnt) return; speicherGewarnt = true; QZ.ui.zeigeHinweis("Ergebnisse werden auf diesem Gerät nicht gespeichert.", null, 6000); };
@@ -7094,6 +7580,7 @@ QZ.selbsttest = (() => {
 
   QZ.waechter.starten();
   QZ.ui.starten();
+  QZ.welt.pruefsummenErgaenzen();
   const imRaum = QZ.ui.raumAusAdresse();
   QZ.zurueck.starten();
   /* Gehostet: nach bereitgestellten Katalogen sehen (BL-19). */

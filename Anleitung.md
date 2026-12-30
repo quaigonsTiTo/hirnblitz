@@ -1,6 +1,6 @@
 # Anleitung Hirnblitz
 
-Stand: Version 0.14, Dezember 2026
+Stand: Version 0.15, Dezember 2026
 
 ## Was ist Hirnblitz
 
@@ -13,6 +13,7 @@ Es gibt zwei Fassungen:
 | Start | Adresse quaigonstito.github.io/hirnblitz im Browser öffnen | Doppelklick auf die Datei Quiz_….html |
 | Ohne Internet | ja, nach dem ersten Aufruf | ja |
 | Mit eigenen Geräten spielen | ja, mit Internet | nein |
+| Weltweite Bestenliste und Statistik | ja, mit Internet | nein |
 | Bereitgestellte Kataloge | ja, zum Suchen mit Internet | nein, dafür „Kataloge aus Ordner laden“ |
 | Als App installieren | ja | nein |
 
@@ -184,6 +185,8 @@ Für die Bestenliste rechnet Hirnblitz die Punkte in Time Attack und allen Versu
 
 **Abbruch:** Beendest du Time Attack, Survival oder ein Versus-Spiel mit fester Länge vorzeitig, zählt die Wertung nur zur Hälfte. Last One Standing endet bei einem Abbruch ohne Sieg.
 
+**Rechenweg:** Nach Time Attack und nach einem abgebrochenen Survival steht neben der Wertung ein Fragezeichen. Es zeigt dir, wie die Wertung aus den Zahlen deines Spiels entsteht.
+
 ## Joker 50:50
 
 Der Joker streicht zwei falsche Antworten. Du schaltest ihn je Modus vor dem Start oder in den Einstellungen ein, für Endlos nur in den Einstellungen. Voreingestellt ist er aus. Nach dem Einsatz lädt er sich durch 5 richtige Antworten in Folge wieder auf, der Knopf zeigt den Stand, etwa „lädt 3/5“. Unter „Gegeneinander“ haben alle einen eigenen Joker.
@@ -217,7 +220,33 @@ Die **Statistik** zeigt beantwortete Fragen, Anteil richtiger Antworten, durchsc
 
 **Abzeichen** sammelst du allein und beim Spiel mit eigenen Geräten: für 5, 10, 20 und 30 richtige Antworten in Folge und für 100, 500 und 1.000 beantwortete Fragen. Das Abzeichen für einen Katalog, dessen Fragen alle mindestens einmal beantwortet sind, gibt es nur, wenn du allein spielst.
 
-Alle Ergebnisse gelten nur für das Gerät und den Browser, auf dem gespielt wurde. Einzelne Einträge lassen sich noch nicht ändern oder löschen.
+Diese Ergebnisse gelten nur für das Gerät und den Browser, auf dem gespielt wurde. Einzelne Einträge auf dem Gerät lassen sich noch nicht ändern oder löschen.
+
+### Weltweite Bestenliste
+
+In der Online-Fassung wechselst du bei Bestenliste und Statistik oben zwischen **Mein Gerät** und **Alle Spieler**. Weltweit erscheint nie dein eingegebener Name, sondern ein Zufallsname wie „Flinker Otter 4821“.
+
+So trägst du dich ein:
+
+- **Allein:** Fragt Hirnblitz nach deinem Namen, wählst du **Nur hier eintragen** oder **Auch weltweit eintragen**. Nach Time Attack und Survival geht der weltweite Eintrag auch ohne Platz unter den besten 10 deines Geräts.
+- **Versus an einem Gerät:** **Alle Teams weltweit eintragen** gilt für alle zusammen, die auf mindestens 5 Fragen kommen.
+- **Versus mit eigenen Geräten:** Nach mindestens 5 Fragen entscheidet jedes Gerät selbst mit **Auch weltweit eintragen**.
+
+Wählst du allein 60 Sekunden lang nichts aus und bleibt das Namensfeld leer, trägt Hirnblitz dich von selbst unter einem Zufallsnamen weltweit ein. Das passiert nur mit Internet und solange du in der weltweiten Statistik mitzählst. Diesen Eintrag kannst du später nicht selbst löschen. Notiere dir deshalb den Zufallsnamen, Hirnblitz zeigt ihn nur einmal an. Schickst du ihn per E-Mail an die Adresse unter „Kontakt“ im Quiz, wird der Eintrag von Hand gelöscht. Willst du ihn nicht, tippe rechtzeitig auf **Nur hier eintragen**.
+
+Die Liste zeigt zuerst die besten 10, auf Wunsch bis zu 100. Wer dahinter liegt, wird nicht aufgenommen. Tippst du einen Eintrag an, siehst du Zeitlimit, Spielzeit und Joker, soweit es sie im Modus gibt. Weltweit zählt immer die Wertung nach den voreingestellten Punkteregeln, auch wenn du sie bei dir geändert hast.
+
+Bei eigenen Katalogen gehört die Liste zu den Fragen, nicht zum Namen. Sehen kann sie, wer denselben Katalog hat oder damit in einem Raum gespielt hat.
+
+**Eintrag löschen:** Unter **Meine Einträge** findest du alle Einträge, die du selbst bestätigt hast, und löschst sie einzeln. Ist eine PIN gesetzt, fragt Hirnblitz vorher danach. Das geht nur, solange die Browserdaten auf diesem Gerät erhalten sind.
+
+**Ohne Internet:** Bestätigte Einträge warten auf deinem Gerät und werden gesendet, sobald du wieder online bist. Auch wenn der Vermittler ausgelastet ist, wartet der Eintrag und wird später nachgesendet. Es warten höchstens 20 Einträge, jeder höchstens 30 Tage.
+
+### Weltweite Statistik
+
+Unter **Alle Spieler** zeigt die Statistik dieselben Werte für alle zusammen, dazu die Zahl der Spiele. Zahlen erscheinen ab 10 Spielen je Modus, Spielweise und Katalog. Eigene Kataloge zählen alle gemeinsam und ohne ihren Namen.
+
+Deine Spiele in der Online-Fassung zählen ohne Namen mit. Darauf weist Hirnblitz nach deinem ersten Spiel hin. Abschalten kannst du das dort oder später am Ende der Datenschutzhinweise mit **In der weltweiten Statistik mitzählen**. Dann siehst du auch die weltweite Statistik nicht mehr. Spiele ohne Internet zählen nicht mit und werden nicht nachgemeldet.
 
 ## Wenn niemand spielt
 
@@ -261,13 +290,13 @@ Beim Spiel mit eigenen Geräten hängt die Anzeige von deiner Rolle ab. Leitest 
 
 ### PIN
 
-Eine PIN aus 4 bis 8 Ziffern sperrt die Einstellungen, den Katalogwechsel (auch für einen Raum) und das Übernehmen neuer Kataloge. Nach 5 falschen Eingaben ist die Eingabe 30 Sekunden gesperrt, danach jeweils doppelt so lang, höchstens 15 Minuten. Geöffnete Einstellungen sperren sich nach 2 Minuten ohne Eingabe wieder. Den Joker vor dem Start kann jeder auch ohne PIN umschalten.
+Eine PIN aus 4 bis 8 Ziffern sperrt die Einstellungen, den Katalogwechsel (auch für einen Raum), das Übernehmen neuer Kataloge und das Löschen weltweiter Einträge. Nach 5 falschen Eingaben ist die Eingabe 30 Sekunden gesperrt, danach jeweils doppelt so lang, höchstens 15 Minuten. Geöffnete Einstellungen sperren sich nach 2 Minuten ohne Eingabe wieder. Den Joker vor dem Start kann jeder auch ohne PIN umschalten.
 
 Vergisst du die PIN, hilft nur das Löschen der Browserdaten. Dabei gehen auch deine Ergebnisse, Einstellungen und Kataloge verloren.
 
 ### Sicherung
 
-**Exportieren** speichert Statistik, Bestenlisten, Abzeichen und Spielfortschritt als Datei, zum Beispiel für ein neues Gerät. **Importieren** ersetzt die Ergebnisse auf dem Gerät durch die aus der Datei. Einstellungen und Kataloge sind nicht enthalten.
+**Exportieren** speichert Statistik, Bestenlisten, Abzeichen und Spielfortschritt als Datei, zum Beispiel für ein neues Gerät. **Importieren** ersetzt die Ergebnisse auf dem Gerät durch die aus der Datei. Einstellungen und Kataloge sind nicht enthalten. Die Datei enthält auch die Löschschlüssel deiner weltweiten Einträge. Gib sie deshalb nicht weiter.
 
 ## Fragenkataloge
 
@@ -287,9 +316,11 @@ Eigene Fragen bringst du als Excel-Datei (.xlsx) oder CSV-Datei mit. Am einfachs
 
 Willst du einen Katalog später verbessern, speichere ihn mit höherer Versionsendung, zum Beispiel Weihnachtsquiz_v2.xlsx statt Weihnachtsquiz_v1.xlsx. Hirnblitz erkennt ihn wieder und bietet **Ersetzen** an. Statistik und Bestenlisten bleiben erhalten.
 
+Hirnblitz fragt auch nach, wenn ein Katalog mit demselben Namen schon vorhanden ist. Mit **Ersetzen** tritt der neue an die Stelle des alten. Mit **Neuer Name** stehen beide nebeneinander, und der neue beginnt mit leerer Statistik und leeren Bestenlisten. Trägt dein Katalog den Namen des eingebauten, bleibt nur **Neuer Name**.
+
 ### Ganzen Ordner laden
 
-**Kataloge aus Ordner laden** → **Ordner wählen** liest bis zu 50 Excel- und CSV-Dateien auf einmal ein. Danach wählst du, welche du übernimmst.
+**Kataloge aus Ordner laden** → **Ordner wählen** liest bis zu 50 Excel- und CSV-Dateien auf einmal ein. Danach wählst du, welche du übernimmst. Doppelte Katalognamen bekommen eine Zahl angehängt, zum Beispiel „Weihnachtsquiz-2“.
 
 ### Katalog löschen
 
@@ -307,24 +338,29 @@ Dieser Abschnitt fasst das Wichtigste zusammen. Vollständig und verbindlich sin
 | Online-Fassung öffnen | Deine IP-Adresse an den Hoster GitHub, wie bei jeder Webseite |
 | Nutzungszählung der Online-Fassung | Aufrufe, gestartete Spiele je Modus und Katalog, Laden eigener Kataloge. Beim Zähldienst GoatCounter kommen dabei IP-Adresse und Browserkennung an, die er nach eigenen Angaben nicht dauerhaft speichert |
 | Mit eigenen Geräten spielen | Name, Antworten und Punkte sowie der Name und die Fragen des gespielten Katalogs, auch eines eigenen. Sie laufen über einen Vermittler bei Cloudflare, der auch deine IP-Adresse verarbeitet |
+| Weltweite Statistik der Online-Fassung | Nach jedem Spiel Modus, Spielweise, Katalog, Zahl der Fragen und richtigen Antworten, Antwortzeit und längste Serie. Kein Name, keine Gerätekennung, keine einzelnen Antworten. Auch das läuft über den Vermittler bei Cloudflare, gespeichert werden nur Tagessummen. Schon zu Beginn jedes Spiels, auch des ersten, holt Hirnblitz dort eine Startmarke gegen gefälschte Ergebnisse. Dabei erhält Cloudflare deine IP-Adresse |
+| Weltweit eintragen | Wertung, Modus, Spielweise, Katalog und Spieleinstellungen, ebenfalls an den Vermittler. Dein eingegebener Name bleibt auf dem Gerät. Von eigenen Katalogen gehen nur Prüfsummen hinaus |
 
 Namen, Antworten und Ergebnisse gehen nicht an den Zähldienst. Eigene Kataloge zählt er nur als „Eigener Katalog“, ohne Namen und Inhalt. Das Quiz setzt keine Cookies, zeigt keine Werbung und erstellt keine Nutzerprofile.
 
 Die Zählung schaltest du am Ende der Datenschutzhinweise mit **Nutzung mitzählen** ab.
 
+Die weltweite Statistik hat dort einen eigenen Schalter: **In der weltweiten Statistik mitzählen**. Ist er aus, entfällt auch der automatische weltweite Eintrag nach 60 Sekunden. Selbst eintragen kannst du dich weiterhin.
+
 ### Beim Spiel mit eigenen Geräten
 
-Die Verbindung zum Vermittler ist verschlüsselt und entsteht erst, wenn du einen Raum öffnest oder betrittst. Namen und Punkte können alle im Raum sehen, deine einzelnen Antworten erhält nur das Gerät der Spielleitung. Schließt der Raum, löscht der Vermittler Namen, Antworten und Spielstand. Cloudflare kann ältere Stände solcher Speicher technisch bis zu 30 Tage lang wiederherstellen. Es ist deshalb nicht auszuschließen, dass die Daten dort so lange vorhanden sind.
+Die Verbindung zu einem Raum ist verschlüsselt und entsteht erst, wenn du einen Raum öffnest oder betrittst. Namen und Punkte können alle im Raum sehen, deine einzelnen Antworten erhält nur das Gerät der Spielleitung. Schließt der Raum, löscht der Vermittler Namen, Antworten und Spielstand. Cloudflare kann ältere Stände solcher Speicher technisch bis zu 30 Tage lang wiederherstellen. Es ist deshalb nicht auszuschließen, dass die Daten dort so lange vorhanden sind.
 
 Wer den Raumcode kennt, kann vor dem Start beitreten. Gib ihn deshalb nur an Leute weiter, die mitspielen sollen, und nimm am besten einen Spitznamen.
 
 ### Was auf deinem Gerät liegt
 
-Im Speicher deines Browsers liegen Ergebnisse mit Namen, Einstellungen, zuletzt verwendete Namen und importierte Kataloge. Wer dasselbe Gerät und denselben Browser nutzt, kann Bestenlisten und Namen sehen. Dateien, die du importierst, liest Hirnblitz direkt auf dem Gerät. Makros führt es nicht aus. Eine Sicherungsdatei enthält auch die Namen aus den Bestenlisten, bewahre sie entsprechend auf.
+Im Speicher deines Browsers liegen Ergebnisse mit Namen, Einstellungen, zuletzt verwendete Namen, importierte Kataloge und deine weltweiten Einträge mit Löschschlüssel. Wer dasselbe Gerät und denselben Browser nutzt, kann Bestenlisten und Namen sehen. Dateien, die du importierst, liest Hirnblitz direkt auf dem Gerät. Makros führt es nicht aus. Eine Sicherungsdatei enthält auch die Namen aus den Bestenlisten, bewahre sie entsprechend auf.
 
 ### Daten löschen
 
 - **Zurücksetzen** unter Einstellungen → Schutz und Daten löscht Statistik, Bestenlisten, Abzeichen und zuletzt verwendete Namen.
+- Weltweite Einträge bleiben beim Zurücksetzen stehen. Du löschst sie unter Bestenliste → Alle Spieler → **Meine Einträge**, und zwar bevor du die Websitedaten löschst. Danach kennt dein Gerät sie nicht mehr. Dann hilft nur noch eine E-Mail mit dem Zufallsnamen an die Adresse unter „Kontakt“.
 - Importierte Kataloge löschst du einzeln.
 - Alles Übrige, auch Einstellungen und Spielfortschritt, verschwindet mit den Websitedaten im Browser.
 - Nach einem Spiel mit eigenen Geräten steht dein Ergebnis auch auf dem Gerät der Spielleitung. Löschen lässt es sich nur dort.
@@ -340,6 +376,8 @@ Bereitgestellte Kataloge kann jeder im Internet lesen, samt Lösungen. Vertrauli
 **Ich höre nichts.** Prüfe die Lautstärke in den Einstellungen und am Gerät, beim Spiel mit eigenen Geräten auch den Lautsprecher oben rechts. Auf dem iPhone kann der Stummschalter den Ton unterdrücken. Der Ton startet erst, nachdem du etwas angetippt hast.
 
 **Meine Ergebnisse sind weg.** Hirnblitz speichert im Browser. Wer die Browserdaten löscht, im privaten Modus spielt oder einen anderen Browser nimmt, fängt neu an. Vor einem Gerätewechsel hilft eine Sicherung.
+
+**Mein weltweiter Eintrag fehlt unter „Meine Einträge“.** Hirnblitz hat ihn nach 60 Sekunden ohne Auswahl selbst eingetragen, oder die Browserdaten wurden gelöscht. In beiden Fällen kannst du ihn nicht mehr selbst löschen. Schick den Zufallsnamen per E-Mail an die Adresse unter „Kontakt“ im Quiz, dann wird der Eintrag von Hand gelöscht.
 
 **„Mit eigenen Geräten spielen“ lässt sich nicht auswählen.** Das geht nur in der Online-Fassung, nicht mit der heruntergeladenen Datei.
 
@@ -386,6 +424,10 @@ Fehlt das Blatt „Info“ oder ist B1 leer, zeigt Hirnblitz den Dateinamen ohne
 Hirnblitz erkennt einen Katalog an seinem Dateinamen. Eine Versionsendung aus „_v“ und einer Zahl am Ende zählt dabei nicht mit. „Weihnachtsquiz_v1.xlsx“ und „Weihnachtsquiz_v2.xlsx“ gelten deshalb als derselbe Katalog.
 
 Für eine neue Version erhöhst du nur die Zahl hinter „_v“ und lässt den Rest des Namens unverändert. Hirnblitz fragt dann, ob es den vorhandenen Katalog ersetzen soll, Statistik und Bestenliste bleiben erhalten. Ändert sich der Name vor der Versionsendung, etwa von „Weihnachtsquiz_v2.xlsx“ zu „Weihnachtsquiz_2027_v1.xlsx“, entsteht ein neuer Katalog mit eigener Statistik und eigener Bestenliste.
+
+Auch der Katalogname darf auf einem Gerät nur einmal vorkommen. Heißt ein Katalog mit neuem Dateinamen genauso wie ein vorhandener, fragt Hirnblitz, ob er ihn ersetzen oder einen neuen Namen bekommen soll.
+
+Die weltweite Bestenliste läuft nach dem Ersetzen weiter, wenn mindestens die Hälfte der bisherigen Fragen unverändert ist. Sonst beginnt eine neue Liste.
 
 ### So zeigt Hirnblitz eine Frage an
 
